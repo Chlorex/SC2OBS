@@ -1,8 +1,0 @@
-node_modules/
-runtime/*.exe
-runtime/*.dll
-tools/
-*.log
-session.json
-passphrase.dpapi
-*.lnk

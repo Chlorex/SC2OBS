@@ -1,8 +1,0 @@
-{
-  "name": "citizen-hud-local",
-  "version": "0.1.0-alpha",
-  "private": true,
-  "type": "module",
-  "scripts": { "start": "node server.mjs", "test": "node --test test/*.test.mjs" },
-  "dependencies": { "@grpc/grpc-js": "1.14.0", "@grpc/proto-loader": "0.8.0" }
-}

@@ -2,56 +2,34 @@
 
 ## Datenwege
 
-```mermaid
-flowchart TD
-    Game[Star Citizen: lokaler Telemetriedienst] -->|gRPC / Protobuf| Viewer[CIG Telemetry Viewer]
-    Viewer --> Monitor[Dashboard auf dem zweiten Bildschirm]
-    Game -->|gRPC / Protobuf| Receiver[Citizen HUD: lokaler Empfänger]
-    Receiver --> State[Gemeinsamer Zustand und Schadenserkennung]
-    State -->|Server-Sent Events| Shields[OBS: Schilde]
-    State -->|Server-Sent Events| Speed[OBS: Geschwindigkeit]
-    State -->|Server-Sent Events| Health[OBS: Gesundheit]
-    State -->|Server-Sent Events| Enemies[OBS: Gegnerquelle, derzeit ausgeblendet]
-```
+Star Citizen liefert lokale Telemetrie per gRPC und Protobuf. Zwei unabhängige Verbindungen versorgen den unveränderten CIG Telemetry Viewer und den Empfänger von Citizen HUD. Der Viewer zeigt sein Dashboard auf dem zweiten Bildschirm. Citizen HUD bereitet einen gemeinsamen Zustand für die OBS-Instrumente auf und überträgt ihn per Server-Sent Events an lokale Browserquellen.
 
-Der unveränderte Viewer und das OBS-Begleitprogramm verbinden sich unabhängig mit demselben Spieldienst. Die OBS-Anzeigen benötigen kein geöffnetes Viewer-Fenster. Der gleichzeitige Betrieb ist noch im Spiel zu prüfen.
+Die OBS-Anzeigen benötigen kein geöffnetes Viewer-Fenster. Der gleichzeitige Datenempfang ist noch im laufenden Spiel zu prüfen; der gemeinsame Windows-Start beider Programme ist geprüft.
 
-## Lokale Komponenten
+## Windows-Paket
 
-| Komponente | Aufgabe |
-|---|---|
-| Node.js | Installierte Laufzeit oder optionale portable Laufzeit für den lokalen Empfänger |
-| `@grpc/grpc-js` | Verbindung mit dem Telemetriedienst |
-| `@grpc/proto-loader` | Laden der unveränderten SDK-Protobuf-Schemas |
-| `state.mjs` | Datenverfügbarkeit, Gesundheitsquelle, Vergleichswerte und Schadensimpulse |
-| `server.mjs` | gRPC, HTTP, Ereignisstrom, Verwaltung und DPAPI-Speicherung |
-| `public/` | Einrichtungsfenster und OBS-Instrumente |
-| `Start-HUD.ps1` / `Start-HUD.vbs` | Gemeinsamer Start und Wiederöffnen des Einrichtungsfensters |
+CitizenHUD.exe ist eine Windows-x64-Anwendung mit eingebetteter offizieller Node.js-Laufzeit **24.24.0**. Anwendung, gRPC-/Protobuf-Abhängigkeiten, eigene HUD-Webseiten und ein aus den unveränderten SDK-5.0.4-Schemas erzeugter Deskriptor sind eingebettet. Eine separate Node.js- oder SDK-Installation ist nicht nötig.
 
-Die ursprünglich erwogene Rust/Tauri-Variante wurde durch Node.js ersetzt, weil auf dem Arbeitsplatz keine Rust-Buildumgebung vorhanden war. Einrichtungsfenster und Instrumente verwenden HTML, CSS und JavaScript. Das Fenster öffnet bevorzugt als Edge-Appfenster, sonst im Standardbrowser.
+Der vorhandene CIG-Viewer liegt unverändert unter viewer/telemetry-viewer.exe bei. Die zugehörigen Lizenztexte und Drittanbieterhinweise sind im Paket enthalten. Es werden keine extrahierten CIG-Spielgrafiken für die eigenen HUD-Anzeigen verwendet.
 
-## Verbindung und Datenregeln
+## Datenregeln
 
-- Spieladresse: `127.0.0.1:2942`. Jede gRPC-Verbindung sendet `authorization: Bearer <passphrase>`.
-- Lokaler Webserver: `127.0.0.1:29420`. Die Anzeigen erhalten aufbereitete Werte über Server-Sent Events; sie öffnen keine eigene gRPC-Verbindung.
-- Der Empfänger verwendet ausschließlich `TelemetryStream`. Er löst keine Spielaktionen aus.
-- Normale Verbindungsabbrüche führen nach zwei Sekunden zu einem neuen Verbindungsversuch. Eine abgelehnte Passphrase muss neu eingegeben werden.
-- Eine wiederholte Frame-Sequenz gilt nicht als neue Telemetrie. Nach zwei Sekunden ohne neue Sequenz werden Instrumentwerte ausgeblendet.
-- Optionale fehlende Werte bleiben fehlend. Null Prozent und 0 m/s sind gültige Werte.
-- Beim Steuern eines Raumschiffs wird der optionale Schiffszustand verwendet. In den übrigen vereinbarten Situationen erscheint die Spielergesundheit.
+- Spieladresse: 127.0.0.1:2942. Authentifizierung über die vom Spieler hinterlegte Passphrase.
+- Webserver: 127.0.0.1:29420. Die OBS-Seiten erhalten nur aufbereitete Werte, keine Passphrase.
+- Der Empfänger verwendet ausschließlich den Telemetriestrom und löst keine Spielaktionen aus.
+- Normale Verbindungsabbrüche führen nach zwei Sekunden zum nächsten Versuch. Eine abgelehnte Passphrase muss neu eingegeben werden.
+- Wiederholte Frame-Sequenzen gelten nicht als neue Daten. Nach zwei Sekunden ohne neue Sequenz werden Instrumentwerte ausgeblendet.
+- Fehlende optionale Werte bleiben fehlend. Null Prozent und 0 m/s sind gültige Werte.
+- Beim Steuern eines Raumschiffs gilt der optionale Schiffszustand; in den übrigen vereinbarten Situationen die Spielergesundheit.
 
 ## Schadenserkennung
 
-Ein Rückgang der Schilde erzeugt einen Impuls an der Schildanzeige. Ein Rückgang der jeweils angezeigten Gesundheit erzeugt einen Impuls an der Gesundheitsanzeige. Beim Spieler gehören Stürze und Umgebungsschaden dazu. Ein Impuls beginnt höchstens alle 350 ms.
+Sinkende Schilde erzeugen einen Impuls an der Schildanzeige. Ein Rückgang der jeweils angezeigten Gesundheit erzeugt einen Impuls an der Gesundheitsanzeige. Beim Spieler gehören Stürze und Umgebungsschaden dazu. Impulse beginnen höchstens alle 350 ms.
 
-Sitz-/Kontextwechsel, Lebensereignisse, neue Verbindungen und längere Datenlücken setzen die Vergleichswerte zurück. So werden Unterschiede zwischen alten und neuen Daten nicht als Schaden gewertet.
-
-Der SDK-Zustand `VehicleAnnunciator.hit` ist noch nicht praktisch verifiziert und wird nicht als Filter verwendet. Schildrückgänge durch Systemumschaltungen können deshalb ebenfalls einen Impuls auslösen. Mehrere Treffer zwischen zwei Frames können nicht einzeln rekonstruiert werden.
+Sitz-/Kontextwechsel, Lebensereignisse, neue Verbindungen und längere Datenlücken setzen die Vergleichswerte zurück. Die SDK-Projektiltrefferanzeige ist noch nicht praktisch verifiziert und wird nicht als Filter verwendet. Schildrückgänge durch Systemumschaltungen können ebenfalls einen Impuls auslösen. Mehrere Treffer zwischen zwei Frames werden nicht einzeln rekonstruiert.
 
 ## Verwaltung und Speicherung
 
-Die Telemetrie-Passphrase bleibt im Empfänger und wird nicht an OBS-Seiten oder Logs weitergegeben. Optionale Speicherung erfolgt mit Windows-DPAPI für das aktuelle Windows-Konto. Die separate CIG-Viewer-Anwendung verwaltet ihre Passphrase selbst.
+Optionale Speicherung der Passphrase erfolgt mit Windows-DPAPI für das aktuelle Windows-Konto. Die separate CIG-Anwendung verwaltet ihre Passphrase selbst. Verwaltungsaktionen in Citizen HUD benötigen einen pro Start neu erzeugten lokalen Schlüssel und werden auf passenden Host und Origin geprüft. Der Schlüssel gehört nicht in OBS-Adressen.
 
-Verwaltungsaktionen benötigen einen bei jedem Programmstart neu erzeugten lokalen Schlüssel. Dieser wird beim Öffnen des Einrichtungsfensters übernommen und gehört nicht in eine OBS-Adresse. Browseranfragen werden auf passenden Host und bei Verwaltungsaktionen zusätzlich auf Origin und Verwaltungsschlüssel geprüft.
-
-Beide Verbindungen bleiben lokal. Eine Cloud-Anbindung, ein zweiter Streaming-PC, Spielsteuerung und Sitzungsaufzeichnung gehören nicht zu dieser Version.
+Eine Cloud-Anbindung, ein zweiter Streaming-PC, Spielsteuerung und Sitzungsaufzeichnung gehören nicht zu dieser Version.
