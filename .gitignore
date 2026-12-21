@@ -1,0 +1,12 @@
+node_modules/
+**/runtime/*.exe
+**/runtime/*.dll
+**/tools/
+starcitizen-sdk*/
+starcitizen-sdk*.zip
+*.lnk
+*.log
+session.json
+passphrase.dpapi
+.env
+.env.*

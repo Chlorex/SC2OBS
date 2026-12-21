@@ -41,4 +41,4 @@ Der automatisierte Aufruf der gemeinsamen Windows-Verknüpfung wurde in der Entw
 - **Schiffszustand:** Optionaler Gesamtwert des SDK, keine vollständige Komponenten- oder Schadenskarte.
 - **Viewer:** Speichert Verbindungseinstellungen unabhängig vom Begleitprogramm. Sein Wiederverbindungsverhalten kann abweichen; nach Spielstart gegebenenfalls manuell verbinden.
 - **SDK-Kompatibilität:** Die Anwendung liest die lokalen Schemas von SDK 5.0.4. Spätere SDK-/Spielpatches müssen erneut geprüft werden.
-- **Paketierung:** Das dokumentierte lokale Anwendungspaket ist nicht Bestandteil dieser reinen Dokumentationsablage.
+- **Paketierung:** Quellcode und Dokumentation sind enthalten; das fertige lokale Anwendungspaket mit Laufzeit und installierten Abhängigkeiten wird nicht mit versioniert. Einrichtung siehe [Entwicklungsanleitung](entwicklung.md).

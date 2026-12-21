@@ -11,6 +11,7 @@ Das Projekt ist ein eigenständiges Begleitprogramm mit OBS-Browserquellen. Es b
 - [Einrichtung, OBS-Adressen und Bedienung](docs/bedienung.md)
 - [Technischer Aufbau und Datenregeln](docs/architektur.md)
 - [Prüfstand und bekannte Einschränkungen](docs/pruefstand.md)
+- [Quellcode einrichten und starten](docs/entwicklung.md)
 - [Änderungsprotokoll](CHANGELOG.md)
 
 ## Funktionsumfang von 0.1.0-alpha
@@ -24,7 +25,9 @@ Das Projekt ist ein eigenständiges Begleitprogramm mit OBS-Browserquellen. Es b
 
 ## Stand dieser Ablage
 
-Dieses Repository enthält zunächst die Dokumentation der lokal erstellten Version **0.1.0-alpha**. Ein Klonen dieser Dokumentationsablage allein liefert noch kein startfähiges Anwendungspaket. Quellcode, Laufzeit, SDK und Windows-Verknüpfung werden mit diesem Dokumentationsstand nicht veröffentlicht.
+Dieses Repository enthält Dokumentation und Quellcode der Version **0.1.0-alpha**. Der Anwendungscode einschließlich Tests und Windows-Startern liegt unter [citizen-hud](citizen-hud/). Die [Einrichtungsanleitung für den Quellcode](docs/entwicklung.md) beschreibt Node.js, npm-Abhängigkeiten und das separat benötigte SDK.
+
+Laufzeitdateien, installierte Abhängigkeiten, das fremde SDK und persönliche Windows-Verknüpfungen werden nicht mit versioniert. Ein fertiges Binärpaket wird mit diesem Quellcodestand nicht veröffentlicht.
 
 Sechs automatisierte Tests mit simuliertem gRPC-Spieldienst und eine Sichtprüfung der Weboberfläche sind bestanden. Die Prüfung mit laufendem Star Citizen, OBS und parallelem Viewer steht noch aus. Einzelheiten und Grenzen stehen im [Prüfstand](docs/pruefstand.md).
 

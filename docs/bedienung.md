@@ -1,6 +1,6 @@
 # Citizen HUD – lokales OBS-Begleitprogramm
 
-**Version 0.1.0-alpha**. Diese Anleitung beschreibt das separat vorliegende lokale Anwendungspaket. Die Dateien, Laufzeit und Windows-Verknüpfung sind nicht Bestandteil dieser Dokumentationsablage.
+**Version 0.1.0-alpha**. Diese Anleitung beschreibt das eingerichtete lokale Anwendungspaket. Für einen frischen Checkout zuerst die [Quellcode-Einrichtung](entwicklung.md) durchführen. Laufzeitdateien, installierte Abhängigkeiten und die persönliche Windows-Verknüpfung sind nicht im Repository enthalten.
 
 Inoffizielles, von CIG unabhängiges Begleitprogramm für Star Citizen SDK 5.0.4. Der vorhandene SDK-Ordner bleibt unverändert. Kein Eingriff in Spielprozesse, keine Spielaktionen.
 

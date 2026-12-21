@@ -20,7 +20,7 @@ Der unveränderte Viewer und das OBS-Begleitprogramm verbinden sich unabhängig 
 
 | Komponente | Aufgabe |
 |---|---|
-| Node.js | Mitgelieferte Laufzeit für den lokalen Empfänger |
+| Node.js | Installierte Laufzeit oder optionale portable Laufzeit für den lokalen Empfänger |
 | `@grpc/grpc-js` | Verbindung mit dem Telemetriedienst |
 | `@grpc/proto-loader` | Laden der unveränderten SDK-Protobuf-Schemas |
 | `state.mjs` | Datenverfügbarkeit, Gesundheitsquelle, Vergleichswerte und Schadensimpulse |

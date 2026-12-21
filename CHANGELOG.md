@@ -28,4 +28,12 @@ Erste lokale Alpha-Version des Star-Citizen-Begleitprogramms für OBS und einen 
 - Vollständiger Test der gemeinsamen Windows-Verknüpfung.
 - Verifikation einer zuverlässigen Datenquelle für verbleibende Gegner.
 
-Dieser Stand veröffentlicht die Dokumentation; ein Quellcode- oder Binärrelease wird damit nicht erstellt.
+### Quellcodeablage
+
+- Anwendung, HUD-Weboberflächen, Tests und Windows-Startskripte im Verzeichnis `citizen-hud/`.
+- Paketmanifest und Lockdatei für reproduzierbare npm-Installation.
+- Starter verwendet eine portable Node-Laufzeit, wenn vorhanden, sonst `node.exe` aus dem PATH.
+- Skript zum lokalen Erstellen der gemeinsamen Windows-Verknüpfung.
+- Anleitung zur Einrichtung des Quellcodes; SDK, Laufzeitdateien und persönliche Einstellungen bleiben separat.
+
+Dieser Stand enthält Dokumentation und Quellcode für 0.1.0-alpha; ein fertiges Binärrelease wird damit nicht erstellt.
