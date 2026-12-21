@@ -1,37 +1,22 @@
-# Prüfstand und Einschränkungen – 0.1.0-alpha
+# Prüfstand – 0.2.0-alpha
 
-## Bestanden
+**[www.Projekt1492.de by Chlorex](https://www.Projekt1492.de)**
 
-Sechs automatisierte Tests bestehen sowohl mit der lokalen Anwendung als auch mit **CitizenHUD.exe aus dem frisch entpackten ZIP**:
+## Automatisierte Prüfung
 
-1. gRPC-/Protobuf-Übertragung gegen einen simulierten Spieldienst, Metadaten-Authentifizierung, HTTP/SSE-Ausgabe, fehlende optionale Werte, Demo und Herunterfahren; zusätzlich DPAPI-Speicherung und Wiederherstellung nach Programmneustart.
-2. Wechsel zwischen Spieler- und Schiffsgesundheit einschließlich gültiger Nullwerte.
-3. Schadensimpulse bei Wertverlust; Heilung und Rollenwechsel erzeugen keinen falschen Impuls.
-4. Veraltete Daten, Wiederverbindung, Respawn und Fahrzeugwechsel erzeugen keine falschen Schadensimpulse.
-5. Fehlender Schiffszustand bleibt verborgen; Missionsziel-Zähler werden nicht als Gegnerzahl ausgegeben.
-6. Wiederholte Frame-Sequenzen halten alte Werte nicht künstlich aktuell.
+Elf Tests prüfen vollständige Schemaabdeckung, eindeutige Katalogeinträge, Typformatierung, Listen, G-Belastung, fehlende Werte, Vertragsrevisionen, vier Farbrollen, Farbkonvertierung, URL-Validierung, entfernte Integration, Authentifizierung, Protobuf-Übertragung, HTTP/SSE, DPAPI-Speicherung, Programmneustart, Datenlücken und Schadenserkennung.
 
-Zusätzlich geprüft: sichtbares Windows-Einrichtungsfenster, HUD-Vorschau und gemeinsamer Start von CitizenHUD.exe und dem mitgelieferten CIG Telemetry Viewer aus dem entpackten Release-Paket. Das ZIP enthält keine persönlichen Einstellungen oder lose Anwendungsquellcode-Dateien. Die beiden EXE-Dateien und das ZIP besitzen SHA256-Prüfsummen.
+Die vollständige Abdeckung wurde gegen die TelemetryStreamResponse-Struktur der SDK-Protobuf-Schemas geprüft: **179 Datenpfade**, zusammen mit strukturierten und abgeleiteten Anzeigen **210 Instrumente in 16 Kategorien**.
 
-## Noch nicht bestätigt
+## Browserprüfung
 
-| Prüfung | Erwartetes Ergebnis |
-|---|---|
-| Echte Telemetrie in FPS, Pilotensitz, EVA, Passagiersitz und Turm | Passende Gesundheitsquelle; fehlende Fahrzeugwerte ausgeblendet |
-| Star Citizen und OBS während einer Sitzung | Werte stimmen mit dem Spiel überein; alle Quellen frei platzierbar |
-| Viewer und Begleitprogramm gleichzeitig am Spieldienst | Beide empfangen Daten ohne störende Last oder Verzögerung |
-| Schaden und Schild-/Energiesystemwechsel | Impulsverhalten und mögliche Fehlinterpretationen bewerten |
-| Sitzwechsel, Respawn, Schiffswechsel und Spielende | Keine alten Werte oder falschen Schadensimpulse |
-| Echte Missionszieltexte | Prüfen, ob eine Gegnerzahl zuverlässig ableitbar ist |
+- Kategorienwahl reduziert den Inhalt des Dropdowns und markiert den aktiven Button.
+- Instrumentauswahl aktualisiert Link und gekennzeichnete Vorschau.
+- Manuelle Farbanpassung zeigt vier Farbfelder und öffnet einen Dialog mit Farbrad, RGB und Hex.
+- Die geprüfte Eingabe #FF5500 wird zu RGB 255 / 85 / 0 und erscheint korrekt in Link und Vorschau.
 
-## Bekannte Einschränkungen
+## Grenzen
 
-- **Gegnerzahl:** Kein eigener SDK-Zähler; noch kein Live-Missionsformat bestätigt. Die vorbereitete OBS-Quelle bleibt ausgeblendet.
-- **Mining und Salvage:** Die Modi sind im SDK erkennbar. Eigene Felder für Erzanteile, Gesteinsinstabilität, RMC-Menge oder Frachtbestand fehlen im untersuchten Schema.
-- **Schaden:** Ein Gesundheits- oder Schildrückgang beweist keinen Schusstreffer. Beim Spieler gehören Sturz- und Umgebungsschaden dazu.
-- **Schiffszustand:** Optionaler Gesamtwert, keine vollständige Komponenten- oder Schadenskarte.
-- **Viewer:** Verwaltet Verbindungseinstellungen unabhängig vom Begleitprogramm. Nach Spielstart gegebenenfalls manuell verbinden. WebView2 erforderlich.
-- **SDK-Kompatibilität:** Eingebetteter Deskriptor von SDK 5.0.4; spätere Spiel-/SDK-Patches müssen erneut geprüft werden.
-- **Plattform:** Windows 10/11 x64. Keine digitale Signatur für die eigene EXE; Alpha-Build.
+Die Live-Prüfung mit Star Citizen und OBS bleibt erforderlich. SDK-Werte sind kontextabhängig; Debugwerte benötigen die Spieloption für Debug-Telemetrie. Nicht jedes Instrument hat in jeder Spielsituation Daten. Im SDK ist keine verlässliche verbleibende Gegnerzahl enthalten. Mining- und Salvage-Detailwerte wie Erzgehalt oder RMC-Menge fehlen im untersuchten Schema.
 
-Die noch offenen Live-Prüfungen werden durch die bestandenen simulierten Tests nicht ersetzt.
+Gesundheits- und Schildverlust beweisen keinen Schusstreffer. Mehrere Treffer zwischen Frames sind nicht einzeln rekonstruierbar. Der Schiffszustand ist ein optionaler Gesamtwert, keine Komponentenkarte. Die eigene EXE ist nicht digital signiert und wird als Alpha-Version bereitgestellt.

@@ -1,49 +1,39 @@
-# Bedienung – 0.1.0-alpha
+# Bedienung – 0.2.0-alpha
 
-Zuerst das [Windows-ZIP entpacken und CitizenHUD.exe starten](installation.md). Der gemeinsame Start öffnet das Einrichtungsfenster und den mitgelieferten Viewer.
+**[www.Projekt1492.de by Chlorex](https://www.Projekt1492.de)**
 
-## Spiel verbinden
+## Daten auswählen
 
-1. Star Citizen starten und ins Spiel laden.
-2. Unter **Options → Comms, FOIP, VR & Head Tracking** ganz nach unten scrollen und **Game Telemetry → Yes** einstellen.
-3. **Game Telemetry Passphrase** kopieren und im Einrichtungsfenster einfügen. Game Telemetry Actions wird nicht benötigt.
-4. Bei Bedarf die Passphrase für das eigene Windows-Konto geschützt speichern. Ohne Speicheroption bleibt sie nur während der Laufzeit erhalten; ein früher gespeicherter Wert wird entfernt.
-5. Im Viewer separat dieselbe Passphrase hinterlegen; Spieladresse **127.0.0.1:2942**. Den Viewer auf den zweiten Bildschirm verschieben.
+Unter **Instrumentenkatalog** eine Kategorie anklicken. Der aktive Button hebt sich farblich ab. Das Dropdown enthält ausschließlich Instrumente dieser Kategorie; **Alle** zeigt den vollständigen Katalog. Das Suchfeld filtert innerhalb der Kategorie nach Name, Datenpfad und Beschreibung.
 
-Eine abgelehnte Passphrase muss neu eingegeben werden. Bei normalen Verbindungsabbrüchen versucht Citizen HUD nach zwei Sekunden erneut zu verbinden. Das Verhalten des unveränderten CIG-Viewers kann abweichen; nach Spielstart dort bei Bedarf erneut verbinden.
+Die Auswahl aktualisiert Beschreibung, Verfügbarkeit, OBS-Link und Vorschau. Die [vollständige Liste](datenkatalog.md) enthält 210 Instrumente. Spielzustand und Telemetrieoptionen bestimmen, welche Werte tatsächlich vorliegen. Debugwerte benötigen „Game Telemetry Debug Info“.
 
-## OBS einrichten
+Wiederholte Daten wie Waffen, Gegenmaßnahmen oder Ortsnamen werden als indizierte Textlisten dargestellt. Schildseiten sind zusätzlich einzeln auswählbar. Missionsziel-Zähler zählen Aufgaben, keine Gegner. Die SDK-Schnittstelle enthält keinen verlässlichen Zähler verbleibender Gegner; dafür wird kein erfundener Wert angeboten.
 
-Je Instrument eine Browserquelle mit **Breite 480, Höhe 180** anlegen. Die passende Adresse lässt sich im Einrichtungsfenster kopieren. Jede Quelle ist unabhängig positionier- und skalierbar. In weiteren Szenen möglichst eine vorhandene Quelle wiederverwenden.
+## OBS-Link und Vorschau
 
-| Instrument | Adresse |
-|---|---|
-| Schilde | http://127.0.0.1:29420/overlay?widget=shields |
-| Geschwindigkeit | http://127.0.0.1:29420/overlay?widget=speed |
-| Gesundheit / Schiffszustand | http://127.0.0.1:29420/overlay?widget=health |
-| Gegnerquelle, derzeit ausgeblendet | http://127.0.0.1:29420/overlay?widget=enemies |
+Nach Instrument- und Farbauswahl **Link kopieren** wählen. In OBS eine Browserquelle mit **480 × 180** anlegen und den Link einfügen. Instrument und Farben sind Teil der Adresse. Jede Quelle ist unabhängig positionier- und skalierbar.
 
-Der Seitenhintergrund ist transparent. Ein dunkles durchscheinendes HUD-Panel hält die Zahlen vor hellem Spielbild lesbar.
+Die eingebettete Vorschau zeigt bei fehlenden Live-Daten ein ausdrücklich als **VORSCHAU / BEISPIELDATEN** markiertes Beispiel. Dieser Vorschauparameter ist nicht im kopierten OBS-Link enthalten. Der Stream zeigt nur aktuelle Live-Daten oder ausdrücklich aktivierte **DEMO**-Daten. Ohne Wert bleibt das Instrument transparent.
 
-## Anzeigeverhalten
+Textlisten und längere Texte werden im kompakten Instrument umgebrochen und bei Bedarf auf zwei Zeilen begrenzt. Der vollständige formatierte Wert ist als Titel hinterlegt; in der Einrichtung stehen Datenpfad und SDK-Beschreibung zusätzlich zur Verfügung.
 
-- Pilotensitz eines Raumschiffs: Schiffszustand. Zu Fuß, in EVA, als Passagier und im Turm: Spielergesundheit.
-- Schilde als Gesamtwert in Prozent; Geschwindigkeit in m/s. Nur vorhandene aktuelle Fahrzeugwerte erscheinen.
-- Sinkende Schilde und Gesundheitswerte erzeugen einen kurzen roten Impuls. Beim Spieler gehören Stürze und Umgebungsschaden dazu. Schildumschaltungen können ebenfalls einen Rückgang auslösen. Dies ist kein Schusstrefferzähler.
-- Impulsbeginn höchstens alle 350 ms. Kontextwechsel, Lebensereignisse und Wiederverbindungen setzen Vergleichswerte zurück.
-- Nach zwei Sekunden ohne neue Frame-Sequenz verschwinden Werte. Null Prozent und 0 m/s sind gültige Werte.
-- Die Gegnerquelle bleibt transparent, da noch keine zuverlässige Datenquelle bestätigt ist. Missionsziel-Zähler werden nicht als Gegnerzahl ausgegeben.
+## Farben
 
-## Demo und Beenden
+Im Dropdown **Hersteller / Fraktion** ein Profil wählen oder **Manuelle Farbanpassung**. In der manuellen Auswahl erscheinen vier rechteckige Farbfelder. Ein Klick öffnet Farbrad, Helligkeit, System-Farbwähler sowie RGB- und Hex-Eingabe. **Farbe übernehmen** aktualisiert Vorschau und Link. Details: [Farben](farben.md).
 
-**Demodaten anzeigen** trennt die Spielverbindung, zeigt mit **DEMO** markierte Daten und wechselt alle zehn Sekunden zwischen Schiff und FPS. Die echte Verbindung erneut herstellen oder **Verbindung trennen** wählen, um die Demo zu beenden.
+## Schaden, Kontext und Datenlücken
 
-**Begleitprogramm beenden** stoppt Empfänger und OBS-Datenversorgung. Das Schließen des Fensters allein beendet den Hintergrunddienst nicht. Der Viewer wird separat geschlossen. CitizenHUD.exe erneut öffnen, um das Einrichtungsfenster wieder anzuzeigen.
+Die automatische Gesundheitsanzeige wechselt zwischen Schiffszustand im Pilotensitz und Spielergesundheit in FPS, EVA, Passagiersitz und Turm. Die separat auswählbaren Spieler- und Schiffswerte behalten ihre eigene Bedeutung.
 
-## Lokale Daten und Hilfe
+Sinkende Gesundheits- und Schildwerte lösen einen kurzen Impuls am betroffenen Instrument aus. Beim Spieler gehören Stürze und Umgebungsschaden dazu. Schildumschaltungen können ebenfalls Wertverluste erzeugen. Das ist kein Schusstrefferzähler. Sitzwechsel, Lebensereignisse und Wiederverbindungen setzen Vergleichswerte zurück.
 
-Spielverbindung und Webserver bleiben auf **127.0.0.1**, Ports **2942** und **29420**. Keine Firewallfreigabe erforderlich. Aktuelle Telemetrie bleibt im Arbeitsspeicher; es erfolgt keine Cloud-Übertragung. Mit OBS veröffentlichst du die von dir eingeblendeten Daten im Stream.
+Nach zwei Sekunden ohne neue Frame-Sequenz verschwinden veraltete Werte. Fehlende optionale Werte bleiben fehlend; Null Prozent und 0 m/s sind gültig. Vertragsdetails werden revisionsabhängig gehalten; die letzte Ereignisliste wird für drei Sekunden angezeigt.
 
-Einstellungen liegen unter **%LOCALAPPDATA%\CitizenHUD**. Die optionale Passphrase ist per Windows-DPAPI geschützt. Die lokale session.json enthält einen Verwaltungsschlüssel und gehört nicht in OBS oder einen Stream. Die Passphrase wird nicht an Instrumentseiten übertragen oder in Logs geschrieben.
+## Lokale Daten
 
-Bei Startproblemen error.log im genannten Ordner prüfen und sicherstellen, dass Port 29420 frei ist. Support und Datenschutzkontakt: [GitHub Issues](https://github.com/Chlorex/SC-OBS-Plugin/issues). Keine Zugangsdaten oder persönlichen Telemetriedaten posten.
+Verarbeitung und Dienste bleiben auf 127.0.0.1, Ports 2942 und 29420. Es gibt keine Cloud-Übertragung. Mit OBS veröffentlichst du die von dir ausgewählten Instrumentwerte. Die optionale Passphrase wird per Windows-DPAPI für dein Windows-Konto gespeichert und nicht an OBS übertragen.
+
+Verbindungseinstellungen liegen unter **%LOCALAPPDATA%\CitizenHUD**. Die Auswahl des Designers wird im lokalen Browserspeicher behalten. Jeder kopierte Link enthält seine eigene Farbkonfiguration. session.json enthält einen lokalen Verwaltungsschlüssel und gehört nicht in einen Stream.
+
+Zum Beenden **Begleitprogramm beenden** wählen. Nach dem Beenden lässt sich der Einstellungsordner zum Löschen gespeicherter Verbindungsdaten entfernen. Support und Datenschutzkontakt: [GitHub Issues](https://github.com/Chlorex/SC-OBS-Plugin/issues).

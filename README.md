@@ -1,46 +1,36 @@
-# SC-OBS-Plugin
+# Citizen HUD / SC-OBS-Plugin
 
-**Version 0.1.0-alpha** · Windows 10/11 x64 · Star Citizen SDK 5.0.4
+**0.2.0-alpha · Windows 10/11 x64 · SDK 5.0.4**
 
-Citizen HUD bereitet Live-Telemetrie aus Star Citizen für einzelne OBS-Anzeigen auf. Der mitgelieferte unveränderte CIG Telemetry Viewer dient parallel als Dashboard auf einem zweiten Bildschirm. Spiel, Viewer und OBS laufen auf demselben PC.
+**[www.Projekt1492.de by Chlorex](https://www.Projekt1492.de)**
 
-Das Projekt ist ein eigenständiges Begleitprogramm mit OBS-Browserquellen, kein natives OBS-Plugin. Es ist inoffiziell, unabhängig von CIG/RSI und wird von diesen weder unterstützt noch empfohlen.
+Ein eigenständiges, lokal laufendes Begleitprogramm für individuelle Star-Citizen-Overlays in OBS. Es ist kein natives OBS-Plugin. Inoffiziell, unabhängig von CIG/RSI und von diesen weder unterstützt noch empfohlen.
 
-## Windows-Download
+## Download
 
-**[0.1.0-alpha herunterladen](https://github.com/Chlorex/SC-OBS-Plugin/releases/tag/v0.1.0-alpha)**
+**[Windows-Release 0.2.0-alpha](https://github.com/Chlorex/SC-OBS-Plugin/releases/tag/v0.2.0-alpha)**
 
-Unter Assets das Paket **SC-OBS-Plugin-0.1.0-alpha-win-x64.zip** wählen, vollständig entpacken und **CitizenHUD.exe** doppelklicken. Einrichtungsfenster und CIG Telemetry Viewer öffnen sich gemeinsam. Node.js, npm und das SDK müssen nicht separat installiert werden. Der Viewer benötigt das Windows-Systemmodul WebView2.
+SC-OBS-Plugin-0.2.0-alpha-win-x64.zip vollständig entpacken und **CitizenHUD.exe** starten. Keine Node.js-, npm- oder SDK-Installation nötig. Das Paket startet nur Citizen HUD. Die eigene EXE ist nicht digital signiert.
 
-Die EXE ist ein nicht digital signierter Alpha-Build. Die ZIP-Datei enthält Lizenzhinweise und eine Kurzanleitung. GitHubs automatisch erzeugte „Source code“-Archive enthalten den Dokumentationsstand und sind kein startfähiges Windows-Paket.
+## Instrumentenkatalog
+
+- **210 Instrumente in 16 Kategorien**, automatisch aus allen 179 einfachen und wiederholten SDK-Datenpfaden sowie strukturierten und abgeleiteten Anzeigen erstellt.
+- Kategorien als Buttons, aktive Kategorie farbig hervorgehoben.
+- Suchfeld und Instrument-Dropdown; die Auswahl zeigt Datenpfad, Beschreibung, OBS-Link und Vorschau.
+- [Vollständige Liste aller Instrumente](docs/datenkatalog.md).
+- Zehn inspirierte Hersteller-/Fraktionsfarbprofile und manuelle Anpassung von vier Farbrollen per Farbrad, RGB oder Hex.
+- Der OBS-Link speichert Instrument und Farben. Fehlende Live-Werte bleiben im Stream unsichtbar; Beispieldaten erscheinen nur in der markierten Vorschau.
 
 ## Dokumentation
 
-- [Download und erster Start](docs/installation.md)
-- [OBS-Adressen und Bedienung](docs/bedienung.md)
-- [Technischer Aufbau und Datenregeln](docs/architektur.md)
-- [Prüfstand und bekannte Einschränkungen](docs/pruefstand.md)
+- [Installation](docs/installation.md)
+- [Bedienung und OBS-Einrichtung](docs/bedienung.md)
+- [Datenkatalog](docs/datenkatalog.md)
+- [Farbprofile und manuelle Farbauswahl](docs/farben.md)
+- [Architektur](docs/architektur.md)
+- [Prüfstand und Grenzen](docs/pruefstand.md)
 - [Änderungsprotokoll](CHANGELOG.md)
 
-## Funktionsumfang
+Der aktuelle Repository-Stand enthält Dokumentation, keinen Anwendungscode. Der Code bleibt lokal für eine mögliche spätere Veröffentlichung erhalten. Frühere Quellcode-Commits bleiben in der Git-Historie. GitHubs automatisch erzeugte „Source code“-Archive sind keine Windows-Anwendung.
 
-- Frei positionierbare OBS-Instrumente im Cockpit-/HUD-Stil für Schilde, Geschwindigkeit und Gesundheit.
-- Schiffszustand beim Steuern eines Raumschiffs; Spielergesundheit zu Fuß, in EVA, als Passagier und im Turm.
-- Kurzer Farbimpuls bei sinkenden Schild- oder Gesundheitswerten.
-- Lokale Verarbeitung, optionale Passphrase-Speicherung per Windows-DPAPI und markierter Demomodus.
-- Gegnerquelle vorbereitet, bis zur Bestätigung einer zuverlässigen Datenquelle ausgeblendet.
-
-Die Tests bestehen auch mit der EXE aus dem frisch entpackten ZIP. Der gemeinsame Windows-Start mit Einrichtungsfenster und Viewer wurde geprüft. Die Live-Prüfung mit Star Citizen und OBS steht noch aus.
-
-## Repository und Quellcode
-
-Der aktuelle Branch und der Release-Tag enthalten Dokumentation. Der Anwendungscode wurde auf Wunsch aus dem aktuellen Repository-Stand entfernt und bleibt lokal für eine mögliche spätere Veröffentlichung erhalten. Frühere Quellcode-Commits bleiben in der Git-Historie vorhanden; es wurde keine Historie umgeschrieben.
-
-## Quellen und Kontakt
-
-- [Offizielles SDK](https://github.com/cig-oss/starcitizen-sdk)
-- [RSI API-Referenz](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/)
-- [Protocol Buffers](https://protobuf.dev/)
-- [Support und Datenschutzkontakt](https://github.com/Chlorex/SC-OBS-Plugin/issues)
-
-SDK, Viewer und Drittkomponenten behalten ihre jeweiligen Lizenzbedingungen. Vollständige Hinweise liegen dem ZIP bei. Keine Passphrasen, Verwaltungsschlüssel oder persönlichen Telemetriedaten in Issues veröffentlichen.
+Support und Datenschutzkontakt: [GitHub Issues](https://github.com/Chlorex/SC-OBS-Plugin/issues). Keine Passphrasen, Verwaltungsschlüssel oder persönlichen Telemetriedaten in Issues posten.
