@@ -1,4 +1,4 @@
-# Farbprofile – 0.3.0-alpha
+# Farbprofile – 0.4.0-alpha
 
 **[www.Projekt1492.de by Chlorex](https://www.Projekt1492.de)**
 

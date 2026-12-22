@@ -1,4 +1,4 @@
-# Verfügbare Instrumente – 0.3.0-alpha
+# Verfügbare Instrumente – 0.4.0-alpha
 
 Automatisch aus allen darstellbaren Datenfeldern des SDK 5.0.4 erstellt. Die Verfügbarkeit hängt vom Spielzustand und den aktivierten Telemetrieoptionen ab. Wiederholte Daten werden als beschriftete Listen dargestellt. Debugdaten benötigen „Game Telemetry Debug Info“. Keine Gegnerzahl ist im Schema enthalten.
 

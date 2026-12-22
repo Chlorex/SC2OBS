@@ -1,5 +1,16 @@
 # Änderungsprotokoll
 
+## 0.4.0-alpha
+
+- PayPal-Spendenbutton unter der Versionsnummer mit Button-ID UEJWNQLDVGCX2.
+- Eigenes Windows-Fenster mit WebView2 und SC2OBS-Tray-Symbol.
+- Beim Fenster-Schließen Auswahl zwischen Beenden, Weiterlaufen im Tray und Abbrechen.
+- Tray-Menü Öffnen, Spenden, Schließen; Doppelklick und erneuter Programmstart öffnen das Fenster.
+- Telemetrie und OBS-Quellen bleiben im Tray aktiv; Beenden räumt den lokalen Dienst auf.
+- PayPal wird ausschließlich im Standardbrowser geöffnet; Buttonbild liegt lokal bei.
+- WebView2- und .NET-Framework-Voraussetzungen dokumentiert.
+
+
 ## 0.3.0-alpha
 
 - Projekt und Anwendung in SC2OBS umbenannt.

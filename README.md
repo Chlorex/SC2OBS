@@ -2,7 +2,7 @@
 
 ![SC2OBS Logo](assets/sc2obs-logo.png)
 
-**0.3.0-alpha · Windows 10/11 x64 · SDK 5.0.4**
+**0.4.0-alpha · Windows 10/11 x64 · SDK 5.0.4**
 
 **[www.Projekt1492.de by Chlorex](https://www.Projekt1492.de)**
 
@@ -10,9 +10,17 @@ Ein eigenständiges, lokal laufendes Begleitprogramm für individuelle Star-Citi
 
 ## Download
 
-**[Windows-Release 0.3.0-alpha](https://github.com/Chlorex/SC2OBS/releases/tag/v0.3.0-alpha)**
+**[Windows-Release 0.4.0-alpha](https://github.com/Chlorex/SC2OBS/releases/tag/v0.4.0-alpha)**
 
-SC2OBS-0.3.0-alpha-win-x64.zip vollständig entpacken und **SC2OBS.exe** starten. Keine Node.js-, npm- oder SDK-Installation nötig. Das Paket startet nur SC2OBS. Die eigene EXE ist nicht digital signiert.
+SC2OBS-0.4.0-alpha-win-x64.zip vollständig entpacken und **SC2OBS.exe** starten. Keine Node.js-, npm- oder SDK-Installation nötig. SC2OBS startet als eigenes Windows-Fenster mit Tray-Symbol. Die eigene EXE ist nicht digital signiert.
+
+## Fenster, Systemtray und Spenden
+
+- PayPal-Spendenbutton direkt unter der Versionsnummer; öffnet die Spendenseite von Chlorex im Standardbrowser.
+- Beim Schließen: **Beenden**, **Im Tray weiterlaufen** oder **Abbrechen**.
+- Im Tray laufen Telemetrie und OBS-Quellen weiter. Rechtsklick: **Öffnen**, **Spenden**, **Schließen**.
+- Ein erneuter Programmstart öffnet die vorhandene Instanz.
+- Das Paket benötigt .NET Framework 4.8 und Microsoft Edge WebView2 Runtime. Beides ist auf aktuellen Windows-Systemen üblicherweise vorhanden; [Installation](docs/installation.md).
 
 ## Instrumentenkatalog
 

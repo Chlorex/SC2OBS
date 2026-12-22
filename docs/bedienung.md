@@ -1,4 +1,4 @@
-# Bedienung – 0.3.0-alpha
+# Bedienung – 0.4.0-alpha
 
 **[www.Projekt1492.de by Chlorex](https://www.Projekt1492.de)**
 
@@ -37,3 +37,17 @@ Verarbeitung und Dienste bleiben auf 127.0.0.1, Ports 2942 und 29420. Es gibt ke
 Verbindungseinstellungen liegen unter **%LOCALAPPDATA%\CitizenHUD**. Die Auswahl des Designers wird im lokalen Browserspeicher behalten. Jeder kopierte Link enthält seine eigene Farbkonfiguration. session.json enthält einen lokalen Verwaltungsschlüssel und gehört nicht in einen Stream.
 
 Zum Beenden **Begleitprogramm beenden** wählen. Nach dem Beenden lässt sich der Einstellungsordner zum Löschen gespeicherter Verbindungsdaten entfernen. Support und Datenschutzkontakt: [GitHub Issues](https://github.com/Chlorex/SC2OBS/issues).
+
+## Fenster schließen und Systemtray
+
+Beim Klick auf das Fenster-X oder Alt+F4 erscheint eine Auswahl:
+
+- **Beenden:** schließt Fenster, Tray-Symbol und Telemetriedienst. OBS erhält anschließend keine aktuellen Werte mehr.
+- **Im Tray weiterlaufen:** blendet nur das Fenster aus; die Telemetrie bleibt aktiv.
+- **Abbrechen:** lässt das Fenster geöffnet.
+
+Rechtsklick auf das SC2OBS-Symbol: **Öffnen**, **Spenden**, **Schließen**. Öffnen und Doppelklick stellen das Fenster wieder her. Schließen beendet das Programm vollständig. Ein erneuter Start von SC2OBS.exe öffnet die laufende Instanz erneut. Windows kann das Symbol unter „Ausgeblendete Symbole“ einsortieren.
+
+## Freiwillige Spende
+
+Unter der Versionsnummer befindet sich der PayPal-Button. Er und der Tray-Menüpunkt Spenden öffnen dieselbe Spendenseite im Standardbrowser. Die Zahlung erfolgt ausschließlich bei PayPal; ein Klick löst keine Zahlung aus.
