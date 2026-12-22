@@ -1,4 +1,4 @@
-# Architektur – 0.6.0-alpha
+# Architektur – 0.7.0-beta
 
 **www.Projekt1492.de by Chlorex**
 
@@ -25,3 +25,7 @@ Ein gemeinsamer DE/EN/FR-Katalog liefert UI-Texte, Instrumentbezeichnungen, Enum
 179 einfache bzw. wiederholte SDK-Datenpfade ergeben mit Zusatzanzeigen 210 Instrumente. Vertragsdetails werden revisionsabhängig gehalten, Ereignisse kurz angezeigt und veraltete Werte nach zwei Sekunden ausgeblendet. Gesundheits-/Schildverlust löst Wertverlustimpulse aus; er beweist keinen Schusstreffer.
 
 Jede Instrumentinstanz hält höchstens 122 Kurvenpunkte für 60 Sekunden im Speicher. Empfangszeit und Kontextgeneration verhindern doppelte Samples und Verbindungen unterschiedlicher Spielkontexte. Keine dauerhafte Messwertaufzeichnung und kein Tracking. PayPal öffnet nur nach Nutzeraktion im Standardbrowser; das Buttonbild liegt lokal bei.
+
+## Externes SDK im Quelltext-Build
+
+SDK-Schemas und Feldkatalog bleiben außerhalb des Git-Repositorys. SCDDB_SDK_DIR gibt den lokalen SDK-Pfad an. app/catalog.json, SDK-Deskriptor und eine lokale Katalogdokumentation werden beim Start bzw. Build erzeugt und von Git ausgeschlossen. Der Anwendungsquelltext enthält die eigene Logik und die zur Integration notwendigen API-Bezeichner.

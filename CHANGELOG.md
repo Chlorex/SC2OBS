@@ -1,5 +1,15 @@
 # Änderungsprotokoll
 
+## 0.7.0-beta
+
+- Aktuellen eigenen Anwendungsquelltext einschließlich Weboberfläche, Dashboard, Windows-Fenstern, Sprachen und Tests veröffentlicht.
+- Build-Skripte und festgelegte Abhängigkeiten für den Windows-Build ergänzt.
+- Versionsangaben in Anwendung, API, Kataloggenerator und Windows-Metadaten aktualisiert.
+- Cloud-Imperium-SDK, Protobuf-Schemas, Feldkataloge und erzeugte Katalogdaten vom Repository ausgeschlossen.
+- SDK-Pfad wird extern über SCDDB_SDK_DIR bereitgestellt; Kataloge entstehen nur lokal.
+- Bisherige generierte Katalogdokumentation aus dem aktuellen Git-Stand entfernt und durch Verweise auf die offizielle API-Dokumentation ersetzt.
+
+
 ## 0.6.0-alpha
 
 - Projekt, Anwendung, Windows-Dateien und Repository in SCDDB – Star Citizen Data DashBoard umbenannt.

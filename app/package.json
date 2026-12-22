@@ -1,0 +1,18 @@
+{
+  "name": "scddb-local",
+  "version": "0.7.0-beta",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "prestart": "node tools/build-catalog.mjs",
+    "pretest": "node tools/build-catalog.mjs",
+    "catalog": "node tools/build-catalog.mjs"
+  },
+  "dependencies": {
+    "@grpc/grpc-js": "1.14.0",
+    "@grpc/proto-loader": "0.8.0",
+    "protobufjs": "7.6.6"
+  }
+}

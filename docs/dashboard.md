@@ -1,4 +1,4 @@
-# Dashboard – 0.6.0-alpha
+# Dashboard – 0.7.0-beta
 
 **www.Projekt1492.de by Chlorex**
 

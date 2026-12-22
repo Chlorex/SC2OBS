@@ -1,4 +1,4 @@
-# Live-OBS-Quellen – 0.6.0-alpha
+# Live-OBS-Quellen – 0.7.0-beta
 
 **www.Projekt1492.de by Chlorex**
 
@@ -22,7 +22,7 @@ Quellen-IDs bleiben beim Update erhalten, solange der Datenordner beibehalten wi
 
 ## Vorschau und Verlauf
 
-Direkt nach der Instrumentauswahl folgt **03 / OBS-Link & Vorschau**, darunter **04 / Overlay-Farben**. Geeignete Einzelmesswerte bieten einen Haken für die letzten 60 Sekunden. Bei Herzfrequenz ist er standardmäßig gesetzt. Für Namen, Listen, Statusschalter, Auswahlnummern und Zeitstempel gibt es keine Kurve. Die [Instrumentenliste](datenkatalog.md) zeigt die Eignung.
+Direkt nach der Instrumentauswahl folgt **03 / OBS-Link & Vorschau**, darunter **04 / Overlay-Farben**. Geeignete Einzelmesswerte bieten einen Haken für die letzten 60 Sekunden. Bei Herzfrequenz ist er standardmäßig gesetzt. Für Namen, Listen, Statusschalter, Auswahlnummern und Zeitstempel gibt es keine Kurve. Die [Instrumentenliste](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/) zeigt die Eignung.
 
 Live-Verläufe bauen sich mit eintreffenden Messwerten auf. Es bleiben höchstens 122 Punkte bzw. 60 Sekunden im Speicher. Fehlende Werte, Verbindungswechsel, Respawn und Spieler-/Schiffswechsel beginnen eine neue Kurve. Reines Gehen/Laufen setzt sie nicht zurück. Zwischenzeitliche Messspitzen können bei der Begrenzung auf zwei Punkte je Sekunde verloren gehen.
 

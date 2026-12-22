@@ -1,4 +1,4 @@
-# Prüfstand – 0.6.0-alpha
+# Prüfstand – 0.7.0-beta
 
 **www.Projekt1492.de by Chlorex**
 
@@ -23,3 +23,7 @@ Eigenes Dashboard-Fenster über die Auswahl im Hauptfenster geöffnet, Vollbild 
 ## Grenzen
 
 Die Live-Prüfung mit laufendem Star Citizen und OBS bleibt erforderlich. SDK-Werte sind kontextabhängig; Debugwerte benötigen die Spieloption für Debug-Telemetrie. Eine verlässliche verbleibende Gegnerzahl sowie detaillierte Mining-/Salvage-Werte wie Erzgehalt oder RMC-Menge fehlen im untersuchten Schema. Gesundheits-/Schildverlust beweist keinen Schusstreffer. Die EXE ist nicht digital signiert.
+
+## Quelltextveröffentlichung 0.7.0-beta
+
+Abhängigkeiten wurden anhand der Lockdateien im vorbereiteten Quelltext-Checkout installiert. Alle 20 Tests bestanden. Katalog und Tests verwenden ein separat bereitgestelltes SDK über SCDDB_SDK_DIR. Auch Windows-Build, Integrationstest mit der gebauten 0.7.0-beta-Laufzeit und native Prüfungen waren erfolgreich. SDK-Dateien und generierte Kataloge werden nicht veröffentlicht.

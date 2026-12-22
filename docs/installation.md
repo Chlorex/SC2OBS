@@ -1,4 +1,6 @@
-# Installation – 0.6.0-alpha
+# Installation – 0.7.0-beta
+
+Für den Quelltext **0.7.0-beta** gilt die [Entwicklungsanleitung](entwicklung.md). Die folgende Anleitung bezieht sich auf das weiterhin verfügbare Binärpaket 0.6.0-alpha.
 
 Projektquelle: **[www.Projekt1492.de by Chlorex](https://www.Projekt1492.de)**
 

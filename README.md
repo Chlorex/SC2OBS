@@ -4,7 +4,7 @@
 
 <img src="assets/scddb-logo.png" alt="SCDDB Logo" width="240">
 
-**0.6.0-alpha · Windows 10/11 x64 · SDK 5.0.4**
+**Quelltext 0.7.0-beta · Windows 10/11 x64 · externes SDK 5.0.4**
 
 **[www.Projekt1492.de by Chlorex](https://www.Projekt1492.de)**
 
@@ -12,9 +12,15 @@ SCDDB stellt Star-Citizen-Telemetrie als individuelles Dashboard und als frei po
 
 ## Download
 
-**[Windows-Release 0.6.0-alpha](https://github.com/Chlorex/SCDDB/releases/tag/v0.6.0-alpha)**
+**[Letztes vorgebautes Windows-Paket: 0.6.0-alpha](https://github.com/Chlorex/SCDDB/releases/tag/v0.6.0-alpha)**
 
 ZIP vollständig entpacken und **SCDDB.exe** starten. Alle Dateien zusammenlassen. Benötigt .NET Framework 4.8 und Microsoft Edge WebView2 Runtime. Node.js und der SDK-Deskriptor sind eingebettet. Die Anwendung ist nicht digital signiert.
+
+## Quelltext 0.7.0-beta
+
+Der aktuelle Anwendungsquelltext mit Weboberfläche, Dashboard, Sprachdateien, nativen Windows-Fenstern, Tests und Build-Skripten liegt unter [app](app). [Entwicklungs- und Build-Anleitung](docs/entwicklung.md).
+
+**Cloud-Imperium-Daten sind nicht Bestandteil dieses Repositorys.** SDK, Protobuf-Schemas und Feldkatalog werden separat bereitgestellt. Mit SCDDB_SDK_DIR wird auf das externe SDK verwiesen; der benötigte Katalog wird ausschließlich lokal erzeugt und bleibt von Git ausgeschlossen. Die Instrumentenübersicht innerhalb der laufenden Anwendung bleibt verfügbar.
 
 ## Live-Einstellungen für OBS
 
@@ -57,7 +63,7 @@ Beim Schließen des Hauptfensters: **Beenden**, **Im Tray weiterlaufen**, **Abbr
 - [Bedienung](docs/bedienung.md)
 - [Dashboard](docs/dashboard.md)
 - [Live-OBS-Quellen und Verlauf](docs/overlay.md)
-- [Vollständiger Datenkatalog](docs/datenkatalog.md)
+- [Vollständiger Datenkatalog](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/)
 - [Farbprofile](docs/farben.md)
 - [Architektur](docs/architektur.md)
 - [Prüfstand und Grenzen](docs/pruefstand.md)
@@ -66,7 +72,7 @@ Beim Schließen des Hauptfensters: **Beenden**, **Im Tray weiterlaufen**, **Abbr
 
 Kein Tracking oder Upload von Spielwerten. Einstellungen liegen unter **%LOCALAPPDATA%\SCDDB**. Vorhandene geschützte Passphrasen und Darstellungsdateien aus dem früheren Ordner CitizenHUD werden bei Bedarf übernommen; das bisherige WebView2-Profil kann zur Übernahme lokaler Designer-Präferenzen weiterverwendet werden. Vor dem Update die vorherige Version vollständig beenden.
 
-Der aktuelle Repository-Stand enthält Dokumentation und Branding, keinen Anwendungscode. Frühere Quellcode-Commits bleiben in der Git-Historie. GitHubs automatisch erzeugte „Source code“-Archive sind keine Windows-Anwendung.
+Der aktuelle Repository-Stand enthält den eigenen Anwendungsquelltext, Tests, Build-Skripte, Dokumentation und Branding. Er enthält keine SDK-Dateien oder generierten CIG-Kataloge. GitHubs „Source code“-Archive enthalten Quelltext und sind keine direkt startbare Windows-Anwendung.
 
 Support und Datenschutzkontakt: [GitHub Issues](https://github.com/Chlorex/SCDDB/issues). Keine Passphrasen, Verwaltungsschlüssel oder persönlichen Telemetriedaten veröffentlichen.
 

@@ -1,4 +1,4 @@
-# Bedienung – 0.6.0-alpha
+# Bedienung – 0.7.0-beta
 
 **[www.Projekt1492.de by Chlorex](https://www.Projekt1492.de)**
 
@@ -6,7 +6,7 @@
 
 Unter **Instrumentenkatalog** eine Kategorie anklicken. Der aktive Button hebt sich farblich ab. Das Dropdown enthält ausschließlich Instrumente dieser Kategorie; **Alle** zeigt den vollständigen Katalog. Das Suchfeld filtert innerhalb der Kategorie nach Name, Datenpfad und Beschreibung.
 
-Die Auswahl aktualisiert Beschreibung, Verfügbarkeit, OBS-Link und Vorschau. Die [vollständige Liste](datenkatalog.md) enthält 210 Instrumente. Spielzustand und Telemetrieoptionen bestimmen, welche Werte tatsächlich vorliegen. Debugwerte benötigen „Game Telemetry Debug Info“.
+Die Auswahl aktualisiert Beschreibung, Verfügbarkeit, OBS-Link und Vorschau. Die [vollständige Liste](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/) enthält 210 Instrumente. Spielzustand und Telemetrieoptionen bestimmen, welche Werte tatsächlich vorliegen. Debugwerte benötigen „Game Telemetry Debug Info“.
 
 Wiederholte Daten wie Waffen, Gegenmaßnahmen oder Ortsnamen werden als indizierte Textlisten dargestellt. Schildseiten sind zusätzlich einzeln auswählbar. Missionsziel-Zähler zählen Aufgaben, keine Gegner. Die SDK-Schnittstelle enthält keinen verlässlichen Zähler verbleibender Gegner; dafür wird kein erfundener Wert angeboten.
 

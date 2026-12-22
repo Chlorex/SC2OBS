@@ -4,7 +4,9 @@
 
 www.Projekt1492.de by Chlorex – https://www.Projekt1492.de
 
-Extrayez l’intégralité du ZIP et lancez SCDDB.exe. Gardez tous les fichiers ensemble.
+La version actuelle du code source est 0.7.0-beta. Le dernier paquet Windows précompilé est [0.6.0-alpha](https://github.com/Chlorex/SCDDB/releases/tag/v0.6.0-alpha).
+
+Pour ce paquet binaire, extrayez l’intégralité du ZIP et lancez SCDDB.exe. Gardez tous les fichiers ensemble.
 Windows 10/11 x64, .NET Framework 4.8 et Microsoft Edge WebView2 Runtime sont requis.
 Node.js et le descripteur du SDK sont inclus. L’application n’est pas signée.
 
@@ -41,7 +43,7 @@ garder les identifiants des sources.
 
 Aucun suivi ni envoi de données de jeu. Les courbes restent 60 secondes en mémoire.
 PayPal ne s’ouvre qu’après un clic. Ne publiez ni phrase secrète ni session.json.
-Le code source n’est pas publié actuellement. Les essais réels avec le jeu et OBS
+Le code source de l’application est disponible dans app/. Les fichiers du SDK Cloud Imperium et les catalogues générés sont exclus de Git. Fournissez le SDK séparément via SCDDB_SDK_DIR ; voir les [instructions de développement](docs/entwicklung.md). Les essais réels avec le jeu et OBS
 restent nécessaires. Documentation : https://github.com/Chlorex/SCDDB
 
 Star Citizen® est une marque de Cloud Imperium Rights LLC. Les noms du jeu

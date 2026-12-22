@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "@iarna/toml": "2.2.5",
+    "esbuild": "0.25.12",
+    "postject": "1.0.0-alpha.6",
+    "rcedit": "4.0.1"
+  }
+}
