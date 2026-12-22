@@ -1,43 +1,37 @@
-# OBS-Overlay – 0.5.0-alpha
+# Live-OBS-Quellen – 0.6.0-alpha
 
-**[www.Projekt1492.de by Chlorex](https://www.Projekt1492.de)**
+**www.Projekt1492.de by Chlorex**
 
-Jedes Instrument bleibt eine eigenständige OBS-Browserquelle mit **480 × 180**. Titel und Messwert sind zentriert, der Titel ist größer. Projektzeile und SC/LIVE-Kennung erscheinen im Overlay nicht mehr. Die Kennzeichnung für Demo- und Vorschauwerte bleibt sichtbar.
+Jedes Instrument ist eine eigenständige OBS-Browserquelle mit **480 × 180**. Titel und Messwerte sind zentriert; Projektzeile und SC/LIVE-Kennung sind entfernt. Demo- und Vorschauwerte bleiben gekennzeichnet.
 
-## Anordnung
+## Feste Quellen-ID
 
-Nach **02 / Instrumentenkatalog** folgt **03 / OBS-Link & Vorschau**. **04 / Overlay-Farben** steht darunter. Änderungen am Instrument aktualisieren Link und Vorschau.
+Instrument auswählen und den Link einmal in OBS einfügen. Der Link hat die Form:
 
-## Verlaufskurve
+    http://127.0.0.1:29420/overlay?source=<Quellen-ID>
 
-Bei geeigneten numerischen Einzelwerten ist **Verlaufskurve anzeigen · letzte 60 Sekunden** verfügbar. Beispiele: Herzfrequenz, Geschwindigkeit, Schilde, Gesundheit, Temperaturen, FPS und Ping. Für Texte, Statusschalter, Listen, Zeitstempel und Auswahlnummern gibt es keine Kurve. Die [vollständige Instrumentenliste](datenkatalog.md) zeigt die Eignung pro Feld.
+Farben, Transparenz, Verlauf und Sprache kommen aus den lokal gespeicherten Einstellungen und werden bei Änderungen automatisch aktualisiert. Die Quellen-ID und die URL bleiben gleich; ein Neuladen in OBS ist nicht nötig. Jede Instrumentauswahl hat ein eigenes Standardprofil. Beim Wechsel zu einem anderen Instrument werden dessen Einstellungen geladen.
 
-**Herzfrequenz (`actor.vitals.heartRate`) hat die Kurve standardmäßig eingeschaltet.** Sie lässt sich ebenfalls deaktivieren. Die Einstellung wird pro Instrument lokal gespeichert. Jeder kopierte Link enthält seine eigene Kurvenwahl.
+Dashboard-Kacheln besitzen unabhängige Profile und können über ihr Kontextmenü eigene feste OBS-Links liefern. So sind auch unterschiedliche Varianten desselben Instruments möglich.
 
-Der Verlauf zeigt bis zu 60 Sekunden und baut sich mit den eintreffenden Messwerten auf. Kleine Skalenwerte links geben Minimum und Maximum der dargestellten Achse an. Prozentwerte nutzen mindestens 0–100 %, andere Werte eine automatisch angepasste Skala. Die Einheit entspricht dem Zahlenwert des Instruments.
+## Ältere Links
 
-Die Quelle hält maximal 122 Messpunkte im Arbeitsspeicher und übernimmt bis zu zwei Punkte pro Sekunde. Zwischenzeitliche Messspitzen können dadurch verloren gehen. Wiederholte SSE-Ausgaben desselben Spiel-Frames erzeugen keine zusätzlichen Messpunkte. Bei Neuladen, neuer Verbindung, Respawn, Wechsel von Spieler/Schiff oder mindestens zwei Sekunden ohne frische Messwerte beginnt eine neue Kurve. Reines Gehen/Laufen setzt sie nicht zurück.
+Links mit field= oder den früheren widget-Namen funktionieren weiter. Sobald für das Instrument ein Standardprofil gespeichert ist, folgen diese Links dessen Einstellungen. Ihre alten Farbparameter werden dann durch das Live-Profil ersetzt. Mehrere alte Links desselben Instruments teilen dieses Profil. Ohne vorhandenes Standardprofil gelten die ursprünglichen URL-Einstellungen, mit 50 % Transparenz als Standard.
 
-Die gekennzeichnete Beispielvorschau kann bereits eine künstliche Kurve zeigen. Der kopierte OBS-Link enthält keinen Vorschauparameter und erzeugt keine künstlichen Spielwerte. Eine echte Quelle zeigt bei fehlenden Werten weiterhin kein Instrument.
+Quellen-IDs bleiben beim Update erhalten, solange der Datenordner beibehalten wird. Wird er gelöscht oder eine einzelne Browserquelle auf einen anderen PC ohne Einstellungsdatei übertragen, fehlt das zugehörige Profil und die Quelle bleibt leer.
 
-## Hintergrundtransparenz
+## Vorschau und Verlauf
 
-Unter **04 / Overlay-Farben**:
+Direkt nach der Instrumentauswahl folgt **03 / OBS-Link & Vorschau**, darunter **04 / Overlay-Farben**. Geeignete Einzelmesswerte bieten einen Haken für die letzten 60 Sekunden. Bei Herzfrequenz ist er standardmäßig gesetzt. Für Namen, Listen, Statusschalter, Auswahlnummern und Zeitstempel gibt es keine Kurve. Die [Instrumentenliste](datenkatalog.md) zeigt die Eignung.
 
-- **0 %:** Hintergrund deckend.
-- **50 %:** Standard, halbtransparenter Hintergrund.
-- **100 %:** Hintergrund vollständig transparent.
+Live-Verläufe bauen sich mit eintreffenden Messwerten auf. Es bleiben höchstens 122 Punkte bzw. 60 Sekunden im Speicher. Fehlende Werte, Verbindungswechsel, Respawn und Spieler-/Schiffswechsel beginnen eine neue Kurve. Reines Gehen/Laufen setzt sie nicht zurück. Zwischenzeitliche Messspitzen können bei der Begrenzung auf zwei Punkte je Sekunde verloren gehen.
 
-Text, Rahmen, Balken und Kurve bleiben sichtbar. Auch die Hintergrundfläche eines Schadensimpulses berücksichtigt den Regler. Farbprofil und manuelle Farbanpassung bleiben unabhängig davon nutzbar.
+Die Achsenwerte stehen links; Prozentwerte verwenden mindestens 0–100 %, andere Werte eine angepasste Skala. Zahlenformat und Titel folgen der gewählten Sprache. Die Kennzeichnung Vorschau erlaubt künstliche Beispielwerte und Beispielkurven nur im Einrichtungsfenster. Der kopierte OBS-Link enthält keinen Vorschauparameter.
 
-## OBS-Link aktualisieren
+## Transparenz
 
-Beispiel für Herzfrequenz mit Kurve und 50 % Hintergrundtransparenz:
-
-`http://127.0.0.1:29420/overlay?field=actor.vitals.heartRate&theme=rsi&transparency=50&history=1`
-
-Nach Änderungen **Link kopieren** wählen und die URL der betreffenden OBS-Browserquelle ersetzen. Bestehende Quellen ändern ihre Einstellungen erst mit einer neuen URL. Ältere Links ohne Transparenzparameter verwenden 50 %; Herzfrequenz ohne Kurvenparameter verwendet ihre eingeschaltete Standardeinstellung.
+0 % bedeutet deckender Hintergrund, 50 % ist Standard und 100 % vollständig transparent. Text, Rahmen, Balken und Kurve bleiben sichtbar. Die Hintergrundfläche eines Schadensimpulses berücksichtigt den Regler ebenfalls.
 
 ## Datenschutz
 
-Es ist keine Tracking-Funktion eingebaut. Die Kurvenmesswerte bleiben im Speicher der jeweiligen lokalen Browserquelle und werden weder dauerhaft gespeichert noch an externe Server übermittelt. Nur Instrumentauswahl, Farb- und Darstellungspräferenzen werden lokal gespeichert.
+Keine Tracking-Funktion. Messwertverläufe bleiben im Speicher der lokalen Browserquelle. Nur Darstellungspräferenzen und Dashboard-Layout werden lokal gespeichert. Die Übernahme der Einstellungen verwendet ausschließlich den lokalen SCDDB-Dienst.

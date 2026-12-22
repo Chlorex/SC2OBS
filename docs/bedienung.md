@@ -1,4 +1,4 @@
-# Bedienung – 0.5.0-alpha
+# Bedienung – 0.6.0-alpha
 
 **[www.Projekt1492.de by Chlorex](https://www.Projekt1492.de)**
 
@@ -12,7 +12,7 @@ Wiederholte Daten wie Waffen, Gegenmaßnahmen oder Ortsnamen werden als indizier
 
 ## OBS-Link und Vorschau
 
-Nach Instrument- und Farbauswahl **Link kopieren** wählen. In OBS eine Browserquelle mit **480 × 180** anlegen und den Link einfügen. Instrument und Farben sind Teil der Adresse. Jede Quelle ist unabhängig positionier- und skalierbar.
+Nach Instrument- und Farbauswahl **Link kopieren** wählen. In OBS eine Browserquelle mit **480 × 180** anlegen und den festen Quellen-Link einmal einfügen. Farben, Transparenz und Verlauf werden danach automatisch übernommen. Jede Quelle ist unabhängig positionier- und skalierbar. Die Details zu Standardprofilen, alten Links und unabhängigen Dashboard-Profilen stehen unter [Live-OBS-Quellen](overlay.md).
 
 Die eingebettete Vorschau zeigt bei fehlenden Live-Daten ein ausdrücklich als **VORSCHAU / BEISPIELDATEN** markiertes Beispiel. Dieser Vorschauparameter ist nicht im kopierten OBS-Link enthalten. Der Stream zeigt nur aktuelle Live-Daten oder ausdrücklich aktivierte **DEMO**-Daten. Ohne Wert bleibt das Instrument transparent.
 
@@ -20,13 +20,13 @@ Textlisten und längere Texte werden im kompakten Instrument umgebrochen und bei
 
 ## Farben
 
-Im Dropdown **Hersteller / Fraktion** ein Profil wählen oder **Manuelle Farbanpassung**. In der manuellen Auswahl erscheinen vier rechteckige Farbfelder. Ein Klick öffnet Farbrad, Helligkeit, System-Farbwähler sowie RGB- und Hex-Eingabe. **Farbe übernehmen** aktualisiert Vorschau und Link. Details: [Farben](farben.md).
+Im Dropdown **Hersteller / Fraktion** ein Profil wählen oder **Manuelle Farbanpassung**. In der manuellen Auswahl erscheinen vier rechteckige Farbfelder. Ein Klick öffnet Farbrad, Helligkeit, System-Farbwähler sowie RGB- und Hex-Eingabe. **Farbe übernehmen** aktualisiert Vorschau und bereits eingebundene OBS-Quelle bei gleichbleibendem Link. Details: [Farben](farben.md).
 
 ## Vorschau, Verlauf und Hintergrund
 
 Direkt nach der Instrumentauswahl folgt **03 / OBS-Link & Vorschau**, danach **04 / Overlay-Farben**. Bei geeigneten Zahlenwerten erscheint der Haken **Verlaufskurve anzeigen · letzte 60 Sekunden**. Bei Herzfrequenz ist er standardmäßig gesetzt; die Wahl wird pro Instrument gespeichert. Namen, Statusschalter, Auswahlnummern und Listen bieten keine Kurve.
 
-Unter den Farben steht **Hintergrundtransparenz**, Standard 50 %. 0 % bedeutet deckend, 100 % vollständig transparent. Text, Rahmen und Kurve behalten ihre Farbe. Transparenz und Kurvenwahl stehen im kopierten OBS-Link. Nach Änderungen den Link in OBS ersetzen.
+Unter den Farben steht **Hintergrundtransparenz**, Standard 50 %. 0 % bedeutet deckend, 100 % vollständig transparent. Text, Rahmen und Kurve behalten ihre Farbe. Transparenz und Kurvenwahl werden im lokalen Profil gespeichert und ohne neue URL in OBS übernommen.
 
 Details und Grenzen stehen unter [Overlay](overlay.md).
 
@@ -42,9 +42,9 @@ Nach zwei Sekunden ohne neue Frame-Sequenz verschwinden veraltete Werte. Fehlend
 
 Verarbeitung und Dienste bleiben auf 127.0.0.1, Ports 2942 und 29420. Es gibt keine Cloud-Übertragung. Mit OBS veröffentlichst du die von dir ausgewählten Instrumentwerte. Die optionale Passphrase wird per Windows-DPAPI für dein Windows-Konto gespeichert und nicht an OBS übertragen.
 
-Verbindungseinstellungen liegen unter **%LOCALAPPDATA%\CitizenHUD**. Die Auswahl des Designers wird im lokalen Browserspeicher behalten. Jeder kopierte Link enthält seine eigene Farbkonfiguration. session.json enthält einen lokalen Verwaltungsschlüssel und gehört nicht in einen Stream.
+Verbindungseinstellungen liegen unter **%LOCALAPPDATA%\SCDDB**. Profile, Sprache und Dashboard-Layout stehen in display-settings.json; nur die letzte Designer-Auswahl bleibt zusätzlich im lokalen Browserspeicher. Jeder kopierte Link verweist auf sein Profil. session.json enthält einen lokalen Verwaltungsschlüssel und gehört nicht in einen Stream.
 
-Zum Beenden **Begleitprogramm beenden** wählen. Nach dem Beenden lässt sich der Einstellungsordner zum Löschen gespeicherter Verbindungsdaten entfernen. Support und Datenschutzkontakt: [GitHub Issues](https://github.com/Chlorex/SC2OBS/issues).
+Zum Beenden **Begleitprogramm beenden** wählen. Nach dem Beenden lässt sich der Einstellungsordner zum Löschen gespeicherter Verbindungsdaten entfernen. Support und Datenschutzkontakt: [GitHub Issues](https://github.com/Chlorex/SCDDB/issues).
 
 ## Fenster schließen und Systemtray
 
@@ -54,7 +54,7 @@ Beim Klick auf das Fenster-X oder Alt+F4 erscheint eine Auswahl:
 - **Im Tray weiterlaufen:** blendet nur das Fenster aus; die Telemetrie bleibt aktiv.
 - **Abbrechen:** lässt das Fenster geöffnet.
 
-Rechtsklick auf das SC2OBS-Symbol: **Öffnen**, **Spenden**, **Schließen**. Öffnen und Doppelklick stellen das Fenster wieder her. Schließen beendet das Programm vollständig. Ein erneuter Start von SC2OBS.exe öffnet die laufende Instanz erneut. Windows kann das Symbol unter „Ausgeblendete Symbole“ einsortieren.
+Rechtsklick auf das SCDDB-Symbol: **Öffnen**, **Spenden**, **Schließen**. Öffnen und Doppelklick stellen das Fenster wieder her. Schließen beendet das Programm vollständig. Ein erneuter Start von SCDDB.exe öffnet die laufende Instanz erneut. Windows kann das Symbol unter „Ausgeblendete Symbole“ einsortieren.
 
 ## Freiwillige Spende
 

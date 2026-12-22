@@ -1,5 +1,18 @@
 # Änderungsprotokoll
 
+## 0.6.0-alpha
+
+- Projekt, Anwendung, Windows-Dateien und Repository in SCDDB – Star Citizen Data DashBoard umbenannt.
+- Neues Logo und Windows-Icon; finale Abkürzung SC + DDB.
+- Feste OBS-Quellen-IDs mit Live-Übernahme von Farben, Transparenz, Verlauf und Sprache.
+- Bestehende feldbasierte Links können dem Standardprofil folgen.
+- DE / EN / FR für Oberfläche, Instrumenttitel, Zustände, Zahlenformat, Tray und Windows-Dialoge.
+- Dashboard im Browser oder separaten Anwendungsfenster über eine Auswahl am Dashboard-Button.
+- Kacheln hinzufügen, konfigurieren, verschieben, sperren und als unabhängige OBS-Quelle verwenden.
+- Responsives 4–6-Raster, Vollbild und lokale Speicherung des Layouts.
+- Übernahme geschützter Passphrase und bestehender Darstellungsdaten; kein Tracking.
+
+
 ## 0.5.0-alpha
 
 - Projektzeile und SC/LIVE-Beschriftung aus OBS-Overlays entfernt.

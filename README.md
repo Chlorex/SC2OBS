@@ -1,62 +1,75 @@
-# SC2OBS
+# SCDDB – Star Citizen Data DashBoard
 
-![SC2OBS Logo](assets/sc2obs-logo.png)
+[Deutsch](README.md) · [English](README.en.md) · [Français](README.fr.md)
 
-**0.5.0-alpha · Windows 10/11 x64 · SDK 5.0.4**
+<img src="assets/scddb-logo.png" alt="SCDDB Logo" width="240">
+
+**0.6.0-alpha · Windows 10/11 x64 · SDK 5.0.4**
 
 **[www.Projekt1492.de by Chlorex](https://www.Projekt1492.de)**
 
-Ein eigenständiges, lokal laufendes Begleitprogramm für individuelle Star-Citizen-Overlays in OBS. Es ist kein natives OBS-Plugin. Inoffiziell, unabhängig von CIG/RSI und von diesen weder unterstützt noch empfohlen.
+SCDDB stellt Star-Citizen-Telemetrie als individuelles Dashboard und als frei positionierbare OBS-Browserquellen dar. Die Anwendung läuft lokal und ist unabhängig und inoffiziell. Bis Version 0.5 hieß das Projekt SC2OBS.
 
 ## Download
 
-**[Windows-Release 0.5.0-alpha](https://github.com/Chlorex/SC2OBS/releases/tag/v0.5.0-alpha)**
+**[Windows-Release 0.6.0-alpha](https://github.com/Chlorex/SCDDB/releases/tag/v0.6.0-alpha)**
 
-SC2OBS-0.5.0-alpha-win-x64.zip vollständig entpacken und **SC2OBS.exe** starten. Keine Node.js-, npm- oder SDK-Installation nötig. SC2OBS startet als eigenes Windows-Fenster mit Tray-Symbol. Die eigene EXE ist nicht digital signiert.
+ZIP vollständig entpacken und **SCDDB.exe** starten. Alle Dateien zusammenlassen. Benötigt .NET Framework 4.8 und Microsoft Edge WebView2 Runtime. Node.js und der SDK-Deskriptor sind eingebettet. Die Anwendung ist nicht digital signiert.
 
-## Fenster, Systemtray und Spenden
+## Live-Einstellungen für OBS
 
-- PayPal-Spendenbutton direkt unter der Versionsnummer; öffnet die Spendenseite von Chlorex im Standardbrowser.
-- Beim Schließen: **Beenden**, **Im Tray weiterlaufen** oder **Abbrechen**.
-- Im Tray laufen Telemetrie und OBS-Quellen weiter. Rechtsklick: **Öffnen**, **Spenden**, **Schließen**.
-- Ein erneuter Programmstart öffnet die vorhandene Instanz.
-- Das Paket benötigt .NET Framework 4.8 und Microsoft Edge WebView2 Runtime. Beides ist auf aktuellen Windows-Systemen üblicherweise vorhanden; [Installation](docs/installation.md).
+Instrument auswählen und den festen Quellen-Link einmal als Browserquelle mit **480 × 180** einfügen. Änderungen an Farben, Transparenz und Verlauf werden automatisch übernommen. Auch bereits geladene Quellen müssen dafür nicht neu geladen werden.
 
-## Overlay in Version 0.5
+Jedes Instrument besitzt ein eigenes Standardprofil. Ältere feldbasierte Links folgen diesem Profil, sobald es angelegt wurde. Mehrere alte Links desselben Instruments übernehmen dann dieselbe Darstellung. Für unabhängige Varianten lassen sich Dashboard-Kacheln mit eigenen Profilen anlegen und deren feste OBS-Links kopieren.
 
-- Größerer, zentrierter Titel und mittig angeordnete Messwerte.
-- Projektzeile und SC/LIVE-Beschriftung aus den OBS-Instrumenten entfernt.
-- Verlaufskurve für geeignete Einzelmesswerte per Haken; Herzfrequenz standardmäßig mit Verlauf.
-- Hintergrundtransparenz von 0 bis 100 %, Standard 50 %.
-- OBS-Link und Vorschau direkt nach der Instrumentauswahl; Farben darunter.
-- [Details zu Verlauf, Transparenz und OBS-Links](docs/overlay.md). Tracking ist nicht eingebaut.
+## Dashboard
 
-## Instrumentenkatalog
+Neben dem Verbindungsstatus **Dashboard öffnen** wählen. Eine Abfrage bietet **Im Browser öffnen**, **Als Anwendungsfenster öffnen** und **Abbrechen**.
 
-- **210 Instrumente in 16 Kategorien**, automatisch aus allen 179 einfachen und wiederholten SDK-Datenpfaden sowie strukturierten und abgeleiteten Anzeigen erstellt.
-- Kategorien als Buttons, aktive Kategorie farbig hervorgehoben.
-- Suchfeld und Instrument-Dropdown; die Auswahl zeigt Datenpfad, Beschreibung, OBS-Link und Vorschau.
-- [Vollständige Liste aller Instrumente](docs/datenkatalog.md).
-- Zehn inspirierte Hersteller-/Fraktionsfarbprofile und manuelle Anpassung von vier Farbrollen per Farbrad, RGB oder Hex.
-- Der OBS-Link speichert Instrument und Farben. Fehlende Live-Werte bleiben im Stream unsichtbar; Beispieldaten erscheinen nur in der markierten Vorschau.
+- Kacheln hinzufügen und per Rechtsklick konfigurieren, sperren oder entfernen.
+- Freie Kacheln per Ziehen verschieben; belegte Plätze werden getauscht.
+- Standardraster **5 × 5**; unabhängig **4, 5 oder 6 Zeilen und Spalten** einstellbar.
+- Kachelgrößen passen sich anteilig an Fenster und Vollbild an.
+- Farben, Transparenz, Verlauf, Instrument und eigener Titel pro Kachel.
+- Layout und Quellen-IDs bleiben nach Neustarts erhalten.
+- Dashboard-Fenster schließen beendet den Telemetriedienst nicht.
+
+## DE / EN / FR
+
+Die Sprachwahl oben bei der Versionsnummer gilt für Einrichtung, Dashboard, Katalogbezeichnungen, Statuswerte, Zahlenformatierung, Tray und Windows-Dialoge. Spielinhalte, Namen, API-Datenpfade und die separat aufklappbare Originaldokumentation des SDK bleiben unverändert.
+
+## Instrumente und Darstellung
+
+- **210 Instrumente in 16 Kategorien**, aus allen 179 einfachen bzw. wiederholten Datenpfaden und ergänzenden Zusammenfassungen.
+- Suchfeld, Kategorien, gekennzeichnete Vorschau und feste OBS-Links.
+- Zehn inspirierte Hersteller-/Fraktionspaletten und vier manuell einstellbare Farbrollen.
+- Hintergrundtransparenz 0–100 %, Standard 50 %.
+- 60-Sekunden-Verläufe für geeignete Einzelwerte; Herzfrequenz standardmäßig mit Kurve.
+- Fehlende Live-Werte bleiben im OBS-Overlay unsichtbar.
+
+## Fenster und Systemtray
+
+Beim Schließen des Hauptfensters: **Beenden**, **Im Tray weiterlaufen**, **Abbrechen**. Im Tray bleiben Telemetrie und OBS-Quellen aktiv. Rechtsklick: **Öffnen**, **Dashboard**, **Spenden**, **Schließen**. Der PayPal-Button verwendet weiterhin die vorgegebene Spenden-ID von Chlorex und öffnet ausschließlich den Standardbrowser.
 
 ## Dokumentation
 
-- [Installation](docs/installation.md)
-- [Bedienung und OBS-Einrichtung](docs/bedienung.md)
-- [Datenkatalog](docs/datenkatalog.md)
-- [Overlay, Verlaufskurve und Transparenz](docs/overlay.md)
-- [Farbprofile und manuelle Farbauswahl](docs/farben.md)
+- [Installation und Umstieg](docs/installation.md)
+- [Bedienung](docs/bedienung.md)
+- [Dashboard](docs/dashboard.md)
+- [Live-OBS-Quellen und Verlauf](docs/overlay.md)
+- [Vollständiger Datenkatalog](docs/datenkatalog.md)
+- [Farbprofile](docs/farben.md)
 - [Architektur](docs/architektur.md)
 - [Prüfstand und Grenzen](docs/pruefstand.md)
+- [Logo und Icon](assets/BRANDING.md)
 - [Änderungsprotokoll](CHANGELOG.md)
 
-Der aktuelle Repository-Stand enthält Dokumentation, keinen Anwendungscode. Der Code bleibt lokal für eine mögliche spätere Veröffentlichung erhalten. Frühere Quellcode-Commits bleiben in der Git-Historie. GitHubs automatisch erzeugte „Source code“-Archive sind keine Windows-Anwendung.
+Kein Tracking oder Upload von Spielwerten. Einstellungen liegen unter **%LOCALAPPDATA%\SCDDB**. Vorhandene geschützte Passphrasen und Darstellungsdateien aus dem früheren Ordner CitizenHUD werden bei Bedarf übernommen; das bisherige WebView2-Profil kann zur Übernahme lokaler Designer-Präferenzen weiterverwendet werden. Vor dem Update die vorherige Version vollständig beenden.
 
-Support und Datenschutzkontakt: [GitHub Issues](https://github.com/Chlorex/SC2OBS/issues). Keine Passphrasen, Verwaltungsschlüssel oder persönlichen Telemetriedaten in Issues posten.
+Der aktuelle Repository-Stand enthält Dokumentation und Branding, keinen Anwendungscode. Frühere Quellcode-Commits bleiben in der Git-Historie. GitHubs automatisch erzeugte „Source code“-Archive sind keine Windows-Anwendung.
+
+Support und Datenschutzkontakt: [GitHub Issues](https://github.com/Chlorex/SCDDB/issues). Keine Passphrasen, Verwaltungsschlüssel oder persönlichen Telemetriedaten veröffentlichen.
 
 ## Markenhinweis
 
-Star Citizen® ist eine Marke von Cloud Imperium Rights LLC. Spielinterne Namen und Bezeichnungen sind Marken bzw. geschützte Kennzeichen von Cloud Imperium und/oder ihren jeweiligen Rechteinhabern. SC2OBS ist ein unabhängiges, inoffizielles Projekt und wird von Cloud Imperium Games / Roberts Space Industries weder unterstützt noch empfohlen.
-
-[Offizielle rechtliche Hinweise](https://robertsspaceindustries.com/en/legal) · [Logo und Icon](assets/BRANDING.md)
+Star Citizen® ist eine Marke von Cloud Imperium Rights LLC. Spielinterne Namen und Bezeichnungen sind Marken bzw. geschützte Kennzeichen von Cloud Imperium und/oder ihren jeweiligen Rechteinhabern. SCDDB ist ein unabhängiges, inoffizielles Projekt und wird von Cloud Imperium Games / Roberts Space Industries weder unterstützt noch empfohlen. [Offizielle rechtliche Hinweise](https://robertsspaceindustries.com/en/legal).
