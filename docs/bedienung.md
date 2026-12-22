@@ -1,4 +1,4 @@
-# Bedienung – 0.7.0-beta
+# Bedienung – 0.7.1-beta
 
 **[www.Projekt1492.de by Chlorex](https://www.Projekt1492.de)**
 
@@ -40,7 +40,7 @@ Nach zwei Sekunden ohne neue Frame-Sequenz verschwinden veraltete Werte. Fehlend
 
 ## Lokale Daten
 
-Verarbeitung und Dienste bleiben auf 127.0.0.1, Ports 2942 und 29420. Es gibt keine Cloud-Übertragung. Mit OBS veröffentlichst du die von dir ausgewählten Instrumentwerte. Die optionale Passphrase wird per Windows-DPAPI für dein Windows-Konto gespeichert und nicht an OBS übertragen.
+Ohne Freigabe bleiben Verarbeitung und Dienste auf 127.0.0.1, Ports 2942 und 29420. Der optionale Netzwerkzugang auf TCP 29421 wird nur nach Zustimmung geöffnet; siehe [Netzwerkzugriff](netzwerk.md). Es gibt keine Cloud-Übertragung. Mit OBS veröffentlichst du die von dir ausgewählten Instrumentwerte. Die optionale Passphrase wird per Windows-DPAPI für dein Windows-Konto gespeichert und nicht an OBS übertragen.
 
 Verbindungseinstellungen liegen unter **%LOCALAPPDATA%\SCDDB**. Profile, Sprache und Dashboard-Layout stehen in display-settings.json; nur die letzte Designer-Auswahl bleibt zusätzlich im lokalen Browserspeicher. Jeder kopierte Link verweist auf sein Profil. session.json enthält einen lokalen Verwaltungsschlüssel und gehört nicht in einen Stream.
 

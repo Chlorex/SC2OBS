@@ -4,7 +4,7 @@
 
 www.Projekt1492.de by Chlorex – https://www.Projekt1492.de
 
-La version actuelle du code source est 0.7.0-beta. Le paquet Windows est [0.7.0-beta](https://github.com/Chlorex/SCDDB/releases/tag/v0.7.0-beta).
+La version actuelle du code source est 0.7.1-beta. Le paquet Windows est [0.7.1-beta](https://github.com/Chlorex/SCDDB/releases/tag/v0.7.1-beta).
 
 Pour ce paquet binaire, extrayez l’intégralité du ZIP et lancez SCDDB.exe. Gardez tous les fichiers ensemble.
 Windows 10/11 x64, .NET Framework 4.8 et Microsoft Edge WebView2 Runtime sont requis.
@@ -49,3 +49,11 @@ restent nécessaires. Documentation : https://github.com/Chlorex/SCDDB
 Star Citizen® est une marque de Cloud Imperium Rights LLC. Les noms du jeu
 appartiennent à Cloud Imperium et/ou à leurs titulaires respectifs. SCDDB est
 indépendant et non officiel, ni soutenu ni recommandé par CIG/RSI. Voir licenses.
+
+## Tableau de bord en réseau
+
+Dans LAN / DASHBOARD, sélectionnez **Autoriser l’accès réseau**, puis confirmez. Ouvrez le lien affiché sur l’autre appareil ou scannez son code QR. Si plusieurs interfaces IPv4 privées sont affichées, choisissez celle du réseau utilisé. Port par défaut : **29421/TCP** ; l’accès local reste sur 29420.
+
+L’accès est désactivé au démarrage. Il prend fin à la fermeture de SCDDB ou via **Désactiver l’accès réseau**. Les connexions sont fermées et les anciens liens deviennent invalides. Chaque activation crée un nouveau lien. Les appareils autorisés peuvent consulter la télémétrie et modifier le tableau de bord partagé. Les identifiants du jeu et les commandes de l’application restent locaux. Tous les appareils partagent la même disposition.
+
+HTTP n’est pas chiffré. Utilisez uniquement un réseau privé de confiance et protégez le lien comme un mot de passe. Si nécessaire, autorisez SCDDB.Telemetry.exe / TCP 29421 uniquement sur les réseaux privés dans le pare-feu Windows. Aucune règle de pare-feu ou de routeur n’est modifiée automatiquement. Ne configurez aucune redirection de port. L’isolation du Wi-Fi invité peut bloquer l’accès. IPv4 privé uniquement (10/8, 172.16/12, 192.168/16).

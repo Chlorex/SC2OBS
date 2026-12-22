@@ -4,7 +4,7 @@
 
 <img src="assets/scddb-logo.png" alt="SCDDB Logo" width="240">
 
-**Quelltext 0.7.0-beta · Windows 10/11 x64 · externes SDK 5.0.4**
+**Quelltext 0.7.1-beta · Windows 10/11 x64 · externes SDK 5.0.4**
 
 **[www.Projekt1492.de by Chlorex](https://www.Projekt1492.de)**
 
@@ -12,11 +12,11 @@ SCDDB stellt Star-Citizen-Telemetrie als individuelles Dashboard und als frei po
 
 ## Download
 
-**[Windows-Release 0.7.0-beta](https://github.com/Chlorex/SCDDB/releases/tag/v0.7.0-beta)**
+**[Windows-Release 0.7.1-beta](https://github.com/Chlorex/SCDDB/releases/tag/v0.7.1-beta)**
 
 ZIP vollständig entpacken und **SCDDB.exe** starten. Alle Dateien zusammenlassen. Benötigt .NET Framework 4.8 und Microsoft Edge WebView2 Runtime. Node.js und der SDK-Deskriptor sind eingebettet. Die Anwendung ist nicht digital signiert.
 
-## Quelltext 0.7.0-beta
+## Quelltext 0.7.1-beta
 
 Der aktuelle Anwendungsquelltext mit Weboberfläche, Dashboard, Sprachdateien, nativen Windows-Fenstern, Tests und Build-Skripten liegt unter [app](app). [Entwicklungs- und Build-Anleitung](docs/entwicklung.md).
 
@@ -79,3 +79,13 @@ Support und Datenschutzkontakt: [GitHub Issues](https://github.com/Chlorex/SCDDB
 ## Markenhinweis
 
 Star Citizen® ist eine Marke von Cloud Imperium Rights LLC. Spielinterne Namen und Bezeichnungen sind Marken bzw. geschützte Kennzeichen von Cloud Imperium und/oder ihren jeweiligen Rechteinhabern. SCDDB ist ein unabhängiges, inoffizielles Projekt und wird von Cloud Imperium Games / Roberts Space Industries weder unterstützt noch empfohlen. [Offizielle rechtliche Hinweise](https://robertsspaceindustries.com/en/legal).
+
+## Dashboard im Netzwerk
+
+Unter **LAN / DASHBOARD** auf **Netzwerkzugriff erlauben** klicken und die Freigabe bestätigen. Danach den angezeigten Zugangslink öffnen oder den QR-Code mit dem anderen Gerät scannen. Bei mehreren privaten IPv4-Adressen die passende Netzwerkkarte wählen. Standardport: **29421/TCP**; der lokale Zugang auf 29420 bleibt erhalten.
+
+Die Freigabe gilt bis zum Beenden von SCDDB oder bis **Netzwerkzugriff beenden** gewählt wird. Dann werden bestehende Verbindungen getrennt und alte Links ungültig. Beim nächsten Freigeben entsteht ein neuer Link. Es gibt keine automatische Freigabe beim Programmstart.
+
+Geräte mit dem Link dürfen Telemetrie ansehen und das gemeinsame Dashboard bearbeiten. Passphrase, Spielverbindung, Programmende und Start weiterer Anwendungsfenster bleiben lokal. Alle Geräte verwenden denselben Dashboard-Aufbau.
+
+HTTP ist unverschlüsselt. Nur in einem vertrauenswürdigen privaten Netzwerk verwenden und den Zugangslink wie ein Passwort behandeln. Bei einer Windows-Firewall-Abfrage ausschließlich private Netzwerke erlauben. Keine Router-Portfreigabe einrichten. Bei ausbleibender Windows-Abfrage gegebenenfalls SCDDB.Telemetry.exe in der Windows-Firewall für private Netzwerke und TCP 29421 zulassen. Gäste-WLAN/Client-Isolation kann den Zugriff verhindern. Keine automatische Firewall- oder Routeränderung. Unterstützt werden private IPv4-Netze (10/8, 172.16/12, 192.168/16).

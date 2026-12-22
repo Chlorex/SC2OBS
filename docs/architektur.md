@@ -1,4 +1,4 @@
-# Architektur – 0.7.0-beta
+# Architektur – 0.7.1-beta
 
 **www.Projekt1492.de by Chlorex**
 
@@ -29,3 +29,5 @@ Jede Instrumentinstanz hält höchstens 122 Kurvenpunkte für 60 Sekunden im Spe
 ## Externes SDK im Quelltext-Build
 
 SDK-Schemas und Feldkatalog bleiben außerhalb des Git-Repositorys. SCDDB_SDK_DIR gibt den lokalen SDK-Pfad an. app/catalog.json, SDK-Deskriptor und eine lokale Katalogdokumentation werden beim Start bzw. Build erzeugt und von Git ausgeschlossen. Der Anwendungsquelltext enthält die eigene Logik und die zur Integration notwendigen API-Bezeichner.
+
+Der ausdrücklich freizugebende LAN-Dienst verwendet einen separaten IPv4-Listener auf TCP 29421. Zugriff erfordert einen zufälligen, pro Freigabe erneuerten Zugangslink. Nach Pairing dient ein HttpOnly-/SameSite-Cookie zur Anmeldung. Die Fernschnittstelle erlaubt nur Dashboard-Anzeige und Anzeigeeinstellungen; Verwaltungsaktionen bleiben lokal. Widerruf schließt auch aktive Verbindungen. Keine automatische Firewall-Regel.

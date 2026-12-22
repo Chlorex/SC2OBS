@@ -1,4 +1,5 @@
 import http from 'node:http';
+import { NetworkAccess } from './network.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -102,21 +103,22 @@ async function body(req) {
   let value = ''; for await (const chunk of req) { value += chunk; if (value.length > 4096) throw new Error('Anfrage zu groß'); }
   return JSON.parse(value || '{}');
 }
-const server = http.createServer(async (req, res) => {
+const handler = async (req, res) => {
+  const requestOrigin=req.scddbLanOrigin||origin;
   res.setHeader('Cache-Control', 'no-store'); res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Content-Security-Policy', "default-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; frame-ancestors 'self'; form-action https://www.paypal.com");
-  if (req.headers.host !== `127.0.0.1:${port}`) return json(res, 403, { error: 'Ungültiger Host' });
+  if (!req.scddbLanOrigin && req.headers.host !== `127.0.0.1:${port}`) return json(res, 403, { error: 'Ungültiger Host' });
   const url = new URL(req.url, origin);
   try {
-    if (url.pathname === '/health' && req.method === 'GET') return json(res, 200, { app: 'scddb', version: '0.7.0-beta' });
+    if (url.pathname === '/health' && req.method === 'GET') return json(res, 200, { app: 'scddb', version: '0.7.1-beta' });
     if (url.pathname === '/catalog' && req.method === 'GET') return json(res, 200, catalog);
     if (url.pathname === '/settings' && req.method === 'GET') return json(res,200,displaySettings.snapshot());
     if (url.pathname === '/api/ui-session' && req.method === 'POST') {
-      if(req.headers['x-scddb-ui']!=='1'||(req.headers.origin!==origin&&req.headers['sec-fetch-site']!=='same-origin'))return json(res,403,{error:'origin'});
+      if(req.headers['x-scddb-ui']!=='1'||(req.headers.origin!==requestOrigin&&req.headers['sec-fetch-site']!=='same-origin'))return json(res,403,{error:'origin'});
       return json(res,200,{token:settingsToken});
     }
     if (url.pathname === '/api/settings' || url.pathname === '/api/desktop/dashboard') {
-      if(req.method!=='POST'||req.headers['x-settings-token']!==settingsToken||(req.headers.origin&&req.headers.origin!==origin))return json(res,403,{error:'origin'});
+      if(req.method!=='POST'||req.headers['x-settings-token']!==settingsToken||(req.headers.origin&&req.headers.origin!==requestOrigin))return json(res,403,{error:'origin'});
       const input=await body(req);
       if(url.pathname==='/api/settings'){
         try{return json(res,200,displaySettings.apply(input));}catch(e){if(e instanceof SettingsError)return json(res,400,{error:e.code});throw e;}
@@ -131,9 +133,14 @@ const server = http.createServer(async (req, res) => {
       streams.add(res); req.on('close', () => streams.delete(res)); return;
     }
     if (url.pathname.startsWith('/api/')) {
-      if (req.headers['x-admin-token'] !== adminToken || (req.headers.origin && req.headers.origin !== origin)) return json(res, 403, { error: 'Einrichtungsfenster über die Verknüpfung öffnen.' });
+      if (req.headers['x-admin-token'] !== adminToken || (req.headers.origin && req.headers.origin !== requestOrigin)) return json(res, 403, { error: 'Einrichtungsfenster über die Verknüpfung öffnen.' });
       if (req.method !== 'POST') return json(res, 405, { error: 'POST erforderlich' });
       const input = await body(req);
+      if (url.pathname === '/api/network') {
+        if(input.enabled===true&&input.consent!==true)return json(res,400,{error:'consent'});
+        try{if(input.enabled===true)return json(res,200,await network.enable());network.disable();return json(res,200,await network.status());}catch(e){return json(res,409,{error:e.code||e.message});}
+      }
+      if (url.pathname === '/api/network/status') return json(res,200,await network.status());
       if (url.pathname === '/api/connect') {
         if (typeof input.passphrase !== 'string' || !/^[\x21-\x7e](?:[\x20-\x7e]{0,126}[\x21-\x7e])?$/.test(input.passphrase)) return json(res, 400, { error: 'Passphrase: 1–128 druckbare ASCII-Zeichen, außen keine Leerzeichen.' });
         if (input.remember) fs.writeFileSync(secretFile, await dpapi(input.passphrase), { mode: 0o600 });
@@ -146,21 +153,23 @@ const server = http.createServer(async (req, res) => {
       return json(res, 404, { error: 'Unbekannte Aktion' });
     }
     if (req.method !== 'GET') return json(res, 405, { error: 'GET erforderlich' });
-    const assets = { '/dashboard':['dashboard.html','text/html'], '/dashboard.js':['dashboard.js','text/javascript'], '/dashboard.css':['dashboard.css','text/css'], '/instrument.js':['instrument.js','text/javascript'], '/settings-client.js':['settings-client.js','text/javascript'], '/i18n.js':['i18n.js','text/javascript'], '/locales.json':['locales.json','application/json'], '/history.js': ['history.js','text/javascript'], '/': ['index.html', 'text/html'], '/overlay': ['overlay.html', 'text/html'], '/app.js': ['app.js', 'text/javascript'], '/overlay.js': ['overlay.js', 'text/javascript'], '/themes.js': ['themes.js', 'text/javascript'], '/style.css': ['style.css', 'text/css'] };
+    const assets = { '/dashboard':['dashboard.html','text/html'], '/network-ui.js':['network-ui.js','text/javascript'], '/dashboard.js':['dashboard.js','text/javascript'], '/dashboard.css':['dashboard.css','text/css'], '/instrument.js':['instrument.js','text/javascript'], '/settings-client.js':['settings-client.js','text/javascript'], '/i18n.js':['i18n.js','text/javascript'], '/locales.json':['locales.json','application/json'], '/history.js': ['history.js','text/javascript'], '/': ['index.html', 'text/html'], '/overlay': ['overlay.html', 'text/html'], '/app.js': ['app.js', 'text/javascript'], '/overlay.js': ['overlay.js', 'text/javascript'], '/themes.js': ['themes.js', 'text/javascript'], '/style.css': ['style.css', 'text/css'] };
     for (const [file,mime] of [['paypal-donate.gif','image/gif'],['paypal-donate-en.gif','image/gif'],['paypal-donate-fr.gif','image/gif'],['scddb-icon-128.png','image/png'],['scddb.ico','image/x-icon'],['scddb-icon-192.png','image/png'],['scddb-icon-256.png','image/png'],['scddb-logo.png','image/png']]) assets['/branding/'+file]=['branding/'+file,mime];
     const asset = assets[url.pathname]; if (!asset) return json(res, 404, { error: 'Nicht gefunden' });
     res.writeHead(200, { 'Content-Type': asset[1] + (asset[1].startsWith('image/') ? '' : '; charset=utf-8') });
     if (packaged) res.end(Buffer.from(getAsset('public/' + asset[0])));
     else fs.createReadStream(path.join(root, 'public', asset[0])).pipe(res);
   } catch { if (!res.headersSent) json(res, 500, { error: 'Aktion fehlgeschlagen. Verbindung und lokale Speicherung prüfen.' }); else res.end(); }
-});
+};
+const server=http.createServer(handler);
+const network=new NetworkAccess(handler,Number(process.env.SCDDB_LAN_PORT||port+1));
 const broadcast = setInterval(() => {
   const snapshot = state.snapshot();
   const message = 'data: ' + JSON.stringify({ ...snapshot, demo, settingsRevision:displaySettings.value.revision,status: snapshot.mode === 'offline' && status === 'Mit Star Citizen verbunden' ? 'Warte auf aktuelle Spieldaten …' : status }) + '\n\n';
   for (const res of streams) { if (res.writableLength > 65536) { res.destroy(); streams.delete(res); } else res.write(message); }
 }, 100);
 function close() {
-  if (shutdown) return; shutdown = true; stopConnection(); clearInterval(broadcast);
+  if (shutdown) return; shutdown = true; network.disable(); stopConnection(); clearInterval(broadcast);
   for (const res of streams) res.end();
   const sessionFile = path.join(dataDir, 'session.json');
   try { const session = JSON.parse(fs.readFileSync(sessionFile)); if (session.pid === process.pid) fs.unlinkSync(sessionFile); } catch {}
@@ -174,7 +183,7 @@ server.on('error', async err => {
       const session = JSON.parse(fs.readFileSync(path.join(health.app==='citizen-hud'?legacyDataDir:dataDir, 'session.json'), 'utf8'));
       if (['citizen-hud','scddb'].includes(health.app) && typeof session.url === 'string'
           && session.url.startsWith(origin + '/#') && /^#[a-f0-9]{64}$/.test(new URL(session.url).hash)) {
-        if(health.version!=='0.7.0-beta'){
+        if(health.version!=='0.7.1-beta'){
           const stopped=await fetch(origin+'/api/stop',{method:'POST',headers:{'X-Admin-Token':new URL(session.url).hash.slice(1),'Content-Type':'application/json'},body:'{}'});
           if(!stopped.ok)throw Error('Vorherige Version konnte nicht beendet werden');
           let free=false;

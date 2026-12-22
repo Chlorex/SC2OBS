@@ -27,3 +27,7 @@ Die Live-Prüfung mit laufendem Star Citizen und OBS bleibt erforderlich. SDK-We
 ## Quelltextveröffentlichung 0.7.0-beta
 
 Abhängigkeiten wurden anhand der Lockdateien im vorbereiteten Quelltext-Checkout installiert. Alle 20 Tests bestanden. Katalog und Tests verwenden ein separat bereitgestelltes SDK über SCDDB_SDK_DIR. Auch Windows-Build, Integrationstest mit der gebauten 0.7.0-beta-Laufzeit und native Prüfungen waren erfolgreich. SDK-Dateien und generierte Kataloge werden nicht veröffentlicht.
+
+## 0.7.1-beta
+
+22 automatisierte Tests einschließlich echtem HTTP-LAN-Zugriff, Zustimmungspflicht, Cookie-Pairing, Origin-Prüfung, gesperrten Fernsteuerungs-Endpunkten, Widerruf und Linkrotation. Native Windows-Policy-Prüfung bestanden. Kein Test mit einem physisch separaten Netzwerkgerät oder dem laufenden Spiel.

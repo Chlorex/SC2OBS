@@ -55,7 +55,7 @@ test('real gRPC serialization, auth, SSE, missing values, demo and shutdown', { 
     assert.equal(Buffer.from(await asset.arrayBuffer()).subarray(0,4).toString('hex'),signature);
   }
   assert.equal((await fetch(base+'/branding/private.json')).status,404);
-  const catalog=await fetch(base+'/catalog').then(r=>r.json());assert.equal(catalog.fields.length,210);assert.equal(catalog.version,'0.7.0-beta');
+  const catalog=await fetch(base+'/catalog').then(r=>r.json());assert.equal(catalog.fields.length,210);assert.equal(catalog.version,'0.7.1-beta');
   assert.ok(catalog.categories.some(c=>c.id==='contracts'));
   assert.equal((await fetch(base+'/dashboard')).status,200);
   assert.equal((await fetch(base+'/api/ui-session',{method:'POST',headers:{'X-SCDDB-UI':'1'}})).status,403);
@@ -104,6 +104,21 @@ test('real gRPC serialization, auth, SSE, missing values, demo and shutdown', { 
   assert.equal((await fetch(base + '/overlay?widget=health')).status, 200);
   assert.equal((await fetch(base + '/themes.js')).status, 200);
   assert.equal((await post('viewer')).status, 404);
+  assert.equal((await post('network',{enabled:true})).status,400);
+  assert.equal((await post('network/status')).status,200);
+  const lan=await post('network',{enabled:true,consent:true}).then(r=>r.json());
+  assert.equal(lan.enabled,true);assert.ok(lan.addresses.length);
+  const remote=new URL(lan.addresses[0].url),lanBase=remote.origin;
+  assert.equal((await fetch(lanBase+'/settings')).status,403);
+  const paired=await fetch(remote,{redirect:'manual'}),cookie=paired.headers.get('set-cookie').split(';')[0];
+  const remoteSession=await fetch(lanBase+'/api/ui-session',{method:'POST',headers:{cookie,Origin:lanBase,'X-SCDDB-UI':'1'}}).then(r=>r.json());
+  assert.ok(remoteSession.token);
+  const remoteSettings=await fetch(lanBase+'/api/settings',{method:'POST',headers:{cookie,Origin:lanBase,'X-Settings-Token':remoteSession.token,'Content-Type':'application/json'},body:JSON.stringify({op:'language',language:'en'})});
+  assert.equal(remoteSettings.status,200);
+  assert.equal((await fetch(lanBase+'/api/stop',{method:'POST',headers:{cookie,'X-Admin-Token':token}})).status,403);
+  assert.equal((await fetch(lanBase+'/api/settings',{method:'POST',headers:{cookie,Origin:'http://evil.example','X-Settings-Token':remoteSession.token}})).status,403);
+  assert.equal((await post('network',{enabled:false})).status,200);
+  assert.equal((await post('network/status').then(r=>r.json())).enabled,false);
   assert.equal((await post('stop')).status, 200);
   await until(() => child.exitCode !== null); abort.abort(); await consume;
   stream = null; child = start();

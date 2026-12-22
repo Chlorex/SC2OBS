@@ -433,7 +433,18 @@
     "OBS-Link kopieren": "OBS-Link kopieren",
     "Unbekannt ({value})": "Unbekannt ({value})",
     "Farbfeld": "Farbfeld",
-    "SCDDB Logo": "SCDDB Logo"
+    "SCDDB Logo": "SCDDB Logo",
+    "Dashboard im Netzwerk": "Dashboard im Netzwerk",
+    "Standardmäßig nur auf diesem PC erreichbar.": "Standardmäßig nur auf diesem PC erreichbar.",
+    "Netzwerkzugriff erlauben": "Netzwerkzugriff erlauben",
+    "Netzwerkzugriff beenden": "Netzwerkzugriff beenden",
+    "Netzwerkzugriff erlauben?": "Netzwerkzugriff erlauben?",
+    "Andere Geräte mit dem Zugangslink können deine Telemetrie sehen und das gemeinsame Dashboard bearbeiten. Die Übertragung erfolgt unverschlüsselt über HTTP. Nur in einem vertrauenswürdigen privaten Netzwerk freigeben. Die Freigabe endet beim Beenden von SCDDB.": "Andere Geräte mit dem Zugangslink können deine Telemetrie sehen und das gemeinsame Dashboard bearbeiten. Die Übertragung erfolgt unverschlüsselt über HTTP. Nur in einem vertrauenswürdigen privaten Netzwerk freigeben. Die Freigabe endet beim Beenden von SCDDB.",
+    "Falls Windows nachfragt: Zugriff nur für private Netzwerke erlauben. Keine Router-Portfreigabe einrichten.": "Falls Windows nachfragt: Zugriff nur für private Netzwerke erlauben. Keine Router-Portfreigabe einrichten.",
+    "Jetzt erlauben": "Jetzt erlauben",
+    "Netzwerkzugriff aktiv": "Netzwerkzugriff aktiv",
+    "QR-Code zum Dashboard": "QR-Code zum Dashboard",
+    "Netzwerkzugriff fehlgeschlagen. Private Netzwerkverbindung, freien Port und Windows-Firewall prüfen.": "Netzwerkzugriff fehlgeschlagen. Private Netzwerkverbindung, freien Port und Windows-Firewall prüfen."
   },
   "en": {
     "Ein Instrument. Deine Farben. Dein Stream.": "Your data. Your dashboard. Your stream.",
@@ -869,7 +880,18 @@
     "Unbekannt ({value})": "Unknown ({value})",
     "Farbfeld": "Colour swatch",
     "SCDDB Logo": "SCDDB logo",
-    "Language": "Language"
+    "Language": "Language",
+    "Dashboard im Netzwerk": "Dashboard on your network",
+    "Standardmäßig nur auf diesem PC erreichbar.": "By default, accessible only on this PC.",
+    "Netzwerkzugriff erlauben": "Allow network access",
+    "Netzwerkzugriff beenden": "Disable network access",
+    "Netzwerkzugriff erlauben?": "Allow network access?",
+    "Andere Geräte mit dem Zugangslink können deine Telemetrie sehen und das gemeinsame Dashboard bearbeiten. Die Übertragung erfolgt unverschlüsselt über HTTP. Nur in einem vertrauenswürdigen privaten Netzwerk freigeben. Die Freigabe endet beim Beenden von SCDDB.": "Devices with the access link can view your telemetry and edit the shared dashboard. Traffic uses unencrypted HTTP. Enable only on a trusted private network. Access ends when SCDDB exits.",
+    "Falls Windows nachfragt: Zugriff nur für private Netzwerke erlauben. Keine Router-Portfreigabe einrichten.": "If Windows asks, allow access for private networks only. Do not configure router port forwarding.",
+    "Jetzt erlauben": "Allow now",
+    "Netzwerkzugriff aktiv": "Network access enabled",
+    "QR-Code zum Dashboard": "Dashboard QR code",
+    "Netzwerkzugriff fehlgeschlagen. Private Netzwerkverbindung, freien Port und Windows-Firewall prüfen.": "Network access failed. Check your private network, available port and Windows Firewall."
   },
   "fr": {
     "Ein Instrument. Deine Farben. Dein Stream.": "Vos données. Votre tableau de bord. Votre stream.",
@@ -1305,6 +1327,17 @@
     "Unbekannt ({value})": "Inconnu ({value})",
     "Farbfeld": "Échantillon de couleur",
     "SCDDB Logo": "Logo SCDDB",
-    "Language": "Langue"
+    "Language": "Langue",
+    "Dashboard im Netzwerk": "Tableau de bord sur le réseau",
+    "Standardmäßig nur auf diesem PC erreichbar.": "Par défaut, accessible uniquement sur ce PC.",
+    "Netzwerkzugriff erlauben": "Autoriser l’accès réseau",
+    "Netzwerkzugriff beenden": "Désactiver l’accès réseau",
+    "Netzwerkzugriff erlauben?": "Autoriser l’accès réseau ?",
+    "Andere Geräte mit dem Zugangslink können deine Telemetrie sehen und das gemeinsame Dashboard bearbeiten. Die Übertragung erfolgt unverschlüsselt über HTTP. Nur in einem vertrauenswürdigen privaten Netzwerk freigeben. Die Freigabe endet beim Beenden von SCDDB.": "Les appareils disposant du lien peuvent voir votre télémétrie et modifier le tableau de bord partagé. Les échanges utilisent HTTP sans chiffrement. Activez uniquement sur un réseau privé de confiance. L’accès prend fin à la fermeture de SCDDB.",
+    "Falls Windows nachfragt: Zugriff nur für private Netzwerke erlauben. Keine Router-Portfreigabe einrichten.": "Si Windows le demande, autorisez uniquement les réseaux privés. Ne configurez aucune redirection de port sur le routeur.",
+    "Jetzt erlauben": "Autoriser maintenant",
+    "Netzwerkzugriff aktiv": "Accès réseau activé",
+    "QR-Code zum Dashboard": "Code QR du tableau de bord",
+    "Netzwerkzugriff fehlgeschlagen. Private Netzwerkverbindung, freien Port und Windows-Firewall prüfen.": "Échec de l’accès réseau. Vérifiez le réseau privé, la disponibilité du port et le pare-feu Windows."
   }
 }

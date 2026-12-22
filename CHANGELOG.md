@@ -1,5 +1,13 @@
 # Änderungsprotokoll
 
+## 0.7.1-beta
+
+- Netzwerk-Dashboard nach ausdrücklicher Freigabe mit privater IPv4-Adresse, Zugangslink und lokal erzeugtem QR-Code.
+- Freigabe jederzeit widerrufbar; Neustart deaktiviert den Netzwerkzugriff.
+- Gemeinsame Dashboard-Bearbeitung auf anderen Geräten, lokale Spiel- und Programmsteuerung geschützt.
+- Neue Oberfläche in Deutsch, Englisch und Französisch.
+- gRPC-Abhängigkeit auf 1.14.7 aktualisiert.
+
 ## 0.7.0-beta
 
 - Direkt startbares Windows-x64-ZIP samt Prüfsumme, Logo und Icon als Beta-Release veröffentlicht.

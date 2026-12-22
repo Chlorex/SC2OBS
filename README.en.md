@@ -4,7 +4,7 @@
 
 www.Projekt1492.de by Chlorex – https://www.Projekt1492.de
 
-The current source version is 0.7.0-beta. The Windows package is [0.7.0-beta](https://github.com/Chlorex/SCDDB/releases/tag/v0.7.0-beta).
+The current source version is 0.7.1-beta. The Windows package is [0.7.1-beta](https://github.com/Chlorex/SCDDB/releases/tag/v0.7.1-beta).
 
 For that binary package, extract the entire ZIP and run SCDDB.exe. Keep all files together.
 Requires Windows 10/11 x64, .NET Framework 4.8 and Microsoft Edge WebView2 Runtime.
@@ -46,3 +46,11 @@ is still required. Documentation: https://github.com/Chlorex/SCDDB
 Star Citizen® is a trademark of Cloud Imperium Rights LLC. In-game names belong
 to Cloud Imperium and/or their respective owners. SCDDB is independent and
 unofficial, not endorsed or supported by CIG/RSI. See licenses for notices.
+
+## Network dashboard
+
+Select **Allow network access** under LAN / DASHBOARD and confirm. Open the displayed access link on your other device or scan its QR code. Choose the correct private IPv4 interface if several are listed. Default: TCP **29421**; local access stays on 29420.
+
+Access is disabled at startup and ends when SCDDB exits or you select **Disable network access**. Existing connections are closed and old links invalidated. Every new permission creates a new link. Devices with the link may view telemetry and edit the shared dashboard; game credentials and program controls remain local. All devices share one layout.
+
+HTTP traffic is unencrypted. Use only a trusted private network and treat the link as a password. Allow SCDDB.Telemetry.exe / TCP 29421 for private networks in Windows Firewall if necessary. No firewall or router rules are changed automatically. Never configure router port forwarding. Guest Wi-Fi isolation may block access. Private IPv4 networks only (10/8, 172.16/12, 192.168/16).
