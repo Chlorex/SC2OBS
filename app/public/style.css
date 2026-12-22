@@ -13,3 +13,5 @@
  .network-qr svg {display:block;width:100%;height:auto;}
 
 .setup-panel{border-top:1px solid #29444e;padding:0;margin:0}.setup-panel>summary{list-style:none;cursor:pointer;padding:24px 32px 24px 0;position:relative;font-size:14px;letter-spacing:.08em;color:#bad7df}.setup-panel>summary::-webkit-details-marker{display:none}.setup-panel>summary::after{content:'+';position:absolute;right:4px;top:18px;font-size:26px;color:#75e9f1}.setup-panel[open]>summary::after{content:'−'}.setup-panel>summary:hover{color:#75e9f1}.setup-panel>summary:focus-visible{outline:2px solid #75e9f1;outline-offset:-2px}.setup-panel>.panel-content{padding:0 0 25px}.setup-panel .setup-panel{margin-top:22px}.setup-panel .setup-panel>summary{font-size:12px}.setup-panel .setup-panel:last-child>.panel-content{padding-bottom:0}
+
+.update-link{font-size:12px;color:#75e9f1;white-space:nowrap}.version-language{flex-wrap:wrap}.button-link{display:inline-block;background:#75e9f1;color:#07171d;border:1px solid #75e9f1;border-radius:3px;padding:11px 16px;font-size:13px;text-decoration:none}.button-link:focus-visible{outline:2px solid #75e9f1;outline-offset:3px}

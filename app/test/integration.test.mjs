@@ -55,7 +55,7 @@ test('real gRPC serialization, auth, SSE, missing values, demo and shutdown', { 
     assert.equal(Buffer.from(await asset.arrayBuffer()).subarray(0,4).toString('hex'),signature);
   }
   assert.equal((await fetch(base+'/branding/private.json')).status,404);
-  const catalog=await fetch(base+'/catalog').then(r=>r.json());assert.equal(catalog.fields.length,210);assert.equal(catalog.version,'0.7.3-beta');
+  const catalog=await fetch(base+'/catalog').then(r=>r.json());assert.equal(catalog.fields.length,210);assert.equal(catalog.version,'0.7.4-beta');
   assert.ok(catalog.categories.some(c=>c.id==='contracts'));
   assert.equal((await fetch(base+'/dashboard')).status,200);
   assert.equal((await fetch(base+'/api/ui-session',{method:'POST',headers:{'X-SCDDB-UI':'1'}})).status,403);
@@ -115,6 +115,11 @@ test('real gRPC serialization, auth, SSE, missing values, demo and shutdown', { 
   assert.ok((await paired.text()).includes('dashboard-grid'),'QR link immediately returns the actual dashboard');
   const remoteSession=await fetch(lanBase+'/api/ui-session',{method:'POST',headers:{cookie,Origin:lanBase,'X-SCDDB-UI':'1'}}).then(r=>r.json());
   assert.ok(remoteSession.token);
+  const remotePost=input=>fetch(lanBase+'/api/settings',{method:'POST',headers:{cookie,Origin:lanBase,'X-Settings-Token':remoteSession.token,'Content-Type':'application/json'},body:JSON.stringify(input)});
+  const firstTab=(await fetch(base+'/settings').then(r=>r.json())).dashboards[0].id;
+  const added=await remotePost({op:'tab-add',name:'LAN Mining'}).then(r=>r.json());const secondTab=added.dashboards[1].id;
+  assert.equal((await remotePost({op:'grid',dashboard:secondTab,columns:10,rows:1})).status,200);
+  const localTabs=await fetch(base+'/settings').then(r=>r.json());assert.equal(localTabs.dashboards[0].id,firstTab);assert.equal(localTabs.dashboards[0].columns,5);assert.equal(localTabs.dashboards[1].columns,10);
   const remoteSettings=await fetch(lanBase+'/api/settings',{method:'POST',headers:{cookie,Origin:lanBase,'X-Settings-Token':remoteSession.token,'Content-Type':'application/json'},body:JSON.stringify({op:'language',language:'en'})});
   assert.equal(remoteSettings.status,200);
   assert.equal((await fetch(lanBase+'/api/stop',{method:'POST',headers:{cookie,'X-Admin-Token':token}})).status,403);
@@ -127,6 +132,7 @@ test('real gRPC serialization, auth, SSE, missing values, demo and shutdown', { 
   await until(() => fetch(base + '/health').then(r => r.ok).catch(() => false));
   token = JSON.parse(fs.readFileSync(path.join(dir, 'session.json'))).url.split('#')[1];
   assert.equal((await fetch(base+'/settings').then(r=>r.json())).profiles[sourceId].transparency,70);
+  assert.equal((await fetch(base+'/settings').then(r=>r.json())).dashboards[1].id,secondTab);
   await until(() => stream); // DPAPI-decrypted saved secret authenticated with the mock after restart.
   assert.equal((await post('stop')).status, 200); await until(() => child.exitCode !== null);
 });

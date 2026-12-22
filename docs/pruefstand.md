@@ -39,3 +39,11 @@ QR-Anmeldung ohne Redirect: Direkte HTML-Antwort, HttpOnly-/SameSite=Lax-Cookie 
 ## 0.7.3-beta
 
 Alle 22 automatisierten Tests und die native Windows-Policy-Prüfung bestanden. Browserprüfung: Haupt- und Unterbereiche initial eingeklappt, Aufklappen, Vorschau und Sprachwechsel DE/EN/FR erfolgreich. Windows-Dashboard sichtbar geprüft: F11 blendet Menü aus, obere Kante blendet es ein, Wegbewegen blendet es aus; Escape stellt die normale Ansicht mit sichtbarem Menü wieder her. Der eingebettete Testbrowser unterstützt keinen echten Vollbildwechsel; der Vollbildtest erfolgte daher im nativen Windows-Fenster.
+
+## 0.7.4-beta
+
+27 automatisierte Tests einschließlich unveränderter v1-Sicherung und Migration von Layout, Quellen-IDs, Farben, Sperren und Sprache; Tab-Neustart, unabhängige Duplikate, 100 Zellen, Lösch- und Sperrschutz, semantischer Versionsvergleich sowie Netzwerkbearbeitung von Tabs bestanden. GitHub-Prüfung mit echter öffentlicher API erfolgreich; Fehlerfälle werden isoliert simuliert.
+
+Browserprüfung: Anlegen, Benennen, Duplizieren, Umordnen, direkte Tab-Links, unabhängige Fenster, Raster 1 × 10 und automatischer Wechsel zu Dropdown bei 320 Pixel Breite erfolgreich. Update-Dialog mit simuliertem neuerem Release geprüft: direkter Windows-Download-Link, Später und bleibender Link hinter der Versionsnummer. Keine Fehler in der Browserkonsole. Es wurde kein Testdownload einer simulierten Version ausgelöst.
+
+Windows-Paket zusätzlich sichtbar geprüft: bestehende drei Tabs geladen, Vollbild blendet das Menü aus, obere Kante blendet es samt Tabs ein. Tab-Wechsel im Vollbild lädt dessen unabhängiges 1 × 10-Raster.

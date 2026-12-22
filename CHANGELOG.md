@@ -1,5 +1,15 @@
 # Änderungsprotokoll
 
+## 0.7.4-beta
+
+- Update-Prüfung beim Start über die öffentliche GitHub-Releases-API, einschließlich Beta-Versionen.
+- Update-Dialog mit Download-Link; nach Später bleibt Update verfügbar direkt hinter der Versionsnummer verlinkt. Keine automatische Installation.
+- Mehrere benannte Dashboard-Tabs, geräteübergreifend gespeichert; Auswahl je geöffnetem Gerät unabhängig.
+- Plus-Schaltfläche und Tab-Leiste, bei Platzmangel automatische Dropdown-Auswahl.
+- Kontextmenü zum Umbenennen, Löschen, Duplizieren und Umordnen sowie Kopieren eines direkten Tab-Links.
+- Pro Tab unabhängiges Raster mit 1–10 Zeilen und Spalten.
+- Bestehendes Dashboard samt Quellen-IDs, Farben und Sperren wird mit Sicherung der alten Einstellungsdatei übernommen.
+
 ## 0.7.3-beta
 
 - Dashboard-Menü im Vollbild automatisch ausgeblendet; am oberen Bildschirmrand per Cursor einblendbar, zusätzlich über Tastatur oder Antippen erreichbar. Funktioniert im Browser- und nativen Vollbildmodus.

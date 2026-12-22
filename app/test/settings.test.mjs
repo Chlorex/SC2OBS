@@ -16,15 +16,15 @@ test('default sources retain identity, persist changes and expose only display d
 });
 test('dashboard sources are independent, moves swap positions and locks are enforced',t=>{
  const {store:s}=store(t);s.apply({op:'profile',scope:'default',...options()});s.apply({op:'tile-add',profile:options()});s.apply({op:'tile-add',profile:options('vehicle.state.flight.instruments.speed')});
- let [a,b]=s.value.dashboard.tiles;assert.notEqual(a.source,s.value.defaults['actor.vitals.heartRate']);s.apply({op:'tile-move',id:a.id,x:1,y:0});[a,b]=s.value.dashboard.tiles;assert.equal(a.x,1);assert.equal(b.x,0);
+ let [a,b]=s.value.dashboards[0].tiles;assert.notEqual(a.source,s.value.defaults['actor.vitals.heartRate']);s.apply({op:'tile-move',id:a.id,x:1,y:0});[a,b]=s.value.dashboards[0].tiles;assert.equal(a.x,1);assert.equal(b.x,0);
  s.apply({op:'tile-lock',id:a.id,locked:true});assert.throws(()=>s.apply({op:'tile-move',id:a.id,x:2,y:0}),/locked/);assert.throws(()=>s.apply({op:'profile',id:a.source,...options(),transparency:0}),/locked/);assert.throws(()=>s.apply({op:'tile-remove',id:a.id}),/locked/);
  s.apply({op:'profile',scope:'default',...options(),transparency:100});assert.equal(s.value.profiles[a.source].transparency,50);
  s.apply({op:'tile-lock',id:a.id,locked:false});s.apply({op:'tile-remove',id:a.id});assert.equal(s.value.profiles[a.source],undefined);
 });
-test('4–6 grids reflow unlocked tiles without overlap and preserve locked positions',t=>{
+test('1–10 grids reflow unlocked tiles without overlap and preserve locked positions',t=>{
  const {store:s}=store(t);s.apply({op:'grid',columns:6,rows:6});for(let i=0;i<18;i++)s.apply({op:'tile-add',profile:options()});
- const tile=s.value.dashboard.tiles[17];s.apply({op:'tile-lock',id:tile.id,locked:true});const before=s.snapshot();assert.throws(()=>s.apply({op:'grid',columns:4,rows:5}),/locked/);assert.deepEqual(s.snapshot(),before);
- s.apply({op:'tile-lock',id:tile.id,locked:false});s.apply({op:'grid',columns:4,rows:5});const slots=s.value.dashboard.tiles.map(v=>v.x+v.y*4);assert.equal(new Set(slots).size,18);assert.ok(Math.max(...slots)<20);assert.throws(()=>s.apply({op:'grid',columns:4,rows:4}),/capacity/);assert.throws(()=>s.apply({op:'grid',columns:7,rows:5}),/grid/);
+ const tile=s.value.dashboards[0].tiles[17];s.apply({op:'tile-lock',id:tile.id,locked:true});const before=s.snapshot();assert.throws(()=>s.apply({op:'grid',columns:4,rows:5}),/locked/);assert.deepEqual(s.snapshot(),before);
+ s.apply({op:'tile-lock',id:tile.id,locked:false});s.apply({op:'grid',columns:4,rows:5});const slots=s.value.dashboards[0].tiles.map(v=>v.x+v.y*4);assert.equal(new Set(slots).size,18);assert.ok(Math.max(...slots)<20);assert.throws(()=>s.apply({op:'grid',columns:4,rows:4}),/capacity/);assert.throws(()=>s.apply({op:'grid',columns:11,rows:5}),/grid/);
 });
 test('invalid configurations fail atomically and invalid saved files are preserved for recovery',t=>{
  const {dir,store:s}=store(t);const original=s.snapshot();

@@ -10,11 +10,12 @@ export function setLanguage(value){if(!languages.includes(value))return;const ch
 export function translateDOM(root=document.body){
  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
  while(walker.nextNode()){
-  const node=walker.currentNode;if(['SCRIPT','STYLE','TEXTAREA'].includes(node.parentElement?.tagName))continue;
+  const node=walker.currentNode;if(['SCRIPT','STYLE','TEXTAREA'].includes(node.parentElement?.tagName)||node.parentElement?.closest('[translate="no"]'))continue;
   let original=originals.get(node);if(!original&&Object.hasOwn(dictionaries.de,node.nodeValue.trim())){original={key:node.nodeValue.trim(),before:node.nodeValue.match(/^\s*/)[0],after:node.nodeValue.match(/\s*$/)[0]};originals.set(node,original);}
   if(original)node.nodeValue=original.before+t(original.key)+original.after;
  }
  for(const el of [root,...root.querySelectorAll('[placeholder],[title],[aria-label],[alt]')]){
+  if(el.closest('[translate="no"]'))continue;
   let map=attributes.get(el);if(!map){map={};attributes.set(el,map);}
   for(const name of ['placeholder','title','aria-label','alt']){
    const value=el.getAttribute(name);if(!map[name]&&value&&Object.hasOwn(dictionaries.de,value))map[name]=value;

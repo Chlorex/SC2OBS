@@ -7,7 +7,9 @@ import { canChart,defaultHistory } from './public/history.js';
 
 export class SettingsError extends Error { constructor(code){super(code);this.code=code;} }
 const fail=code=>{throw new SettingsError(code);};
-const initial=()=>({version:1,revision:0,language:'de',profiles:{},defaults:{},dashboard:{columns:5,rows:5,tiles:[]}});
+const dashboard=(name='Dashboard 1')=>({id:crypto.randomUUID(),name,columns:5,rows:5,tiles:[]});
+const initial=()=>({version:2,revision:0,language:'de',profiles:{},defaults:{},dashboards:[dashboard()]});
+const tabName=value=>{if(typeof value!=='string'||!value.trim()||value.trim().length>60)fail('tab-name');return value.trim();};
 const integer=(n,min,max)=>Number.isInteger(n)&&n>=min&&n<=max;
 export function profile(input,existing){
  if(!input||!fieldById.has(input.field))fail('field');
@@ -34,46 +36,70 @@ export class SettingsStore {
  constructor(dir){
   this.file=path.join(dir,'display-settings.json');this.languageFile=path.join(dir,'language.txt');this.value=initial();
   if(fs.existsSync(this.file)){
-   try { const saved=JSON.parse(fs.readFileSync(this.file,'utf8'));this.validate(saved);this.value=saved; }
-   catch { fs.copyFileSync(this.file,this.file+'.invalid-'+Date.now()); }
+   let migrated=false;
+   try { const saved=JSON.parse(fs.readFileSync(this.file,'utf8'));if(saved.version===1&&saved.dashboard){saved.version=2;saved.dashboards=[{...saved.dashboard,id:crypto.randomUUID(),name:'Dashboard 1'}];delete saved.dashboard;migrated=true;}this.validate(saved);this.value=saved; }
+   catch { migrated=false;fs.copyFileSync(this.file,this.file+'.invalid-'+Date.now()); }
+   if(migrated){
+    // Keep an untouched v1 file before persisting the new layout format.
+    if(!fs.existsSync(this.file+'.v1-backup'))fs.copyFileSync(this.file,this.file+'.v1-backup');
+    this.persist(this.value);
+   }
   }
+  if(!fs.existsSync(this.file))this.persist(this.value);
   fs.writeFileSync(this.languageFile,this.value.language,{mode:0o600});
  }
  validate(s){
-  if(!s||s.version!==1||!integer(s.revision,0,Number.MAX_SAFE_INTEGER)||!['de','en','fr'].includes(s.language)||!s.profiles||!s.defaults||!s.dashboard)fail('settings');
-  if([s.profiles,s.defaults,s.dashboard].some(value=>Object.getPrototypeOf(value)!==Object.prototype))fail('settings');
-  if(Object.keys(s.profiles).length>512||Object.keys(s.defaults).length>catalog.fields.length)fail('capacity');
+  if(!s||s.version!==2||!integer(s.revision,0,Number.MAX_SAFE_INTEGER)||!['de','en','fr'].includes(s.language)||!s.profiles||!s.defaults||!Array.isArray(s.dashboards)||!s.dashboards.length||s.dashboards.length>32)fail('settings');
+  if([s.profiles,s.defaults,...s.dashboards].some(value=>!value||Object.getPrototypeOf(value)!==Object.prototype))fail('settings');
+  if(Object.keys(s.profiles).length>4096||Object.keys(s.defaults).length>catalog.fields.length)fail('capacity');
   for(const [id,p] of Object.entries(s.profiles)){
    if(!/^[a-f0-9-]{36}$/.test(id)||p.id!==id)fail('settings');profile(p,p);
   }
   for(const [field,id] of Object.entries(s.defaults))if(!fieldById.has(field)||s.profiles[id]?.field!==field)fail('settings');
-  const d=s.dashboard;if(!integer(d.columns,4,6)||!integer(d.rows,4,6)||!Array.isArray(d.tiles)||d.tiles.length>d.columns*d.rows)fail('grid');
-  const ids=new Set(),slots=new Set();
+  const tabs=new Set(),ids=new Set();
+  for(const d of s.dashboards){
+  if(!/^[a-f0-9-]{36}$/.test(d.id)||tabs.has(d.id)||tabName(d.name)!==d.name)fail('tab');tabs.add(d.id);
+  if(!integer(d.columns,1,10)||!integer(d.rows,1,10)||!Array.isArray(d.tiles)||d.tiles.length>d.columns*d.rows)fail('grid');
+  const slots=new Set();
   for(const tile of d.tiles){
    const slot=tile.x+tile.y*d.columns;
    if(!/^[a-f0-9-]{36}$/.test(tile.id)||ids.has(tile.id)||!s.profiles[tile.source]||typeof tile.locked!=='boolean'||!integer(tile.x,0,d.columns-1)||!integer(tile.y,0,d.rows-1)||slots.has(slot))fail('tile');
    ids.add(tile.id);slots.add(slot);
   }
+  }
  }
+ persist(value){fs.writeFileSync(this.file+'.tmp',JSON.stringify(value,null,2),{mode:0o600});fs.renameSync(this.file+'.tmp',this.file);}
  snapshot(){return structuredClone(this.value);}
  apply(input){
   if(!input||typeof input!=='object')fail('settings');
-  const next=this.snapshot(),d=next.dashboard;
+  const next=this.snapshot(),d=input.dashboard===undefined?next.dashboards[0]:next.dashboards.find(v=>v.id===input.dashboard);
+  if(!d)fail('tab');
+  const garbageCollect=()=>{const used=new Set([...Object.values(next.defaults),...next.dashboards.flatMap(v=>v.tiles.map(t=>t.source))]);for(const id of Object.keys(next.profiles))if(!used.has(id))delete next.profiles[id];};
   const tile=()=>d.tiles.find(t=>t.id===input.id)||fail('tile');
   switch(input.op){
+   case 'tab-add':if(next.dashboards.length>=32)fail('capacity');next.dashboards.push(dashboard(tabName(input.name)));break;
+   case 'tab-rename':d.name=tabName(input.name);break;
+   case 'tab-delete':if(next.dashboards.length===1)fail('last-tab');next.dashboards=next.dashboards.filter(v=>v.id!==d.id);garbageCollect();break;
+   case 'tab-duplicate':{
+    if(next.dashboards.length>=32)fail('capacity');const copy={...structuredClone(d),id:crypto.randomUUID(),name:tabName(input.name)};
+    const sources=new Map();copy.tiles=copy.tiles.map(tile=>{if(!sources.has(tile.source)){const p={...structuredClone(next.profiles[tile.source]),id:crypto.randomUUID()};next.profiles[p.id]=p;sources.set(tile.source,p.id);}return {...tile,id:crypto.randomUUID(),source:sources.get(tile.source)};});
+    next.dashboards.splice(next.dashboards.indexOf(d)+1,0,copy);break;
+   }
+   case 'tab-move':{if(![-1,1].includes(input.direction))fail('tab');const from=next.dashboards.indexOf(d),to=from+input.direction;if(to>=0&&to<next.dashboards.length){next.dashboards.splice(from,1);next.dashboards.splice(to,0,d);}break;}
    case 'language':if(!['de','en','fr'].includes(input.language))fail('language');next.language=input.language;break;
    case 'profile':{
     let existing;
     if(input.scope==='default')existing=next.profiles[next.defaults[input.field]];
     else {
      existing=Object.hasOwn(next.profiles,input.id)?next.profiles[input.id]:null;if(!existing)fail('profile');
-     if(d.tiles.some(t=>t.source===existing.id&&t.locked))fail('locked');
+     if(next.dashboards.some(v=>v.tiles.some(t=>t.source===existing.id&&t.locked)))fail('locked');
+     if(input.dashboard!==undefined&&!d.tiles.some(t=>t.source===existing.id))fail('profile');
      if(Object.values(next.defaults).includes(existing.id)&&input.field!==existing.field)fail('field');
     }
     const p=profile(input,existing);next.profiles[p.id]=p;if(input.scope==='default')next.defaults[p.field]=p.id;break;
    }
    case 'grid':
-    if(!integer(input.columns,4,6)||!integer(input.rows,4,6))fail('grid');
+    if(!integer(input.columns,1,10)||!integer(input.rows,1,10))fail('grid');
     if(d.tiles.length>input.columns*input.rows)fail('capacity');
     if(d.tiles.some(t=>t.locked&&(t.x>=input.columns||t.y>=input.rows)))fail('locked');
     d.columns=input.columns;d.rows=input.rows;normalizeGrid(d);break;
@@ -92,14 +118,14 @@ export class SettingsStore {
    case 'lock-all':if(typeof input.locked!=='boolean')fail('tile');d.tiles.forEach(t=>t.locked=input.locked);break;
    case 'tile-remove':{
     const t=tile();if(t.locked)fail('locked');d.tiles=d.tiles.filter(v=>v.id!==t.id);
-    if(!Object.values(next.defaults).includes(t.source)&&!d.tiles.some(v=>v.source===t.source))delete next.profiles[t.source];break;
+    garbageCollect();break;
    }
    default:fail('operation');
   }
   this.validate(next);
   if(JSON.stringify(next)===JSON.stringify(this.value))return this.snapshot();
   next.revision=this.value.revision+1;
-  fs.writeFileSync(this.file+'.tmp',JSON.stringify(next,null,2),{mode:0o600});fs.renameSync(this.file+'.tmp',this.file);
+  this.persist(next);
   fs.writeFileSync(this.languageFile,next.language,{mode:0o600});this.value=next;return this.snapshot();
  }
 }

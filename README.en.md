@@ -4,7 +4,7 @@
 
 www.Projekt1492.de by Chlorex – https://www.Projekt1492.de
 
-The current source version is 0.7.3-beta. The Windows package is [0.7.3-beta](https://github.com/Chlorex/SCDDB/releases/tag/v0.7.3-beta).
+The current source version is 0.7.4-beta. The Windows package is [0.7.4-beta](https://github.com/Chlorex/SCDDB/releases/tag/v0.7.4-beta).
 
 For that binary package, extract the entire ZIP and run SCDDB.exe. Keep all files together.
 Requires Windows 10/11 x64, .NET Framework 4.8 and Microsoft Edge WebView2 Runtime.
@@ -26,7 +26,7 @@ Multiple old sources for the same instrument therefore share that profile.
 Dashboard: Click Open dashboard next to connection status, then choose browser
 or application window. Add tiles; right-click to configure, lock or remove.
 Drag unlocked tiles to move or swap them. The 5 x 5 default grid supports
-4, 5 or 6 rows and columns independently; tiles scale with the window.
+1–10 rows and columns independently per tab; tiles scale with the window.
 Full screen is available. Each tile has an independent profile; its context
 menu can copy a stable OBS link. Changes to the tile update that OBS source.
 Closing the dashboard alone keeps the service running.
@@ -54,3 +54,5 @@ Select **Allow network access** under LAN / DASHBOARD and confirm. Open the disp
 Access is disabled at startup and ends when SCDDB exits or you select **Disable network access**. Existing connections are closed and old links invalidated. Every new permission creates a new link. Devices with the link may view telemetry and edit the shared dashboard; game credentials and program controls remain local. All devices share one layout.
 
 HTTP traffic is unencrypted. Use only a trusted private network and treat the link as a password. Allow SCDDB.Telemetry.exe / TCP 29421 for private networks in Windows Firewall if necessary. No firewall or router rules are changed automatically. Never configure router port forwarding. Guest Wi-Fi isolation may block access. Private IPv4 networks only (10/8, 172.16/12, 192.168/16).
+
+Named dashboard tabs with independent 1–10 row and column grids, shared across paired devices. Automatic GitHub update notifications on startup.

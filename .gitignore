@@ -8,6 +8,7 @@ dist/
 **/session.json
 **/passphrase.dpapi
 **/display-settings.json
+**/display-settings.json.*
 **/language.txt
 .env
 .env.*
