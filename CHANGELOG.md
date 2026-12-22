@@ -2,6 +2,9 @@
 
 ## 0.7.0-beta
 
+- Direkt startbares Windows-x64-ZIP samt Prüfsumme, Logo und Icon als Beta-Release veröffentlicht.
+- Entpacktes Paket ohne separates SDK gestartet und mit gRPC-Integrationstest geprüft.
+
 - Aktuellen eigenen Anwendungsquelltext einschließlich Weboberfläche, Dashboard, Windows-Fenstern, Sprachen und Tests veröffentlicht.
 - Build-Skripte und festgelegte Abhängigkeiten für den Windows-Build ergänzt.
 - Versionsangaben in Anwendung, API, Kataloggenerator und Windows-Metadaten aktualisiert.

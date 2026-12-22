@@ -4,7 +4,7 @@
 
 www.Projekt1492.de by Chlorex – https://www.Projekt1492.de
 
-La version actuelle du code source est 0.7.0-beta. Le dernier paquet Windows précompilé est [0.6.0-alpha](https://github.com/Chlorex/SCDDB/releases/tag/v0.6.0-alpha).
+La version actuelle du code source est 0.7.0-beta. Le paquet Windows est [0.7.0-beta](https://github.com/Chlorex/SCDDB/releases/tag/v0.7.0-beta).
 
 Pour ce paquet binaire, extrayez l’intégralité du ZIP et lancez SCDDB.exe. Gardez tous les fichiers ensemble.
 Windows 10/11 x64, .NET Framework 4.8 et Microsoft Edge WebView2 Runtime sont requis.
