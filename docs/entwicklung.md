@@ -1,4 +1,4 @@
-# Entwicklung – 0.7.1-beta
+# Entwicklung – 0.7.2-beta
 
 Der aktuelle SCDDB-Quelltext steht unter [app](../app). Dieses Repository enthält keine SDK-Dateien, Protobuf-Schemas, CIG-Feldkataloge, erzeugten SDK-Kataloge oder echten Spieltelemetriedaten. Das SDK bleibt außerhalb des Repositorys.
 
@@ -44,7 +44,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/test-desktop.ps1
 
 Der Bootstrap lädt die offizielle Node.js-Version **24.24.0** und Microsoft WebView2 **1.0.4402.50** nach `.cache`, mit Prüfsummenprüfung. Er lädt kein Star-Citizen-SDK. Das SDK muss weiterhin über `SCDDB_SDK_DIR` bereitstehen. npm-Abhängigkeiten sind über Lockdateien festgelegt.
 
-Ergebnis: `dist/SCDDB-0.7.1-beta-win-x64/`. Den gesamten Ordner zusammenlassen und `SCDDB.exe` starten. `SCDDB.Telemetry.exe` enthält die Laufzeit und den beim Build lokal erzeugten SDK-Deskriptor. Für selbst weitergegebene Binärpakete werden die erforderlichen Lizenzhinweise aus dem externen SDK in den Ausgabeordner übernommen; dieser Ordner wird nicht ins Git aufgenommen. Die Anwendung ist nicht digital signiert.
+Ergebnis: `dist/SCDDB-0.7.2-beta-win-x64/`. Den gesamten Ordner zusammenlassen und `SCDDB.exe` starten. `SCDDB.Telemetry.exe` enthält die Laufzeit und den beim Build lokal erzeugten SDK-Deskriptor. Für selbst weitergegebene Binärpakete werden die erforderlichen Lizenzhinweise aus dem externen SDK in den Ausgabeordner übernommen; dieser Ordner wird nicht ins Git aufgenommen. Die Anwendung ist nicht digital signiert.
 
 ## Aufbau
 

@@ -110,7 +110,7 @@ const handler = async (req, res) => {
   if (!req.scddbLanOrigin && req.headers.host !== `127.0.0.1:${port}`) return json(res, 403, { error: 'Ungültiger Host' });
   const url = new URL(req.url, origin);
   try {
-    if (url.pathname === '/health' && req.method === 'GET') return json(res, 200, { app: 'scddb', version: '0.7.1-beta' });
+    if (url.pathname === '/health' && req.method === 'GET') return json(res, 200, { app: 'scddb', version: '0.7.2-beta' });
     if (url.pathname === '/catalog' && req.method === 'GET') return json(res, 200, catalog);
     if (url.pathname === '/settings' && req.method === 'GET') return json(res,200,displaySettings.snapshot());
     if (url.pathname === '/api/ui-session' && req.method === 'POST') {
@@ -183,7 +183,7 @@ server.on('error', async err => {
       const session = JSON.parse(fs.readFileSync(path.join(health.app==='citizen-hud'?legacyDataDir:dataDir, 'session.json'), 'utf8'));
       if (['citizen-hud','scddb'].includes(health.app) && typeof session.url === 'string'
           && session.url.startsWith(origin + '/#') && /^#[a-f0-9]{64}$/.test(new URL(session.url).hash)) {
-        if(health.version!=='0.7.1-beta'){
+        if(health.version!=='0.7.2-beta'){
           const stopped=await fetch(origin+'/api/stop',{method:'POST',headers:{'X-Admin-Token':new URL(session.url).hash.slice(1),'Content-Type':'application/json'},body:'{}'});
           if(!stopped.ok)throw Error('Vorherige Version konnte nicht beendet werden');
           let free=false;

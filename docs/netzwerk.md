@@ -1,4 +1,4 @@
-# Netzwerkzugriff – 0.7.1-beta
+# Netzwerkzugriff – 0.7.2-beta
 
 ## Dashboard im Netzwerk
 

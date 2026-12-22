@@ -23,10 +23,11 @@ export class NetworkAccess {
    if(!allowed||!privateAddress(req.socket.remoteAddress)){res.writeHead(403);return res.end('Forbidden');}
    const origin=`http://${host}`;let url;
    try{url=new URL(req.url,origin);}catch{res.writeHead(400);return res.end('Invalid URL');}
-   if(req.method==='GET'&&url.pathname==='/dashboard'&&url.searchParams.get('access')===this.token){
-    res.writeHead(303,{'Set-Cookie':`scddb-lan=${this.token}; HttpOnly; SameSite=Strict; Path=/`,'Location':'/dashboard'});return res.end();
-   }
-   const authorized=(req.headers.cookie||'').split(';').some(c=>c.trim()===`scddb-lan=${this.token}`);
+   // QR readers open a cross-site navigation. Serve the dashboard in that response
+   // instead of depending on a Strict cookie surviving a cross-site redirect chain.
+   const paired=req.method==='GET'&&url.pathname==='/dashboard'&&url.searchParams.get('access')===this.token;
+   if(paired)res.setHeader('Set-Cookie',`scddb-lan=${this.token}; HttpOnly; SameSite=Lax; Path=/`);
+   const authorized=paired||(req.headers.cookie||'').split(';').some(c=>c.trim()===`scddb-lan=${this.token}`);
    if(!authorized){res.writeHead(403,{'Content-Type':'text/plain; charset=utf-8'});return res.end('SCDDB: Open the dashboard using the current QR code / access link.');}
    if(url.pathname.startsWith('/api/')&&!['/api/ui-session','/api/settings'].includes(url.pathname)){res.writeHead(403);return res.end('Local only');}
    if(url.pathname==='/'){res.writeHead(303,{Location:'/dashboard'});return res.end();}

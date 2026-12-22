@@ -55,7 +55,7 @@ test('real gRPC serialization, auth, SSE, missing values, demo and shutdown', { 
     assert.equal(Buffer.from(await asset.arrayBuffer()).subarray(0,4).toString('hex'),signature);
   }
   assert.equal((await fetch(base+'/branding/private.json')).status,404);
-  const catalog=await fetch(base+'/catalog').then(r=>r.json());assert.equal(catalog.fields.length,210);assert.equal(catalog.version,'0.7.1-beta');
+  const catalog=await fetch(base+'/catalog').then(r=>r.json());assert.equal(catalog.fields.length,210);assert.equal(catalog.version,'0.7.2-beta');
   assert.ok(catalog.categories.some(c=>c.id==='contracts'));
   assert.equal((await fetch(base+'/dashboard')).status,200);
   assert.equal((await fetch(base+'/api/ui-session',{method:'POST',headers:{'X-SCDDB-UI':'1'}})).status,403);
@@ -111,6 +111,8 @@ test('real gRPC serialization, auth, SSE, missing values, demo and shutdown', { 
   const remote=new URL(lan.addresses[0].url),lanBase=remote.origin;
   assert.equal((await fetch(lanBase+'/settings')).status,403);
   const paired=await fetch(remote,{redirect:'manual'}),cookie=paired.headers.get('set-cookie').split(';')[0];
+  assert.equal(paired.status,200);assert.equal(paired.headers.get('location'),null);
+  assert.ok((await paired.text()).includes('dashboard-grid'),'QR link immediately returns the actual dashboard');
   const remoteSession=await fetch(lanBase+'/api/ui-session',{method:'POST',headers:{cookie,Origin:lanBase,'X-SCDDB-UI':'1'}}).then(r=>r.json());
   assert.ok(remoteSession.token);
   const remoteSettings=await fetch(lanBase+'/api/settings',{method:'POST',headers:{cookie,Origin:lanBase,'X-Settings-Token':remoteSession.token,'Content-Type':'application/json'},body:JSON.stringify({op:'language',language:'en'})});

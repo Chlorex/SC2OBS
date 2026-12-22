@@ -31,3 +31,7 @@ Abhängigkeiten wurden anhand der Lockdateien im vorbereiteten Quelltext-Checkou
 ## 0.7.1-beta
 
 22 automatisierte Tests einschließlich echtem HTTP-LAN-Zugriff, Zustimmungspflicht, Cookie-Pairing, Origin-Prüfung, gesperrten Fernsteuerungs-Endpunkten, Widerruf und Linkrotation. Native Windows-Policy-Prüfung bestanden. Kein Test mit einem physisch separaten Netzwerkgerät oder dem laufenden Spiel.
+
+## 0.7.2-beta
+
+QR-Anmeldung ohne Redirect: Direkte HTML-Antwort, HttpOnly-/SameSite=Lax-Cookie und ungültige Zugangslinks automatisiert geprüft. Physischer Mobilgerätetest steht aus.

@@ -1,5 +1,12 @@
 # Änderungsprotokoll
 
+## 0.7.2-beta
+
+- QR-Zugangslink öffnet das Dashboard unmittelbar, ohne vorgeschaltete HTTP-Weiterleitung.
+- Sitzungscookie für den Einstieg aus QR-Scanner-Apps auf SameSite=Lax angepasst; Origin-Prüfung und lokale Verwaltungsbeschränkung bleiben erhalten.
+- Zugangsparameter wird nach dem Laden aus der Browseradresszeile entfernt.
+- Regressionstests prüfen die direkte Dashboard-Antwort und weiterhin abgewiesene ungültige Links.
+
 ## 0.7.1-beta
 
 - Netzwerk-Dashboard nach ausdrücklicher Freigabe mit privater IPv4-Adresse, Zugangslink und lokal erzeugtem QR-Code.

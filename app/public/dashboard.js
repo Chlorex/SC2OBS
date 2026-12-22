@@ -62,3 +62,5 @@ document.addEventListener('keydown',e=>{if(window.chrome?.webview&&(e.key==='F11
 for(const b of document.querySelectorAll('[data-language]'))b.addEventListener('click',()=>client.mutate({op:'language',language:b.dataset.language}).catch(error));
 document.addEventListener('languagechange',()=>{document.title=t('SCDDB Dashboard');render();});
 try{await initI18n();catalog=await fetch('/catalog').then(r=>r.json());client.onChange(settings=>{setLanguage(settings.language);window.chrome?.webview?.postMessage('language:'+settings.language);translateDOM();render();});await client.refresh();const stream=new EventSource('/events');stream.onmessage=e=>{latest=JSON.parse(e.data);client.observe(latest);for(const item of widgets.values())item.widget.render(latest);};stream.onerror=()=>{latest={};for(const item of widgets.values())item.widget.render(latest);};}catch(e){error(e);}
+// Remove the pairing parameter from browser history after admission.
+if(new URL(location.href).searchParams.has('access'))history.replaceState(null,'',location.pathname);

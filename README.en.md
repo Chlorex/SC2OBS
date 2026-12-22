@@ -4,7 +4,7 @@
 
 www.Projekt1492.de by Chlorex – https://www.Projekt1492.de
 
-The current source version is 0.7.1-beta. The Windows package is [0.7.1-beta](https://github.com/Chlorex/SCDDB/releases/tag/v0.7.1-beta).
+The current source version is 0.7.2-beta. The Windows package is [0.7.2-beta](https://github.com/Chlorex/SCDDB/releases/tag/v0.7.2-beta).
 
 For that binary package, extract the entire ZIP and run SCDDB.exe. Keep all files together.
 Requires Windows 10/11 x64, .NET Framework 4.8 and Microsoft Edge WebView2 Runtime.

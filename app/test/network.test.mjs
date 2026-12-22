@@ -15,8 +15,10 @@ test('LAN requires opt-in and a capability, blocks controls, revokes clients and
  const port=access.server.address().port;access.port=port;
  const ip=status.addresses[0].ip,base=`http://${ip}:${port}`;
  assert.equal((await fetch(base+'/settings')).status,403);assert.equal(called,0);
- const pairing=await fetch(base+'/dashboard?access='+access.token,{redirect:'manual'});assert.equal(pairing.status,303);assert.equal(pairing.headers.get('location'),'/dashboard');
- const cookie=pairing.headers.get('set-cookie').split(';')[0];assert.ok(pairing.headers.get('set-cookie').includes('HttpOnly'));
+ const pairing=await fetch(base+'/dashboard?access='+access.token,{redirect:'manual',headers:{'Sec-Fetch-Site':'cross-site',Referer:'https://scanner.example/'}});assert.equal(pairing.status,200);assert.equal(pairing.headers.get('location'),null);
+ assert.equal(await pairing.text(),base,'QR navigation serves the dashboard handler directly, without a redirect');
+ const cookie=pairing.headers.get('set-cookie').split(';')[0];assert.ok(pairing.headers.get('set-cookie').includes('HttpOnly'));assert.ok(pairing.headers.get('set-cookie').includes('SameSite=Lax'));
+ assert.equal((await fetch(base+'/dashboard?access=invalid',{redirect:'manual'})).status,403);
  assert.equal((await fetch(base+'/settings',{headers:{cookie}})).status,200);
  assert.equal((await fetch(base+'/api/settings',{method:'POST',headers:{cookie}})).status,200);
  for(const route of ['/api/stop','/api/connect','/api/network','/api/desktop/dashboard'])assert.equal((await fetch(base+route,{method:'POST',headers:{cookie}})).status,403);
