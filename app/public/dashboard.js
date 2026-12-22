@@ -9,6 +9,7 @@ const error=e=>{const key='error.'+(e.message||'settings'),text=t(key);message(t
 function displayMenu(tile,x,y){contextTile=tile;$('#menu-add').hidden=Boolean(tile);for(const id of ['menu-configure','menu-copy','menu-lock','menu-remove'])$('#'+id).hidden=!tile;if(tile){$('#menu-lock').textContent=t(tile.locked?'Entsperren':'Sperren');$('#menu-configure').disabled=tile.locked;$('#menu-remove').disabled=tile.locked;}const menu=$('#tile-menu');menu.hidden=false;menu.style.left=Math.max(0,Math.min(x,innerWidth-205))+'px';menu.style.top=Math.max(0,Math.min(y,innerHeight-245))+'px';}
 function bindDrop(el,x,y){el.addEventListener('dragover',e=>{if(!dragId)return;e.preventDefault();e.dataTransfer.dropEffect='move';el.classList.add('drag-over');});el.addEventListener('dragleave',()=>el.classList.remove('drag-over'));el.addEventListener('drop',e=>{e.preventDefault();el.classList.remove('drag-over');const id=dragId;dragId=null;if(id)client.mutate({op:'tile-move',id,x,y}).catch(error);});}
 function render(){
+ syncToolbar();
  if(!client.value||!catalog)return;const s=client.value,d=s.dashboard;$('#grid-columns').value=d.columns;$('#grid-rows').value=d.rows;
  $('#lock-all').textContent=t(d.tiles.length&&d.tiles.every(v=>v.locked)?'Alle entsperren':'Alle sperren');$('#fullscreen').textContent=t(document.fullscreenElement||nativeFullscreen?'Vollbild verlassen':'Vollbild');
  const nextLayout=JSON.stringify(d)+':'+s.language;
@@ -57,6 +58,16 @@ $('#lock-all').addEventListener('click',()=>client.mutate({op:'lock-all',locked:
 $('#menu-add').addEventListener('click',()=>openEditor(null));$('#menu-configure').addEventListener('click',()=>{if(contextTile&&!contextTile.locked)openEditor(contextTile);});$('#menu-lock').addEventListener('click',()=>{if(contextTile)client.mutate({op:'tile-lock',id:contextTile.id,locked:!contextTile.locked}).catch(error);});$('#menu-remove').addEventListener('click',()=>{if(contextTile)client.mutate({op:'tile-remove',id:contextTile.id}).catch(error);});$('#menu-copy').addEventListener('click',async()=>{if(contextTile)try{await navigator.clipboard.writeText(location.origin+'/overlay?source='+contextTile.source);message(t('Kopiert ✓'));}catch{message(location.origin+'/overlay?source='+contextTile.source);}});
 document.addEventListener('click',()=>$('#tile-menu').hidden=true);document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#tile-menu').hidden=true;});
 async function fullscreen(){if(window.chrome?.webview){window.chrome.webview.postMessage('fullscreen');return;}try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch(e){message(t('Vollbild'));}render();}
+const toolbar=$('#dashboard-toolbar'),reveal=$('#toolbar-reveal'),fullscreenMedia=matchMedia('(display-mode: fullscreen)');
+let toolbarFullscreen=false;
+function openToolbar(value){document.body.classList.toggle('toolbar-open',value);reveal.setAttribute('aria-expanded',String(value));}
+function syncToolbar(){const active=Boolean(document.fullscreenElement||nativeFullscreen||fullscreenMedia.matches);document.body.classList.toggle('is-fullscreen',active);if(active!==toolbarFullscreen){toolbarFullscreen=active;openToolbar(false);}}
+document.addEventListener('pointermove',e=>{if(toolbarFullscreen)openToolbar(e.clientY<=6||toolbar.contains(e.target));});
+document.addEventListener('pointerdown',e=>{if(toolbarFullscreen&&!toolbar.contains(e.target)&&e.target!==reveal)openToolbar(false);});
+reveal.addEventListener('pointerenter',()=>openToolbar(true));reveal.addEventListener('click',()=>openToolbar(true));
+document.addEventListener('focusin',e=>{if(toolbarFullscreen&&(toolbar.contains(e.target)||e.target===reveal))openToolbar(true);});
+document.addEventListener('focusout',()=>{queueMicrotask(()=>{if(toolbarFullscreen&&!toolbar.contains(document.activeElement)&&document.activeElement!==reveal&&!toolbar.matches(':hover'))openToolbar(false);});});
+fullscreenMedia.addEventListener('change',syncToolbar);window.addEventListener('resize',syncToolbar);syncToolbar();
 $('#fullscreen').addEventListener('click',fullscreen);document.addEventListener('fullscreenchange',render);window.chrome?.webview?.addEventListener('message',e=>{if(e.data==='fullscreen-on'||e.data==='fullscreen-off'){nativeFullscreen=e.data==='fullscreen-on';render();}});
 document.addEventListener('keydown',e=>{if(window.chrome?.webview&&(e.key==='F11'||(e.key==='Escape'&&nativeFullscreen&&!document.querySelector('dialog[open]')))){e.preventDefault();fullscreen();}});
 for(const b of document.querySelectorAll('[data-language]'))b.addEventListener('click',()=>client.mutate({op:'language',language:b.dataset.language}).catch(error));

@@ -10,7 +10,7 @@ let saved={};try{saved=JSON.parse(localStorage.getItem('scddb-designer')||localS
 const historyPreferences=saved.history&&typeof saved.history==='object'?saved.history:{};
 const error=e=>{const key='error.'+(e.message||'settings'),text=t(key);$('#message').textContent=text===key?t('error.offline'):text;};
 async function action(name,data={}){
- try{const response=await fetch('/api/'+name,{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Token':token},body:JSON.stringify(data)});const result=await response.json();if(!response.ok)throw Error(result.error);$('#message').textContent=t(name==='stop'?'Begleitprogramm beendet. Dieses Fenster kann geschlossen werden.':'Aktion ausgeführt.');return true;}
+ try{const response=await fetch('/api/'+name,{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Token':token},body:JSON.stringify(data)});const result=await response.json();if(!response.ok)throw Error(result.error);$('#message').textContent=t('Aktion ausgeführt.');return true;}
  catch(e){$('#message').textContent=t(e.message||'Begleitprogramm nicht erreichbar');return false;}
 }
 function selected(){return catalog?.fields.find(f=>f.id===$('#instrument').value);}
@@ -72,7 +72,6 @@ $('#history-enabled').addEventListener('change',()=>{if(selected())historyPrefer
 $('#instrument').addEventListener('change',selectField);$('#search').addEventListener('input',()=>populate());
 $('#obs-url').addEventListener('click',()=>$('#obs-url').select());$('#copy-link').addEventListener('click',async()=>{try{await persist();await navigator.clipboard.writeText($('#obs-url').value);$('#copy-link').textContent=t('Kopiert ✓');setTimeout(()=>$('#copy-link').textContent=t('Link kopieren'),1400);}catch{$('#obs-url').select();$('#message').textContent=t('Den markierten Link mit Strg+C kopieren.');}});
 $('#connection').addEventListener('submit',async e=>{e.preventDefault();if(await action('connect',{passphrase:$('#passphrase').value,remember:$('#remember').checked}))$('#passphrase').value='';});for(const name of ['demo','disconnect'])$('#'+name).addEventListener('click',()=>action(name));
-$('#stop').addEventListener('click',()=>{if(window.chrome?.webview)window.chrome.webview.postMessage('quit');else action('stop');});
 $('#donation').addEventListener('submit',e=>{e.preventDefault();if(window.chrome?.webview)window.chrome.webview.postMessage('donate');else window.open('https://www.paypal.com/donate/?hosted_button_id=UEJWNQLDVGCX2','_blank','noopener,noreferrer');});
 $('#open-dashboard').addEventListener('click',()=>$('#dashboard-choice').showModal());
 $('#dashboard-browser').addEventListener('click',()=>{if(window.chrome?.webview)window.chrome.webview.postMessage('dashboard-browser');else window.open('/dashboard','_blank','noopener');$('#dashboard-choice').close();});

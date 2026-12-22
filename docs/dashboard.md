@@ -1,4 +1,4 @@
-# Dashboard – 0.7.2-beta
+# Dashboard – 0.7.3-beta
 
 **www.Projekt1492.de by Chlorex**
 
@@ -27,3 +27,5 @@ Jede Dashboard-Kachel hat ein unabhängiges Darstellungsprofil. **OBS-Link kopie
 ## Sprache und Speicherung
 
 DE / EN / FR gilt für alle Ansichten gemeinsam und bleibt gespeichert. Layout, Profile und Sperren liegen lokal in display-settings.json im Datenordner. Die Messwertkurven werden dort nicht gespeichert. Das Dashboard verteilt einen gemeinsamen lokalen Telemetriestrom an alle Kacheln und öffnet keine eigene Spielverbindung je Kachel.
+
+Im Vollbild ist die obere Menüleiste ausgeblendet; das Raster nutzt die gesamte Fensterhöhe. Den Cursor ganz an den oberen Rand bewegen, um die Leiste über den Kacheln einzublenden. Beim Verlassen der Leiste wird sie wieder ausgeblendet. Die obere Kante lässt sich auch antippen oder per Tastatur fokussieren. Außerhalb des Vollbilds bleibt das Menü sichtbar.

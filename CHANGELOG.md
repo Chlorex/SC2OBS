@@ -1,5 +1,13 @@
 # Änderungsprotokoll
 
+## 0.7.3-beta
+
+- Dashboard-Menü im Vollbild automatisch ausgeblendet; am oberen Bildschirmrand per Cursor einblendbar, zusätzlich über Tastatur oder Antippen erreichbar. Funktioniert im Browser- und nativen Vollbildmodus.
+- Einrichtung mit standardmäßig eingeklappten Bereichen: 01 / VERBINDUNG zu Star Citizen, 02 / LAN / DASHBOARD und 03 / Streaming Overlay.
+- OBS-Link und Vorschau sowie Overlay-Farben als eigene einklappbare Unterpunkte 03.1 und 03.2.
+- Beenden-Button aus der Weboberfläche entfernt; Beenden über Fenster oder Systemtray bleibt möglich.
+- Neue Beschriftungen in Deutsch, Englisch und Französisch.
+
 ## 0.7.2-beta
 
 - QR-Zugangslink öffnet das Dashboard unmittelbar, ohne vorgeschaltete HTTP-Weiterleitung.

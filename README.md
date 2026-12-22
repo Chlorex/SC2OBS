@@ -4,7 +4,7 @@
 
 <img src="assets/scddb-logo.png" alt="SCDDB Logo" width="240">
 
-**Quelltext 0.7.2-beta · Windows 10/11 x64 · externes SDK 5.0.4**
+**Quelltext 0.7.3-beta · Windows 10/11 x64 · externes SDK 5.0.4**
 
 **[www.Projekt1492.de by Chlorex](https://www.Projekt1492.de)**
 
@@ -12,11 +12,11 @@ SCDDB stellt Star-Citizen-Telemetrie als individuelles Dashboard und als frei po
 
 ## Download
 
-**[Windows-Release 0.7.2-beta](https://github.com/Chlorex/SCDDB/releases/tag/v0.7.2-beta)**
+**[Windows-Release 0.7.3-beta](https://github.com/Chlorex/SCDDB/releases/tag/v0.7.3-beta)**
 
 ZIP vollständig entpacken und **SCDDB.exe** starten. Alle Dateien zusammenlassen. Benötigt .NET Framework 4.8 und Microsoft Edge WebView2 Runtime. Node.js und der SDK-Deskriptor sind eingebettet. Die Anwendung ist nicht digital signiert.
 
-## Quelltext 0.7.2-beta
+## Quelltext 0.7.3-beta
 
 Der aktuelle Anwendungsquelltext mit Weboberfläche, Dashboard, Sprachdateien, nativen Windows-Fenstern, Tests und Build-Skripten liegt unter [app](app). [Entwicklungs- und Build-Anleitung](docs/entwicklung.md).
 

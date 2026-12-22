@@ -35,3 +35,7 @@ Abhängigkeiten wurden anhand der Lockdateien im vorbereiteten Quelltext-Checkou
 ## 0.7.2-beta
 
 QR-Anmeldung ohne Redirect: Direkte HTML-Antwort, HttpOnly-/SameSite=Lax-Cookie und ungültige Zugangslinks automatisiert geprüft. Physischer Mobilgerätetest steht aus.
+
+## 0.7.3-beta
+
+Alle 22 automatisierten Tests und die native Windows-Policy-Prüfung bestanden. Browserprüfung: Haupt- und Unterbereiche initial eingeklappt, Aufklappen, Vorschau und Sprachwechsel DE/EN/FR erfolgreich. Windows-Dashboard sichtbar geprüft: F11 blendet Menü aus, obere Kante blendet es ein, Wegbewegen blendet es aus; Escape stellt die normale Ansicht mit sichtbarem Menü wieder her. Der eingebettete Testbrowser unterstützt keinen echten Vollbildwechsel; der Vollbildtest erfolgte daher im nativen Windows-Fenster.

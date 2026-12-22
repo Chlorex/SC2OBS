@@ -17,12 +17,12 @@ using Microsoft.Web.WebView2.WinForms;
 [assembly: AssemblyTitle("SCDDB")]
 [assembly: AssemblyProduct("SCDDB")]
 [assembly: AssemblyCompany("www.Projekt1492.de by Chlorex")]
-[assembly: AssemblyVersion("0.7.2.0")]
-[assembly: AssemblyFileVersion("0.7.2.0")]
+[assembly: AssemblyVersion("0.7.3.0")]
+[assembly: AssemblyFileVersion("0.7.3.0")]
 
 namespace SCDDB {
     internal static class Policy {
-        internal const string Version = "0.7.2-beta";
+        internal const string Version = "0.7.3-beta";
         internal const string Donation = "https://www.paypal.com/donate/?hosted_button_id=UEJWNQLDVGCX2";
         internal static bool IsLocal(string value, int port) {
             Uri u;

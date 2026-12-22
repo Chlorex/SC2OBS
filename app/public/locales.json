@@ -444,7 +444,13 @@
     "Jetzt erlauben": "Jetzt erlauben",
     "Netzwerkzugriff aktiv": "Netzwerkzugriff aktiv",
     "QR-Code zum Dashboard": "QR-Code zum Dashboard",
-    "Netzwerkzugriff fehlgeschlagen. Private Netzwerkverbindung, freien Port und Windows-Firewall prüfen.": "Netzwerkzugriff fehlgeschlagen. Private Netzwerkverbindung, freien Port und Windows-Firewall prüfen."
+    "Netzwerkzugriff fehlgeschlagen. Private Netzwerkverbindung, freien Port und Windows-Firewall prüfen.": "Netzwerkzugriff fehlgeschlagen. Private Netzwerkverbindung, freien Port und Windows-Firewall prüfen.",
+    "01 / VERBINDUNG zu Star Citizen": "01 / VERBINDUNG zu Star Citizen",
+    "02 / LAN / DASHBOARD": "02 / LAN / DASHBOARD",
+    "03 / Streaming Overlay": "03 / Streaming Overlay",
+    "03.1 / OBS-LINK & VORSCHAU": "03.1 / OBS-LINK & VORSCHAU",
+    "03.2 / OVERLAY-FARBEN": "03.2 / OVERLAY-FARBEN",
+    "Dashboard-Menü anzeigen": "Dashboard-Menü anzeigen"
   },
   "en": {
     "Ein Instrument. Deine Farben. Dein Stream.": "Your data. Your dashboard. Your stream.",
@@ -891,7 +897,13 @@
     "Jetzt erlauben": "Allow now",
     "Netzwerkzugriff aktiv": "Network access enabled",
     "QR-Code zum Dashboard": "Dashboard QR code",
-    "Netzwerkzugriff fehlgeschlagen. Private Netzwerkverbindung, freien Port und Windows-Firewall prüfen.": "Network access failed. Check your private network, available port and Windows Firewall."
+    "Netzwerkzugriff fehlgeschlagen. Private Netzwerkverbindung, freien Port und Windows-Firewall prüfen.": "Network access failed. Check your private network, available port and Windows Firewall.",
+    "01 / VERBINDUNG zu Star Citizen": "01 / CONNECTION to Star Citizen",
+    "02 / LAN / DASHBOARD": "02 / LAN / DASHBOARD",
+    "03 / Streaming Overlay": "03 / Streaming Overlay",
+    "03.1 / OBS-LINK & VORSCHAU": "03.1 / OBS LINK & PREVIEW",
+    "03.2 / OVERLAY-FARBEN": "03.2 / OVERLAY COLOURS",
+    "Dashboard-Menü anzeigen": "Show dashboard menu"
   },
   "fr": {
     "Ein Instrument. Deine Farben. Dein Stream.": "Vos données. Votre tableau de bord. Votre stream.",
@@ -1338,6 +1350,12 @@
     "Jetzt erlauben": "Autoriser maintenant",
     "Netzwerkzugriff aktiv": "Accès réseau activé",
     "QR-Code zum Dashboard": "Code QR du tableau de bord",
-    "Netzwerkzugriff fehlgeschlagen. Private Netzwerkverbindung, freien Port und Windows-Firewall prüfen.": "Échec de l’accès réseau. Vérifiez le réseau privé, la disponibilité du port et le pare-feu Windows."
+    "Netzwerkzugriff fehlgeschlagen. Private Netzwerkverbindung, freien Port und Windows-Firewall prüfen.": "Échec de l’accès réseau. Vérifiez le réseau privé, la disponibilité du port et le pare-feu Windows.",
+    "01 / VERBINDUNG zu Star Citizen": "01 / CONNEXION à Star Citizen",
+    "02 / LAN / DASHBOARD": "02 / LAN / TABLEAU DE BORD",
+    "03 / Streaming Overlay": "03 / Overlay de streaming",
+    "03.1 / OBS-LINK & VORSCHAU": "03.1 / LIEN OBS ET APERÇU",
+    "03.2 / OVERLAY-FARBEN": "03.2 / COULEURS DE L’OVERLAY",
+    "Dashboard-Menü anzeigen": "Afficher le menu du tableau de bord"
   }
 }

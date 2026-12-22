@@ -1,4 +1,4 @@
-# Bedienung – 0.7.2-beta
+# Bedienung – 0.7.3-beta
 
 **[www.Projekt1492.de by Chlorex](https://www.Projekt1492.de)**
 
@@ -24,7 +24,7 @@ Im Dropdown **Hersteller / Fraktion** ein Profil wählen oder **Manuelle Farbanp
 
 ## Vorschau, Verlauf und Hintergrund
 
-Direkt nach der Instrumentauswahl folgt **03 / OBS-Link & Vorschau**, danach **04 / Overlay-Farben**. Bei geeigneten Zahlenwerten erscheint der Haken **Verlaufskurve anzeigen · letzte 60 Sekunden**. Bei Herzfrequenz ist er standardmäßig gesetzt; die Wahl wird pro Instrument gespeichert. Namen, Statusschalter, Auswahlnummern und Listen bieten keine Kurve.
+Direkt nach der Instrumentauswahl folgt **03.1 / OBS-Link & Vorschau**, danach **03.2 / Overlay-Farben**. Bei geeigneten Zahlenwerten erscheint der Haken **Verlaufskurve anzeigen · letzte 60 Sekunden**. Bei Herzfrequenz ist er standardmäßig gesetzt; die Wahl wird pro Instrument gespeichert. Namen, Statusschalter, Auswahlnummern und Listen bieten keine Kurve.
 
 Unter den Farben steht **Hintergrundtransparenz**, Standard 50 %. 0 % bedeutet deckend, 100 % vollständig transparent. Text, Rahmen und Kurve behalten ihre Farbe. Transparenz und Kurvenwahl werden im lokalen Profil gespeichert und ohne neue URL in OBS übernommen.
 
@@ -44,7 +44,7 @@ Ohne Freigabe bleiben Verarbeitung und Dienste auf 127.0.0.1, Ports 2942 und 294
 
 Verbindungseinstellungen liegen unter **%LOCALAPPDATA%\SCDDB**. Profile, Sprache und Dashboard-Layout stehen in display-settings.json; nur die letzte Designer-Auswahl bleibt zusätzlich im lokalen Browserspeicher. Jeder kopierte Link verweist auf sein Profil. session.json enthält einen lokalen Verwaltungsschlüssel und gehört nicht in einen Stream.
 
-Zum Beenden **Begleitprogramm beenden** wählen. Nach dem Beenden lässt sich der Einstellungsordner zum Löschen gespeicherter Verbindungsdaten entfernen. Support und Datenschutzkontakt: [GitHub Issues](https://github.com/Chlorex/SCDDB/issues).
+Zum Beenden das Hauptfenster schließen und **Beenden** wählen oder im Systemtray **Schließen** auswählen. Nach dem Beenden lässt sich der Einstellungsordner zum Löschen gespeicherter Verbindungsdaten entfernen. Support und Datenschutzkontakt: [GitHub Issues](https://github.com/Chlorex/SCDDB/issues).
 
 ## Fenster schließen und Systemtray
 
@@ -59,3 +59,7 @@ Rechtsklick auf das SCDDB-Symbol: **Öffnen**, **Spenden**, **Schließen**. Öff
 ## Freiwillige Spende
 
 Unter der Versionsnummer befindet sich der PayPal-Button. Er und der Tray-Menüpunkt Spenden öffnen dieselbe Spendenseite im Standardbrowser. Die Zahlung erfolgt ausschließlich bei PayPal; ein Klick löst keine Zahlung aus.
+
+## Einklappbare Einrichtung
+
+Alle Hauptbereiche und Unterpunkte starten eingeklappt. Auf die Überschrift oder das Pluszeichen klicken; mit Tastatur sind Enter und Leertaste möglich. Unter **03 / Streaming Overlay** befinden sich Instrumentauswahl sowie die getrennt aufklappbaren Unterpunkte **03.1 / OBS-Link & Vorschau** und **03.2 / Overlay-Farben**.

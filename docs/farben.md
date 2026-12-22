@@ -1,4 +1,4 @@
-# Farbprofile – 0.7.2-beta
+# Farbprofile – 0.7.3-beta
 
 **[www.Projekt1492.de by Chlorex](https://www.Projekt1492.de)**
 
@@ -25,4 +25,4 @@ Hintergrundquellen zu Herstellern und Fraktionen: [RSI Ship Matrix](https://robe
 
 ## Hintergrundtransparenz
 
-Unter **04 / Overlay-Farben** ist der Hintergrund zwischen 0 % (deckend) und 100 % (transparent) einstellbar. Standard: 50 %. Die Einstellung betrifft die Fläche des Instruments, einschließlich der Fläche während eines Schadensimpulses. Text, Rahmen, Fortschrittsbalken und Verlaufskurve bleiben sichtbar. Die Wahl ist unabhängig von Herstellerprofil und manuellen Farben. Vorschau und OBS-Link übernehmen sie.
+Unter **03.2 / Overlay-Farben** ist der Hintergrund zwischen 0 % (deckend) und 100 % (transparent) einstellbar. Standard: 50 %. Die Einstellung betrifft die Fläche des Instruments, einschließlich der Fläche während eines Schadensimpulses. Text, Rahmen, Fortschrittsbalken und Verlaufskurve bleiben sichtbar. Die Wahl ist unabhängig von Herstellerprofil und manuellen Farben. Vorschau und OBS-Link übernehmen sie.
