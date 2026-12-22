@@ -1,5 +1,18 @@
 # Änderungsprotokoll
 
+## 0.5.0-alpha
+
+- Projektzeile und SC/LIVE-Beschriftung aus OBS-Overlays entfernt.
+- Messwerte zentriert und Instrumenttitel vergrößert.
+- Herzfrequenz mit standardmäßig aktivierter 60-Sekunden-Verlaufskurve.
+- Kurven für geeignete numerische Einzelwerte per Haken zuschaltbar und pro Instrument gespeichert.
+- Kurven mit begrenztem Speicher, korrekten Anzeigeeinheiten und Rücksetzen bei Datenlücken bzw. Kontextwechsel.
+- OBS-Link und Vorschau vor die Overlay-Farben verschoben und Abschnitte neu nummeriert.
+- Regler für Hintergrundtransparenz von 0 bis 100 %, Standard 50 %.
+- Transparenz und Kurvenwahl in Vorschau und kopiertem OBS-Link berücksichtigt.
+- Datenkatalog um Kurvenverfügbarkeit ergänzt. Keine Tracking-Funktion eingebaut.
+
+
 ## 0.4.0-alpha
 
 - PayPal-Spendenbutton unter der Versionsnummer mit Button-ID UEJWNQLDVGCX2.

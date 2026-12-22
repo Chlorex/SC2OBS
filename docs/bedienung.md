@@ -1,4 +1,4 @@
-# Bedienung – 0.4.0-alpha
+# Bedienung – 0.5.0-alpha
 
 **[www.Projekt1492.de by Chlorex](https://www.Projekt1492.de)**
 
@@ -21,6 +21,14 @@ Textlisten und längere Texte werden im kompakten Instrument umgebrochen und bei
 ## Farben
 
 Im Dropdown **Hersteller / Fraktion** ein Profil wählen oder **Manuelle Farbanpassung**. In der manuellen Auswahl erscheinen vier rechteckige Farbfelder. Ein Klick öffnet Farbrad, Helligkeit, System-Farbwähler sowie RGB- und Hex-Eingabe. **Farbe übernehmen** aktualisiert Vorschau und Link. Details: [Farben](farben.md).
+
+## Vorschau, Verlauf und Hintergrund
+
+Direkt nach der Instrumentauswahl folgt **03 / OBS-Link & Vorschau**, danach **04 / Overlay-Farben**. Bei geeigneten Zahlenwerten erscheint der Haken **Verlaufskurve anzeigen · letzte 60 Sekunden**. Bei Herzfrequenz ist er standardmäßig gesetzt; die Wahl wird pro Instrument gespeichert. Namen, Statusschalter, Auswahlnummern und Listen bieten keine Kurve.
+
+Unter den Farben steht **Hintergrundtransparenz**, Standard 50 %. 0 % bedeutet deckend, 100 % vollständig transparent. Text, Rahmen und Kurve behalten ihre Farbe. Transparenz und Kurvenwahl stehen im kopierten OBS-Link. Nach Änderungen den Link in OBS ersetzen.
+
+Details und Grenzen stehen unter [Overlay](overlay.md).
 
 ## Schaden, Kontext und Datenlücken
 

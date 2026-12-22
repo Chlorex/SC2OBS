@@ -2,7 +2,7 @@
 
 ![SC2OBS Logo](assets/sc2obs-logo.png)
 
-**0.4.0-alpha · Windows 10/11 x64 · SDK 5.0.4**
+**0.5.0-alpha · Windows 10/11 x64 · SDK 5.0.4**
 
 **[www.Projekt1492.de by Chlorex](https://www.Projekt1492.de)**
 
@@ -10,9 +10,9 @@ Ein eigenständiges, lokal laufendes Begleitprogramm für individuelle Star-Citi
 
 ## Download
 
-**[Windows-Release 0.4.0-alpha](https://github.com/Chlorex/SC2OBS/releases/tag/v0.4.0-alpha)**
+**[Windows-Release 0.5.0-alpha](https://github.com/Chlorex/SC2OBS/releases/tag/v0.5.0-alpha)**
 
-SC2OBS-0.4.0-alpha-win-x64.zip vollständig entpacken und **SC2OBS.exe** starten. Keine Node.js-, npm- oder SDK-Installation nötig. SC2OBS startet als eigenes Windows-Fenster mit Tray-Symbol. Die eigene EXE ist nicht digital signiert.
+SC2OBS-0.5.0-alpha-win-x64.zip vollständig entpacken und **SC2OBS.exe** starten. Keine Node.js-, npm- oder SDK-Installation nötig. SC2OBS startet als eigenes Windows-Fenster mit Tray-Symbol. Die eigene EXE ist nicht digital signiert.
 
 ## Fenster, Systemtray und Spenden
 
@@ -21,6 +21,15 @@ SC2OBS-0.4.0-alpha-win-x64.zip vollständig entpacken und **SC2OBS.exe** starten
 - Im Tray laufen Telemetrie und OBS-Quellen weiter. Rechtsklick: **Öffnen**, **Spenden**, **Schließen**.
 - Ein erneuter Programmstart öffnet die vorhandene Instanz.
 - Das Paket benötigt .NET Framework 4.8 und Microsoft Edge WebView2 Runtime. Beides ist auf aktuellen Windows-Systemen üblicherweise vorhanden; [Installation](docs/installation.md).
+
+## Overlay in Version 0.5
+
+- Größerer, zentrierter Titel und mittig angeordnete Messwerte.
+- Projektzeile und SC/LIVE-Beschriftung aus den OBS-Instrumenten entfernt.
+- Verlaufskurve für geeignete Einzelmesswerte per Haken; Herzfrequenz standardmäßig mit Verlauf.
+- Hintergrundtransparenz von 0 bis 100 %, Standard 50 %.
+- OBS-Link und Vorschau direkt nach der Instrumentauswahl; Farben darunter.
+- [Details zu Verlauf, Transparenz und OBS-Links](docs/overlay.md). Tracking ist nicht eingebaut.
 
 ## Instrumentenkatalog
 
@@ -36,6 +45,7 @@ SC2OBS-0.4.0-alpha-win-x64.zip vollständig entpacken und **SC2OBS.exe** starten
 - [Installation](docs/installation.md)
 - [Bedienung und OBS-Einrichtung](docs/bedienung.md)
 - [Datenkatalog](docs/datenkatalog.md)
+- [Overlay, Verlaufskurve und Transparenz](docs/overlay.md)
 - [Farbprofile und manuelle Farbauswahl](docs/farben.md)
 - [Architektur](docs/architektur.md)
 - [Prüfstand und Grenzen](docs/pruefstand.md)

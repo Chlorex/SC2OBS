@@ -1,4 +1,4 @@
-# Farbprofile – 0.4.0-alpha
+# Farbprofile – 0.5.0-alpha
 
 **[www.Projekt1492.de by Chlorex](https://www.Projekt1492.de)**
 
@@ -22,3 +22,7 @@ Das Overlay verwendet vier Farbrollen und transparente Abstufungen derselben Rol
 Profil und manuelle Farben werden im OBS-Link hinterlegt. Zwei OBS-Quellen können deshalb unterschiedliche Farbstile verwenden. Die Auswahl der Einrichtungsseite wird im lokalen Browserspeicher behalten.
 
 Hintergrundquellen zu Herstellern und Fraktionen: [RSI Ship Matrix](https://robertsspaceindustries.com/en/ship-matrix), [Writer’s Guide](https://robertsspaceindustries.com/en/comm-link/spectrum-dispatch/12972-Writers-Guide-Part-Four), [UEE-Logogestaltung](https://robertsspaceindustries.com/en/comm-link/transmission/12928-Engineering-Designing-The-UEE-Logos), [Nine Tails](https://robertsspaceindustries.com/en/comm-link/spectrum-dispatch/18768-Portfolio-Nine-Tails).
+
+## Hintergrundtransparenz
+
+Unter **04 / Overlay-Farben** ist der Hintergrund zwischen 0 % (deckend) und 100 % (transparent) einstellbar. Standard: 50 %. Die Einstellung betrifft die Fläche des Instruments, einschließlich der Fläche während eines Schadensimpulses. Text, Rahmen, Fortschrittsbalken und Verlaufskurve bleiben sichtbar. Die Wahl ist unabhängig von Herstellerprofil und manuellen Farben. Vorschau und OBS-Link übernehmen sie.

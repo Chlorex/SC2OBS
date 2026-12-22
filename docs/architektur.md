@@ -1,4 +1,4 @@
-# Architektur – 0.4.0-alpha
+# Architektur – 0.5.0-alpha
 
 **[www.Projekt1492.de by Chlorex](https://www.Projekt1492.de)**
 
@@ -19,3 +19,9 @@ Es gibt keine Spielsteuerung, Cloud-Anbindung oder Sitzungsaufzeichnung. Der Anw
 ## Spenden
 
 Der PayPal-Button nutzt die von Chlorex vorgegebene hosted_button_id UEJWNQLDVGCX2. Buttonbild und Anwendung werden lokal ausgeliefert; es wird kein Tracking-Pixel eingebunden. Erst nach Klick öffnet sich die HTTPS-Spendenseite im Standardbrowser. Es werden weder Passphrase noch Telemetrie an PayPal übergeben. Die Anwendung verarbeitet keine Zahlungsdaten. Externe Navigation im eingebetteten Fenster wird blockiert bzw. für freigegebene HTTPS-Seiten an den Standardbrowser weitergereicht.
+
+## Verlaufskurven und Transparenz
+
+Ein gemeinsames Browsermodul klassifiziert geeignete numerische Einzelwerte und wandelt die Rohzahl in die angezeigte Einheit um. Jede OBS-Browserquelle hält höchstens 122 Punkte für 60 Sekunden im Arbeitsspeicher (bis zu zwei Punkte pro Sekunde). Vom lokalen Dienst gelieferte Empfangszeit und Kontextgeneration verhindern doppelte Samples durch wiederholte SSE-Snapshots und verbinden keine unterschiedlichen Spielkontexte. Für reine Fortbewegungswechsel bleibt der Verlauf erhalten.
+
+Transparenz und Kurvenwahl werden als URL-Parameter übertragen. Die Beispielvorschau enthält separat gekennzeichnete künstliche Daten; Live-Links erzeugen keine Beispiele. Die Messreihen werden nicht auf Festplatte gespeichert und nicht an externe Server übertragen.
