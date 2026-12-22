@@ -1,8 +1,8 @@
-# Architektur – 0.2.0-alpha
+# Architektur – 0.3.0-alpha
 
 **[www.Projekt1492.de by Chlorex](https://www.Projekt1492.de)**
 
-Citizen HUD verbindet sich mit dem dokumentierten lokalen gRPC-Telemetriedienst von Star Citizen. Eine gemeinsame Zustandsverwaltung bereitet aktuelle Werte auf und liefert diese über HTTP und Server-Sent Events an Einrichtung und OBS-Browserquellen. Die einzige Anwendung im Windows-Paket ist CitizenHUD.exe.
+SC2OBS verbindet sich mit dem dokumentierten lokalen gRPC-Telemetriedienst von Star Citizen. Eine gemeinsame Zustandsverwaltung bereitet aktuelle Werte auf und liefert diese über HTTP und Server-Sent Events an Einrichtung und OBS-Browserquellen. Die einzige Anwendung im Windows-Paket ist SC2OBS.exe.
 
 Die EXE enthält die offizielle Node.js-Laufzeit 24.24.0, gRPC-/Protobuf-Abhängigkeiten, eigene Weboberflächen, den SDK-5.0.4-Deskriptor und den daraus abgeleiteten Instrumentenkatalog. Installation von Node.js oder SDK ist nicht erforderlich. Das Einrichtungsfenster öffnet als Edge-Appfenster oder im Standardbrowser.
 

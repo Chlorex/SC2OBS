@@ -1,10 +1,10 @@
-# Prüfstand – 0.2.0-alpha
+# Prüfstand – 0.3.0-alpha
 
 **[www.Projekt1492.de by Chlorex](https://www.Projekt1492.de)**
 
 ## Automatisierte Prüfung
 
-Elf Tests prüfen vollständige Schemaabdeckung, eindeutige Katalogeinträge, Typformatierung, Listen, G-Belastung, fehlende Werte, Vertragsrevisionen, vier Farbrollen, Farbkonvertierung, URL-Validierung, entfernte Integration, Authentifizierung, Protobuf-Übertragung, HTTP/SSE, DPAPI-Speicherung, Programmneustart, Datenlücken und Schadenserkennung.
+Elf Tests prüfen vollständige Schemaabdeckung, eindeutige Katalogeinträge, Typformatierung, Listen, G-Belastung, fehlende Werte, Vertragsrevisionen, vier Farbrollen, Farbkonvertierung, URL-Validierung, entfernte Integration, Authentifizierung, Protobuf-Übertragung, HTTP/SSE, Logo-/Icon-Routen, Markenhinweis, DPAPI-Speicherung, Programmneustart, Datenlücken und Schadenserkennung.
 
 Die vollständige Abdeckung wurde gegen die TelemetryStreamResponse-Struktur der SDK-Protobuf-Schemas geprüft: **179 Datenpfade**, zusammen mit strukturierten und abgeleiteten Anzeigen **210 Instrumente in 16 Kategorien**.
 

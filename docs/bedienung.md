@@ -1,4 +1,4 @@
-# Bedienung – 0.2.0-alpha
+# Bedienung – 0.3.0-alpha
 
 **[www.Projekt1492.de by Chlorex](https://www.Projekt1492.de)**
 
@@ -36,4 +36,4 @@ Verarbeitung und Dienste bleiben auf 127.0.0.1, Ports 2942 und 29420. Es gibt ke
 
 Verbindungseinstellungen liegen unter **%LOCALAPPDATA%\CitizenHUD**. Die Auswahl des Designers wird im lokalen Browserspeicher behalten. Jeder kopierte Link enthält seine eigene Farbkonfiguration. session.json enthält einen lokalen Verwaltungsschlüssel und gehört nicht in einen Stream.
 
-Zum Beenden **Begleitprogramm beenden** wählen. Nach dem Beenden lässt sich der Einstellungsordner zum Löschen gespeicherter Verbindungsdaten entfernen. Support und Datenschutzkontakt: [GitHub Issues](https://github.com/Chlorex/SC-OBS-Plugin/issues).
+Zum Beenden **Begleitprogramm beenden** wählen. Nach dem Beenden lässt sich der Einstellungsordner zum Löschen gespeicherter Verbindungsdaten entfernen. Support und Datenschutzkontakt: [GitHub Issues](https://github.com/Chlorex/SC2OBS/issues).

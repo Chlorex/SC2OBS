@@ -1,6 +1,8 @@
-# Citizen HUD / SC-OBS-Plugin
+# SC2OBS
 
-**0.2.0-alpha · Windows 10/11 x64 · SDK 5.0.4**
+![SC2OBS Logo](assets/sc2obs-logo.png)
+
+**0.3.0-alpha · Windows 10/11 x64 · SDK 5.0.4**
 
 **[www.Projekt1492.de by Chlorex](https://www.Projekt1492.de)**
 
@@ -8,9 +10,9 @@ Ein eigenständiges, lokal laufendes Begleitprogramm für individuelle Star-Citi
 
 ## Download
 
-**[Windows-Release 0.2.0-alpha](https://github.com/Chlorex/SC-OBS-Plugin/releases/tag/v0.2.0-alpha)**
+**[Windows-Release 0.3.0-alpha](https://github.com/Chlorex/SC2OBS/releases/tag/v0.3.0-alpha)**
 
-SC-OBS-Plugin-0.2.0-alpha-win-x64.zip vollständig entpacken und **CitizenHUD.exe** starten. Keine Node.js-, npm- oder SDK-Installation nötig. Das Paket startet nur Citizen HUD. Die eigene EXE ist nicht digital signiert.
+SC2OBS-0.3.0-alpha-win-x64.zip vollständig entpacken und **SC2OBS.exe** starten. Keine Node.js-, npm- oder SDK-Installation nötig. Das Paket startet nur SC2OBS. Die eigene EXE ist nicht digital signiert.
 
 ## Instrumentenkatalog
 
@@ -33,4 +35,10 @@ SC-OBS-Plugin-0.2.0-alpha-win-x64.zip vollständig entpacken und **CitizenHUD.ex
 
 Der aktuelle Repository-Stand enthält Dokumentation, keinen Anwendungscode. Der Code bleibt lokal für eine mögliche spätere Veröffentlichung erhalten. Frühere Quellcode-Commits bleiben in der Git-Historie. GitHubs automatisch erzeugte „Source code“-Archive sind keine Windows-Anwendung.
 
-Support und Datenschutzkontakt: [GitHub Issues](https://github.com/Chlorex/SC-OBS-Plugin/issues). Keine Passphrasen, Verwaltungsschlüssel oder persönlichen Telemetriedaten in Issues posten.
+Support und Datenschutzkontakt: [GitHub Issues](https://github.com/Chlorex/SC2OBS/issues). Keine Passphrasen, Verwaltungsschlüssel oder persönlichen Telemetriedaten in Issues posten.
+
+## Markenhinweis
+
+Star Citizen® ist eine Marke von Cloud Imperium Rights LLC. Spielinterne Namen und Bezeichnungen sind Marken bzw. geschützte Kennzeichen von Cloud Imperium und/oder ihren jeweiligen Rechteinhabern. SC2OBS ist ein unabhängiges, inoffizielles Projekt und wird von Cloud Imperium Games / Roberts Space Industries weder unterstützt noch empfohlen.
+
+[Offizielle rechtliche Hinweise](https://robertsspaceindustries.com/en/legal) · [Logo und Icon](assets/BRANDING.md)

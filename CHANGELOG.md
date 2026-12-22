@@ -1,5 +1,14 @@
 # Änderungsprotokoll
 
+## 0.3.0-alpha
+
+- Projekt und Anwendung in SC2OBS umbenannt.
+- Eigenes Logo: SC im oberen Bogen der 2, OBS im unteren Strich.
+- Windows-Anwendungsicon und Browsericon ergänzt.
+- Sichtbaren Markenhinweis in Anwendung und Dokumentation ergänzt.
+- Telemetrieumfang und bestehende Einstellungen bleiben erhalten.
+
+
 ## 0.2.0-alpha
 
 - Eigenständige Anwendung ohne zusätzlich gestartete oder mitgelieferte Programme.
