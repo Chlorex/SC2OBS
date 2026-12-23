@@ -18,7 +18,7 @@ const packaged = isSea();
 const root = path.dirname(packaged ? process.execPath : fileURLToPath(import.meta.url));
 const port = Number(process.env.SCDDB_PORT || process.env.CITIZEN_HUD_PORT || 29420);
 const origin = `http://127.0.0.1:${port}`;
-const updates=new UpdateChecker('0.7.4-beta');
+const updates=new UpdateChecker('0.8.0-rc1');
 const adminToken = crypto.randomBytes(32).toString('hex');
 const dataDir = process.env.SCDDB_DATA || process.env.CITIZEN_HUD_DATA || path.join(process.env.LOCALAPPDATA || root, 'SCDDB');
 fs.mkdirSync(dataDir, { recursive: true });
@@ -35,7 +35,7 @@ const Service = grpc.loadPackageDefinition(definition).sc.game.telemetry.v1.Game
 const gameEndpoint = process.env.SCDDB_GAME_ENDPOINT || process.env.CITIZEN_HUD_GAME_ENDPOINT || '127.0.0.1:2942';
 if (!/^127\.0\.0\.1:\d+$/.test(gameEndpoint)) throw new Error('Nur lokale Spielverbindungen erlaubt.');
 const state = new TelemetryState();
-let client, call, retry, demoTimer, secret = '', status = 'Nicht verbunden', demo = false, generation = 0;
+let client, call, retry, demoTimer, secret = '', status = 'Nicht verbunden', demo = false, generation = 0, triggerableActions = [];
 let shutdown = false;
 const streams = new Set();
 const json = (res, code, body) => { res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8' }); res.end(JSON.stringify(body)); };
@@ -54,7 +54,7 @@ function dpapi(value, decrypt = false) {
 function stopConnection() {
   generation++; clearTimeout(retry); clearInterval(demoTimer); demoTimer = null;
   const old = call; call = null; old?.cancel(); client?.close(); client = null;
-  state.reset(); demo = false;
+  state.reset(); demo = false; triggerableActions = [];
 }
 function connect() {
   stopConnection();
@@ -66,6 +66,10 @@ function connect() {
       'grpc.max_receive_message_length': 4 * 1024 * 1024,
     });
     const metadata = new grpc.Metadata(); metadata.set('authorization', `Bearer ${secret}`);
+    client.listTriggerableActions({}, metadata, (err, response) => {
+      if (active !== generation) return;
+      triggerableActions = err ? [] : (response?.actions || []).map(action => ({ actionName: action.actionName, category: action.category || 'Sonstige', holdable: Boolean(action.holdable) }));
+    });
     const stream = client.telemetryStream({}, metadata); call = stream;
     let ended = false;
     const finish = err => {
@@ -112,7 +116,8 @@ const handler = async (req, res) => {
   if (!req.scddbLanOrigin && req.headers.host !== `127.0.0.1:${port}`) return json(res, 403, { error: 'Ungültiger Host' });
   const url = new URL(req.url, origin);
   try {
-    if (url.pathname === '/health' && req.method === 'GET') return json(res, 200, { app: 'scddb', version: '0.7.4-beta' });
+    if (url.pathname === '/health' && req.method === 'GET') return json(res, 200, { app: 'scddb', version: '0.8.0-rc1' });
+    if (url.pathname === '/actions' && req.method === 'GET') return json(res, 200, { enabled: triggerableActions.length > 0, actions: triggerableActions });
     if (url.pathname === '/updates' && req.method === 'GET') return json(res,200,updates.snapshot());
     if (url.pathname === '/catalog' && req.method === 'GET') return json(res, 200, catalog);
     if (url.pathname === '/settings' && req.method === 'GET') return json(res,200,displaySettings.snapshot());
@@ -152,6 +157,18 @@ const handler = async (req, res) => {
       }
       if (url.pathname === '/api/demo') { startDemo(); return json(res, 200, { ok: true }); }
       if (url.pathname === '/api/disconnect') { stopConnection(); status = 'Nicht verbunden'; return json(res, 200, { ok: true }); }
+      if (url.pathname === '/api/action') {
+        const action = triggerableActions.find(v => v.actionName === input.actionName);
+        if (!action) return json(res, 409, { error: 'action-unavailable' });
+        const holdMs = input.holdMs == null ? 0 : Number(input.holdMs);
+        if (!Number.isInteger(holdMs) || holdMs < 0 || holdMs > 10000 || (holdMs > 0 && !action.holdable)) return json(res, 400, { error: 'action-hold' });
+        if (!client || !secret) return json(res, 409, { error: 'not-connected' });
+        const metadata = new grpc.Metadata(); metadata.set('authorization', `Bearer ${secret}`);
+        return client.triggerGameAction({ actionName: action.actionName, ...(holdMs ? { holdMs } : {}) }, metadata, (err, response) => {
+          if (err) return json(res, 502, { error: 'action-failed' });
+          return json(res, 200, { ok: Number(response.status) === 1, status: Number(response.status), message: response.message || '' });
+        });
+      }
       if (url.pathname === '/api/stop') { json(res, 200, { ok: true }); setTimeout(close, 100); return; }
       return json(res, 404, { error: 'Unbekannte Aktion' });
     }
@@ -186,7 +203,7 @@ server.on('error', async err => {
       const session = JSON.parse(fs.readFileSync(path.join(health.app==='citizen-hud'?legacyDataDir:dataDir, 'session.json'), 'utf8'));
       if (['citizen-hud','scddb'].includes(health.app) && typeof session.url === 'string'
           && session.url.startsWith(origin + '/#') && /^#[a-f0-9]{64}$/.test(new URL(session.url).hash)) {
-        if(health.version!=='0.7.4-beta'){
+        if(health.version!=='0.8.0-rc1'){
           const stopped=await fetch(origin+'/api/stop',{method:'POST',headers:{'X-Admin-Token':new URL(session.url).hash.slice(1),'Content-Type':'application/json'},body:'{}'});
           if(!stopped.ok)throw Error('Vorherige Version konnte nicht beendet werden');
           let free=false;

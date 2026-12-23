@@ -8,7 +8,7 @@ import { canChart,defaultHistory } from './public/history.js';
 export class SettingsError extends Error { constructor(code){super(code);this.code=code;} }
 const fail=code=>{throw new SettingsError(code);};
 const dashboard=(name='Dashboard 1')=>({id:crypto.randomUUID(),name,columns:5,rows:5,tiles:[]});
-const initial=()=>({version:2,revision:0,language:'de',profiles:{},defaults:{},dashboards:[dashboard()]});
+const initial=()=>({version:2,revision:0,language:'de',globalTheme:'rsi',profiles:{},defaults:{},dashboards:[dashboard()]});
 const tabName=value=>{if(typeof value!=='string'||!value.trim()||value.trim().length>60)fail('tab-name');return value.trim();};
 const integer=(n,min,max)=>Number.isInteger(n)&&n>=min&&n<=max;
 export function profile(input,existing){
@@ -37,7 +37,7 @@ export class SettingsStore {
   this.file=path.join(dir,'display-settings.json');this.languageFile=path.join(dir,'language.txt');this.value=initial();
   if(fs.existsSync(this.file)){
    let migrated=false;
-   try { const saved=JSON.parse(fs.readFileSync(this.file,'utf8'));if(saved.version===1&&saved.dashboard){saved.version=2;saved.dashboards=[{...saved.dashboard,id:crypto.randomUUID(),name:'Dashboard 1'}];delete saved.dashboard;migrated=true;}this.validate(saved);this.value=saved; }
+   try { const saved=JSON.parse(fs.readFileSync(this.file,'utf8'));if(saved.version===1&&saved.dashboard){saved.version=2;saved.dashboards=[{...saved.dashboard,id:crypto.randomUUID(),name:'Dashboard 1'}];delete saved.dashboard;migrated=true;}if(!saved.globalTheme)saved.globalTheme='rsi';this.validate(saved);this.value=saved; }
    catch { migrated=false;fs.copyFileSync(this.file,this.file+'.invalid-'+Date.now()); }
    if(migrated){
     // Keep an untouched v1 file before persisting the new layout format.
@@ -49,7 +49,7 @@ export class SettingsStore {
   fs.writeFileSync(this.languageFile,this.value.language,{mode:0o600});
  }
  validate(s){
-  if(!s||s.version!==2||!integer(s.revision,0,Number.MAX_SAFE_INTEGER)||!['de','en','fr'].includes(s.language)||!s.profiles||!s.defaults||!Array.isArray(s.dashboards)||!s.dashboards.length||s.dashboards.length>32)fail('settings');
+  if(!s||s.version!==2||!integer(s.revision,0,Number.MAX_SAFE_INTEGER)||!['de','en','fr'].includes(s.language)||!themes.some(t=>t.id===s.globalTheme)||!s.profiles||!s.defaults||!Array.isArray(s.dashboards)||!s.dashboards.length||s.dashboards.length>32)fail('settings');
   if([s.profiles,s.defaults,...s.dashboards].some(value=>!value||Object.getPrototypeOf(value)!==Object.prototype))fail('settings');
   if(Object.keys(s.profiles).length>4096||Object.keys(s.defaults).length>catalog.fields.length)fail('capacity');
   for(const [id,p] of Object.entries(s.profiles)){
@@ -87,6 +87,7 @@ export class SettingsStore {
    }
    case 'tab-move':{if(![-1,1].includes(input.direction))fail('tab');const from=next.dashboards.indexOf(d),to=from+input.direction;if(to>=0&&to<next.dashboards.length){next.dashboards.splice(from,1);next.dashboards.splice(to,0,d);}break;}
    case 'language':if(!['de','en','fr'].includes(input.language))fail('language');next.language=input.language;break;
+   case 'global-theme':if(!themes.some(t=>t.id===input.theme)||input.theme==='manual')fail('theme');next.globalTheme=input.theme;break;
    case 'profile':{
     let existing;
     if(input.scope==='default')existing=next.profiles[next.defaults[input.field]];
