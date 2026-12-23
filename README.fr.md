@@ -4,7 +4,7 @@
 
 www.Projekt1492.de by Chlorex – https://www.Projekt1492.de
 
-La version actuelle du code source est 0.8.0-rc1. Le paquet Windows est [0.8.0-rc1](https://github.com/Chlorex/SCDDB/releases/tag/v0.8.0-rc1).
+La version actuelle du code source est 0.8.1-beta. Le paquet Windows est [0.8.1-beta](https://github.com/Chlorex/SCDDB/releases/tag/v0.8.1-beta).
 
 Pour ce paquet binaire, extrayez l’intégralité du ZIP et lancez SCDDB.exe. Gardez tous les fichiers ensemble.
 Windows 10/11 x64, .NET Framework 4.8 et Microsoft Edge WebView2 Runtime sont requis.
@@ -56,7 +56,13 @@ L’accès est désactivé au démarrage. Il prend fin à la fermeture de SCDDB 
 HTTP n’est pas chiffré. Utilisez uniquement un réseau privé de confiance et protégez le lien comme un mot de passe. Si nécessaire, autorisez SCDDB.Telemetry.exe / TCP 29421 uniquement sur les réseaux privés dans le pare-feu Windows. Aucune règle de pare-feu ou de routeur n’est modifiée automatiquement. Ne configurez aucune redirection de port. L’isolation du Wi-Fi invité peut bloquer l’accès. IPv4 privé uniquement (10/8, 172.16/12, 192.168/16).
 
 Onglets nommés avec grilles indépendantes de 1 à 10 lignes et colonnes, disponibles sur les appareils autorisés. Notification automatique des mises à jour GitHub au démarrage.
-## Nouveautés de la version 0.8.0-rc1
+## Fonctionnalités depuis la version 0.8.0-rc1
 
 Disposition libre des tuiles avec grille de points de 10 à 100 px, poignées de déplacement et de redimensionnement, prévention des chevauchements et verrouillage des onglets. Les onglets vides proposent 4 × 4 emplacements. La disposition s’adapte à la fenêtre. La palette globale du fabricant ou de la faction s’applique à l’application ; chaque tuile conserve ses propres couleurs. La section 04 autorise plusieurs fenêtres partageant les mêmes onglets. Les actions fournies par le jeu sont regroupées par catégorie. Le clic droit permet d’associer un capteur à son action compatible ou de créer un bouton d’action seul. Activez Game Telemetry Actions dans le jeu. Un clic volontaire envoie une commande ; aucune automatisation liée à la télémétrie. Les paramètres et liens OBS sont conservés avec une sauvegarde pre-0.8. Tests réalisés avec un serveur gRPC et l’interface Windows ; les actions disponibles dépendent du contexte du jeu.
+
+## Nouveautés de la version 0.8.1-beta
+
+**04 / Tableau de bord** propose la transparence du fond (0–100 %), **Garder le tableau de bord au premier plan** et **Afficher uniquement le tableau de bord – laisser passer les clics**. Les deux options concernent les fenêtres Windows natives. En superposition passive, les tuiles restent visibles et les clics atteignent l’application derrière. Pour modifier le tableau de bord, désactivez le passage des clics dans la fenêtre principale ; utilisez Ouvrir dans la zone de notification si elle est masquée. Les réglages sont conservés et appliqués en direct à toutes les fenêtres.
+
+[Guide : actions, éclairage du vaisseau et superposition](docs/dashboard-overlay.fr.md) · [Historique](CHANGELOG.fr.md)
 

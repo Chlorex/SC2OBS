@@ -1,0 +1,37 @@
+# Changelog
+
+[Deutsch](CHANGELOG.md) · [English](CHANGELOG.en.md) · [Français](CHANGELOG.fr.md)
+
+## 0.8.1-beta
+
+- Background transparency slider in 04 / Dashboard, from 0 to 100 percent; text and tiles retain their own appearance.
+- Optional always-on-top native Windows dashboard windows.
+- Passive overlay mode: borderless, no focus acquisition, mouse clicks pass to underlying windows, even underneath visible tiles.
+- Hide menus, grid dots and editing handles in passive mode. Return to editing through the main window or system tray → Open.
+- Centrally persisted settings apply live to every dashboard window; existing tabs, profiles and OBS source links remain intact.
+- Three-language instructions for enabling Game Telemetry Actions and combining vehicle.state.lightsEnabled with v_lights.
+- Updated German, English and French README, changelog and overlay documentation.
+
+## 0.8.0-rc1
+
+- Free tile layout with a 10–100 px dotted grid, move and resize handles, docking, collision prevention and tab locking.
+- Game-provided actions as tiles and compatible sensor/action bindings generated from the external SDK.
+- Global manufacturer/faction theme selection, independent tile palettes.
+- Multiple application windows sharing dashboard tabs.
+- Existing settings and source IDs preserved with a backup.
+
+## Earlier versions (summary)
+
+- **0.7.4-beta:** Startup GitHub update check, download notice, named shared dashboard tabs, tab context menus, adaptive tab selector and per-tab grids with settings migration.
+- **0.7.3-beta:** Auto-hidden fullscreen toolbar; collapsed setup sections and reorganised streaming settings; web quit button removed.
+- **0.7.2-beta:** QR links open the dashboard directly; pairing cookie and access-parameter handling improved.
+- **0.7.1-beta:** Explicit opt-in private LAN access with local QR generation and revocation; shared editing; gRPC dependency updated to 1.14.7.
+- **0.7.0-beta:** Windows beta ZIP and application source/build tools published; external SDK and generated catalogues excluded from Git.
+- **0.6.0-alpha:** Renamed SCDDB; stable live OBS sources, DE/EN/FR, browser/native dashboard, responsive tiles and settings migration.
+- **0.5.0-alpha:** Centred overlay values, larger titles, optional 60-second history, live transparency settings; branding removed from OBS instruments.
+- **0.4.0-alpha:** PayPal donation button, WebView2 application window, tray support and close/keep-running choice.
+- **0.3.0-alpha:** SC2OBS branding, logo, icons and trademark notice.
+- **0.2.0-alpha:** Standalone app, complete instrument catalogue, categories/search, preview and OBS links, manufacturer palettes and manual colours.
+- **0.1.0-alpha:** Initial status instruments, local telemetry, protected passphrase storage and Windows ZIP.
+
+For the detailed historical entries before 0.8.0, see the [original German changelog](CHANGELOG.md).

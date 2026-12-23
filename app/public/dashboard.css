@@ -12,3 +12,7 @@
 #grid-size{width:125px}.tab-locked .empty-tile{visibility:hidden}.dashboard .tile-action{background:var(--accent)!important;border-color:var(--accent);color:var(--panel)}
 .dashboard .instrument-value{font-size:clamp(12px,min(22cqh,16cqw),64px)}.dashboard .hud-top .instrument-label{font-size:clamp(8px,min(7cqh,7cqw),18px)}.dashboard .instrument-value.long{font-size:clamp(9px,min(11cqh,8cqw),24px)}.dashboard .dash-tile:has(.tile-action):not(.action-only) .instrument{padding-bottom:32px}
 .dashboard .action-only{background:color-mix(in srgb,var(--panel) var(--panel-opacity),transparent)}
+body.dashboard{background:color-mix(in srgb,var(--ui-panel) var(--dashboard-background-opacity,100%),transparent)}
+body.dashboard.native-dashboard{background:transparent}
+.dashboard.native-dashboard.is-click-through .dash-toolbar,.dashboard.native-dashboard.is-click-through #toolbar-reveal,.dashboard.native-dashboard.is-click-through #floating-add,.dashboard.native-dashboard.is-click-through .empty-tile,.dashboard.native-dashboard.is-click-through .tile-options,.dashboard.native-dashboard.is-click-through .tile-move,.dashboard.native-dashboard.is-click-through .resize-handle{display:none!important}
+.dashboard.native-dashboard.is-click-through .dashboard-grid{background-image:none}.dashboard.native-dashboard.is-click-through{pointer-events:none}

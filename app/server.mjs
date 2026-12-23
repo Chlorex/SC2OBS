@@ -18,7 +18,7 @@ const packaged = isSea();
 const root = path.dirname(packaged ? process.execPath : fileURLToPath(import.meta.url));
 const port = Number(process.env.SCDDB_PORT || process.env.CITIZEN_HUD_PORT || 29420);
 const origin = `http://127.0.0.1:${port}`;
-const updates=new UpdateChecker('0.8.0-rc1');
+const updates=new UpdateChecker('0.8.1-beta');
 const adminToken = crypto.randomBytes(32).toString('hex');
 const dataDir = process.env.SCDDB_DATA || process.env.CITIZEN_HUD_DATA || path.join(process.env.LOCALAPPDATA || root, 'SCDDB');
 fs.mkdirSync(dataDir, { recursive: true });
@@ -116,7 +116,7 @@ const handler = async (req, res) => {
   if (!req.scddbLanOrigin && req.headers.host !== `127.0.0.1:${port}`) return json(res, 403, { error: 'Ungültiger Host' });
   const url = new URL(req.url, origin);
   try {
-    if (url.pathname === '/health' && req.method === 'GET') return json(res, 200, { app: 'scddb', version: '0.8.0-rc1' });
+    if (url.pathname === '/health' && req.method === 'GET') return json(res, 200, { app: 'scddb', version: '0.8.1-beta' });
     if (url.pathname === '/actions' && req.method === 'GET') return json(res, 200, { enabled: triggerableActions.length > 0, actions: triggerableActions });
     if (url.pathname === '/updates' && req.method === 'GET') return json(res,200,updates.snapshot());
     if (url.pathname === '/catalog' && req.method === 'GET') return json(res, 200, catalog);
@@ -197,7 +197,7 @@ server.on('error', async err => {
       const session = JSON.parse(fs.readFileSync(path.join(health.app==='citizen-hud'?legacyDataDir:dataDir, 'session.json'), 'utf8'));
       if (['citizen-hud','scddb'].includes(health.app) && typeof session.url === 'string'
           && session.url.startsWith(origin + '/#') && /^#[a-f0-9]{64}$/.test(new URL(session.url).hash)) {
-        if(health.version!=='0.8.0-rc1'){
+        if(health.version!=='0.8.1-beta'){
           const stopped=await fetch(origin+'/api/stop',{method:'POST',headers:{'X-Admin-Token':new URL(session.url).hash.slice(1),'Content-Type':'application/json'},body:'{}'});
           if(!stopped.ok)throw Error('Vorherige Version konnte nicht beendet werden');
           let free=false;

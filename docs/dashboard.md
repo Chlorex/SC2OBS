@@ -1,4 +1,4 @@
-# Dashboard – 0.8.0-rc1
+# Dashboard – 0.8.1-beta
 
 
 
@@ -18,4 +18,10 @@ Mit „+“ unten rechts oder per Rechtsklick eine Kachel hinzufügen. Im Editor
 Raster je Tab im Dashboard-Menü wählen. Das Pfeilkreuz verschiebt die Kachel, Rand- und Eckanfasser ändern ihre Größe. Sperren im Rechtsklick-Menü verhindert Änderungen an dieser Kachel. „Tab sperren“ verhindert Layoutbearbeitung und blendet die Punkte aus; Aktionstasten bleiben bedienbar.
 
 Tabs werden zentral gespeichert. Jedes Fenster und Gerät wählt seinen aktiven Tab unabhängig. Die relativen Kachelrechtecke bleiben beim Wechsel der Fenstergröße erhalten; die Rasterweite gilt in lokalen CSS-Pixeln.
+
+## Passives Desktop-Overlay
+
+[Deutsch](dashboard-overlay.md) · [English](dashboard-overlay.en.md) · [Français](dashboard-overlay.fr.md)
+
+Unter 04 / Dashboard werden Hintergrundtransparenz, Vordergrund und Durchklicken eingestellt. Die Windows-Optionen gelten für alle nativen Dashboard-Fenster und werden zentral gespeichert. Ein passives Dashboard wird über das Hauptfenster wieder bedienbar.
 

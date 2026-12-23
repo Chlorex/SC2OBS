@@ -1,10 +1,10 @@
-# Installation – 0.8.0-rc1
+# Installation – 0.8.1-beta
 
-Für den Quelltext **0.8.0-rc1** gilt die [Entwicklungsanleitung](entwicklung.md). Die folgende Anleitung bezieht sich auf das Binärpaket 0.8.0-rc1.
+Für den Quelltext **0.8.1-beta** gilt die [Entwicklungsanleitung](entwicklung.md). Die folgende Anleitung bezieht sich auf das Binärpaket 0.8.1-beta.
 
 Projektquelle: **[www.Projekt1492.de by Chlorex](https://www.Projekt1492.de)**
 
-1. Im [Release 0.8.0-rc1](https://github.com/Chlorex/SCDDB/releases/tag/v0.8.0-rc1) das Windows-x64-ZIP laden.
+1. Im [Release 0.8.1-beta](https://github.com/Chlorex/SCDDB/releases/tag/v0.8.1-beta) das Windows-x64-ZIP laden.
 2. Die bisherige Anwendung vollständig beenden, einschließlich Tray.
 3. Das gesamte ZIP entpacken und **SCDDB.exe** starten. Alle EXE-, DLL- und Konfigurationsdateien zusammenlassen.
 4. Bei Bedarf oben DE / EN / FR auswählen.

@@ -7,6 +7,8 @@ function programTheme(settings){
  let select=document.querySelector('#program-theme');
  if(!select){select=document.createElement('select');select.id='program-theme';select.setAttribute('aria-label','Design');for(const item of themes)select.add(new Option(item.name,item.id));document.querySelector('.version-language,.dash-actions')?.append(select);select.onchange=()=>document.dispatchEvent(new CustomEvent('programtheme',{detail:select.value}));}
  for(const option of select.options){const item=themes.find(v=>v.id===option.value);option.textContent=item.name.split(' · ').map(part=>t(part)).join(' · ');}select.value=theme.id;
+ if(document.body.classList.contains('dashboard')){const a=settings.dashboardAppearance||{};document.body.style.setProperty('--dashboard-background-opacity',(100-(a.backgroundTransparency||0))+'%');document.body.classList.toggle('native-dashboard',!!window.chrome?.webview);document.body.classList.toggle('is-click-through',!!window.chrome?.webview&&a.clickThrough===true);}
+
 }
 export class SettingsClient {
  constructor(){this.value=null;this.listeners=new Set();this.pending=null;this.token=null;this.queue=Promise.resolve();document.addEventListener('programtheme',e=>this.mutate({op:'global-theme',theme:e.detail}).catch(()=>{}));document.addEventListener('languagechange',()=>{if(this.value)programTheme(this.value);});this.onChange(programTheme);}

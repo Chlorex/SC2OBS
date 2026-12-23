@@ -1,4 +1,4 @@
-# Netzwerkzugriff – 0.8.0-rc1
+# Netzwerkzugriff – 0.8.1-beta
 
 ## Dashboard im Netzwerk
 

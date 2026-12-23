@@ -493,7 +493,14 @@
     "error.action-failed": "Das Spiel hat die Aktion abgelehnt. Aktuellen Spielzustand prüfen.",
     "error.action": "Eine gültige Aktion wählen.",
     "Andere Geräte mit dem Zugangslink können deine Telemetrie sehen, das gemeinsame Dashboard bearbeiten und freigegebene Spielaktionen auslösen.": "Andere Geräte mit dem Zugangslink können deine Telemetrie sehen, das gemeinsame Dashboard bearbeiten und freigegebene Spielaktionen auslösen.",
-    "Andere Geräte mit dem Zugangslink können deine Telemetrie sehen, das gemeinsame Dashboard bearbeiten und freigegebene Spielaktionen auslösen. Die Übertragung erfolgt unverschlüsselt über HTTP. Nur in einem vertrauenswürdigen privaten Netzwerk freigeben. Die Freigabe endet beim Beenden von SCDDB.": "Andere Geräte mit dem Zugangslink können deine Telemetrie sehen, das gemeinsame Dashboard bearbeiten und freigegebene Spielaktionen auslösen. Die Übertragung erfolgt unverschlüsselt über HTTP. Nur in einem vertrauenswürdigen privaten Netzwerk freigeben. Die Freigabe endet beim Beenden von SCDDB."
+    "Andere Geräte mit dem Zugangslink können deine Telemetrie sehen, das gemeinsame Dashboard bearbeiten und freigegebene Spielaktionen auslösen. Die Übertragung erfolgt unverschlüsselt über HTTP. Nur in einem vertrauenswürdigen privaten Netzwerk freigeben. Die Freigabe endet beim Beenden von SCDDB.": "Andere Geräte mit dem Zugangslink können deine Telemetrie sehen, das gemeinsame Dashboard bearbeiten und freigegebene Spielaktionen auslösen. Die Übertragung erfolgt unverschlüsselt über HTTP. Nur in einem vertrauenswürdigen privaten Netzwerk freigeben. Die Freigabe endet beim Beenden von SCDDB.",
+    "Dashboard-Hintergrundtransparenz": "Dashboard-Hintergrundtransparenz",
+    "Dashboard im Vordergrund halten": "Dashboard im Vordergrund halten",
+    "Dashboard nur darstellen – Mausklicks durchreichen": "Dashboard nur darstellen – Mausklicks durchreichen",
+    "Vordergrund und durchgereichte Mausklicks gelten für Windows-Anwendungsfenster. Im Overlay-Modus sind die Dashboard-Menüs ausgeblendet. Zum Bearbeiten diesen Schalter hier im Hauptfenster wieder ausschalten; erreichbar auch über „Öffnen“ im Systemtray.": "Vordergrund und durchgereichte Mausklicks gelten für Windows-Anwendungsfenster. Im Overlay-Modus sind die Dashboard-Menüs ausgeblendet. Zum Bearbeiten diesen Schalter hier im Hauptfenster wieder ausschalten; erreichbar auch über „Öffnen“ im Systemtray.",
+    "error.appearance": "Eine Hintergrundtransparenz zwischen 0 und 100 Prozent wählen.",
+    "04 / Dashboard": "04 / Dashboard",
+    "Für Aktor-Kacheln zusätzlich Game Telemetry Actions im Spiel aktivieren und SCDDB neu verbinden.": "Für Aktor-Kacheln zusätzlich Game Telemetry Actions im Spiel aktivieren und SCDDB neu verbinden."
   },
   "en": {
     "Ein Instrument. Deine Farben. Dein Stream.": "Your data. Your dashboard. Your stream.",
@@ -989,7 +996,14 @@
     "error.action-failed": "The game rejected the action. Check the current game context.",
     "error.action": "Select a valid action.",
     "Andere Geräte mit dem Zugangslink können deine Telemetrie sehen, das gemeinsame Dashboard bearbeiten und freigegebene Spielaktionen auslösen.": "Devices with the access link can view your telemetry, edit the shared dashboard and trigger permitted game actions.",
-    "Andere Geräte mit dem Zugangslink können deine Telemetrie sehen, das gemeinsame Dashboard bearbeiten und freigegebene Spielaktionen auslösen. Die Übertragung erfolgt unverschlüsselt über HTTP. Nur in einem vertrauenswürdigen privaten Netzwerk freigeben. Die Freigabe endet beim Beenden von SCDDB.": "Devices with the access link can view your telemetry and edit the shared dashboard and trigger permitted game actions. Traffic uses unencrypted HTTP. Enable only on a trusted private network. Access ends when SCDDB exits."
+    "Andere Geräte mit dem Zugangslink können deine Telemetrie sehen, das gemeinsame Dashboard bearbeiten und freigegebene Spielaktionen auslösen. Die Übertragung erfolgt unverschlüsselt über HTTP. Nur in einem vertrauenswürdigen privaten Netzwerk freigeben. Die Freigabe endet beim Beenden von SCDDB.": "Devices with the access link can view your telemetry and edit the shared dashboard and trigger permitted game actions. Traffic uses unencrypted HTTP. Enable only on a trusted private network. Access ends when SCDDB exits.",
+    "Dashboard-Hintergrundtransparenz": "Dashboard background transparency",
+    "Dashboard im Vordergrund halten": "Keep dashboard on top",
+    "Dashboard nur darstellen – Mausklicks durchreichen": "Display dashboard only – pass mouse clicks through",
+    "Vordergrund und durchgereichte Mausklicks gelten für Windows-Anwendungsfenster. Im Overlay-Modus sind die Dashboard-Menüs ausgeblendet. Zum Bearbeiten diesen Schalter hier im Hauptfenster wieder ausschalten; erreichbar auch über „Öffnen“ im Systemtray.": "Always-on-top and mouse click-through apply to Windows application windows. Dashboard menus are hidden in overlay mode. To edit, turn this switch off in the main window, also accessible via Open in the system tray.",
+    "error.appearance": "Choose a background transparency between 0 and 100 percent.",
+    "04 / Dashboard": "04 / Dashboard",
+    "Für Aktor-Kacheln zusätzlich Game Telemetry Actions im Spiel aktivieren und SCDDB neu verbinden.": "For action tiles, also enable Game Telemetry Actions in the game and reconnect SCDDB."
   },
   "fr": {
     "Ein Instrument. Deine Farben. Dein Stream.": "Vos données. Votre tableau de bord. Votre stream.",
@@ -1485,6 +1499,13 @@
     "error.action-failed": "Le jeu a refusé cette action. Vérifiez le contexte actuel.",
     "error.action": "Choisissez une action valide.",
     "Andere Geräte mit dem Zugangslink können deine Telemetrie sehen, das gemeinsame Dashboard bearbeiten und freigegebene Spielaktionen auslösen.": "Les appareils disposant du lien peuvent voir la télémétrie, modifier le tableau de bord partagé et déclencher les actions de jeu autorisées.",
-    "Andere Geräte mit dem Zugangslink können deine Telemetrie sehen, das gemeinsame Dashboard bearbeiten und freigegebene Spielaktionen auslösen. Die Übertragung erfolgt unverschlüsselt über HTTP. Nur in einem vertrauenswürdigen privaten Netzwerk freigeben. Die Freigabe endet beim Beenden von SCDDB.": "Les appareils disposant du lien peuvent voir votre télémétrie et modifier le tableau de bord partagé et déclencher les actions de jeu autorisées. Les échanges utilisent HTTP sans chiffrement. Activez uniquement sur un réseau privé de confiance. L’accès prend fin à la fermeture de SCDDB."
+    "Andere Geräte mit dem Zugangslink können deine Telemetrie sehen, das gemeinsame Dashboard bearbeiten und freigegebene Spielaktionen auslösen. Die Übertragung erfolgt unverschlüsselt über HTTP. Nur in einem vertrauenswürdigen privaten Netzwerk freigeben. Die Freigabe endet beim Beenden von SCDDB.": "Les appareils disposant du lien peuvent voir votre télémétrie et modifier le tableau de bord partagé et déclencher les actions de jeu autorisées. Les échanges utilisent HTTP sans chiffrement. Activez uniquement sur un réseau privé de confiance. L’accès prend fin à la fermeture de SCDDB.",
+    "Dashboard-Hintergrundtransparenz": "Transparence de l’arrière-plan du tableau de bord",
+    "Dashboard im Vordergrund halten": "Garder le tableau de bord au premier plan",
+    "Dashboard nur darstellen – Mausklicks durchreichen": "Afficher uniquement le tableau de bord – laisser passer les clics",
+    "Vordergrund und durchgereichte Mausklicks gelten für Windows-Anwendungsfenster. Im Overlay-Modus sind die Dashboard-Menüs ausgeblendet. Zum Bearbeiten diesen Schalter hier im Hauptfenster wieder ausschalten; erreichbar auch über „Öffnen“ im Systemtray.": "Le premier plan et le passage des clics concernent les fenêtres Windows. Les menus sont masqués en mode superposition. Pour modifier le tableau de bord, désactivez cette option dans la fenêtre principale, accessible via Ouvrir dans la zone de notification.",
+    "error.appearance": "Choisissez une transparence de fond entre 0 et 100 pour cent.",
+    "04 / Dashboard": "04 / Tableau de bord",
+    "Für Aktor-Kacheln zusätzlich Game Telemetry Actions im Spiel aktivieren und SCDDB neu verbinden.": "Pour les tuiles d’action, activez aussi Game Telemetry Actions dans le jeu puis reconnectez SCDDB."
   }
 }

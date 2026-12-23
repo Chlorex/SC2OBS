@@ -1,6 +1,6 @@
 {
   "name": "scddb-local",
-  "version": "0.8.0-rc1",
+  "version": "0.8.1-beta",
   "private": true,
   "type": "module",
   "scripts": {

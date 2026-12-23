@@ -1,5 +1,25 @@
 # Änderungsprotokoll
 
+[Deutsch](CHANGELOG.md) · [English](CHANGELOG.en.md) · [Français](CHANGELOG.fr.md)
+
+## 0.8.1-beta
+
+- Neuer Regler in 04 / Dashboard: 0–100 % Hintergrundtransparenz; Kacheln und Schrift behalten ihre eigene Darstellung.
+- Windows-Dashboardfenster optional im Vordergrund halten.
+- Passiver Overlay-Modus: rahmenlos, ohne Fokusübernahme, Mausklicks an darunterliegende Fenster durchreichen, auch unter sichtbaren Kacheln.
+- Im passiven Modus Menüs, Raster und Bearbeitungsanfasser ausblenden; Rückkehr zur Bearbeitung über das Hauptfenster oder Systemtray → Öffnen.
+- Einstellungen zentral speichern und live in allen Dashboardfenstern übernehmen. Bestehende Tabs, Profile und OBS-Links bleiben erhalten.
+- Dreisprachige Anleitung für Game Telemetry Actions und eine kombinierte Beleuchtungs-Kachel mit vehicle.state.lightsEnabled / v_lights.
+- README, Änderungsprotokoll und neue Overlay-Dokumentation auf Deutsch, Englisch und Französisch.
+
+## 0.8.0-rc1
+
+- Freies Kachellayout mit 10–100 px Punktraster, Verschieben, Skalieren, Andocken, Kollisionsschutz und Tab-Sperre.
+- Vom Spiel gelistete Aktoren als Kacheln sowie passende Sensor-Aktor-Verbindungen aus dem externen SDK.
+- Globale Hersteller-/Fraktions-Farbwahl; individuelle Kachelfarben bleiben unabhängig.
+- Mehrere Dashboard-Anwendungsfenster mit gemeinsamen Tabs.
+- Bestehende Einstellungen und Quellen-IDs mit Sicherung übernommen.
+
 ## 0.7.4-beta
 
 - Update-Prüfung beim Start über die öffentliche GitHub-Releases-API, einschließlich Beta-Versionen.
