@@ -2,6 +2,11 @@
 
 [Deutsch](CHANGELOG.md) · [English](CHANGELOG.en.md) · [Français](CHANGELOG.fr.md)
 
+## Noch nicht veröffentlicht
+
+- README auf Deutsch, Englisch und Französisch neu gegliedert: Dashboard, Spiel-Overlay und Mehrfenster-Nutzung stehen im Mittelpunkt; OBS-Browserquellen werden als praktischer Helfer für Streamer vorgestellt.
+- Veraltete Rasterangaben und doppelte Funktionsbeschreibungen entfernt; Anleitungen, Systemvoraussetzungen und Dokumentationslinks sprachlich angeglichen.
+
 ## 0.8.2-beta
 
 - Dashboard-Mausbedienung repariert: zusammengesetzte native WebView2-Darstellung statt globaler Farbausblendung.

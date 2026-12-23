@@ -1,75 +1,113 @@
-# SCDDB
+# SCDDB – Star Citizen Data DashBoard
 
 [Deutsch](README.md) · [English](README.en.md) · [Français](README.fr.md)
 
-www.Projekt1492.de by Chlorex – https://www.Projekt1492.de
+<img src="assets/scddb-logo.png" alt="Logo SCDDB" width="240">
 
-La version actuelle du code source est 0.8.2-beta. Le paquet Windows est [0.8.2-beta](https://github.com/Chlorex/SCDDB/releases/tag/v0.8.2-beta).
+**0.8.2-beta · Windows 10 version 1903 ou ultérieure / Windows 11 x64**
 
-Pour ce paquet binaire, extrayez l’intégralité du ZIP et lancez SCDDB.exe. Gardez tous les fichiers ensemble.
-Windows 10/11 x64, .NET Framework 4.8 et Microsoft Edge WebView2 Runtime sont requis.
-Node.js et le descripteur du SDK sont inclus. L’application n’est pas signée.
+**[www.Projekt1492.de by Chlorex](https://www.Projekt1492.de)**
 
-Choisissez DE / EN / FR près du numéro de version. Ce choix concerne la
-configuration, le tableau de bord, les libellés, les états et les dialogues Windows.
-Le contenu du jeu et la documentation originale du SDK conservent leur langue.
+SCDDB transforme votre télémétrie Star Citizen en tableau de bord personnel. Composez l’affichage des instruments que vous souhaitez garder à l’œil en jouant : sur un second écran, en superposition transparente au-dessus du jeu ou sur un autre appareil de votre réseau privé.
 
-Activez Game Telemetry dans Star Citizen et saisissez sa phrase secrète dans SCDDB.
-Activez Game Telemetry Debug Info pour les performances et le réseau.
-La phrase secrète peut être protégée par Windows DPAPI pour votre compte Windows.
+Les tuiles personnalisables, les différentes vues et les fenêtres indépendantes sont au cœur de l’application. Pour les streamers, **les sources navigateur OBS constituent un complément pratique** : affichez aussi des instruments individuels dans votre diffusion et adaptez leur présentation à votre scène.
 
-OBS : choisissez un instrument et ajoutez une seule fois son lien fixe comme
-source navigateur de 480 x 180. Les couleurs, la transparence et la courbe se
-mettent ensuite à jour automatiquement. Les anciens liens suivent le profil
-par défaut de l’instrument dès sa création. Plusieurs anciennes sources du même
-instrument partagent donc ce profil.
+SCDDB fonctionne localement. Il s’agit d’un projet indépendant et non officiel.
 
-Tableau de bord : cliquez sur Ouvrir le tableau de bord près de l’état de connexion,
-puis choisissez le navigateur ou une fenêtre d’application. Ajoutez des tuiles ;
-clic droit pour configurer, verrouiller ou supprimer. Déplacez les tuiles non verrouillées avec la poignée et redimensionnez leurs bords. Chaque onglet utilise une grille de points de 10 à 100 px ; les onglets vides proposent 4 x 4 emplacements. Les tuiles s’adaptent à la fenêtre et au plein écran. Chaque tuile a son propre profil. Son menu permet de copier un lien
-OBS fixe ; les modifications de la tuile sont aussi appliquées à cette source.
-Fermer le tableau de bord seul laisse le service actif.
+## Votre tableau de bord, vos instruments
 
-Fermer la fenêtre principale propose Quitter, Continuer dans la zone de notification
-ou Annuler. Menu de notification : Ouvrir, Tableau de bord, Faire un don, Fermer.
-Réglages : %LOCALAPPDATA%\SCDDB. Les anciens fichiers d’affichage et la phrase
-secrète protégée sont repris depuis CitizenHUD si nécessaire. L’ancien profil
-WebView2 peut être réutilisé pour conserver les préférences locales. Quittez
-l’ancienne version avant la mise à jour. Conservez le dossier des réglages pour
-garder les identifiants des sources.
+Ouvrez le tableau de bord dans un navigateur ou dans sa propre fenêtre Windows. Créez des onglets nommés pour le vol, les missions, le minage ou la récupération, et ajoutez les données disponibles dans chaque situation.
 
-Aucun suivi ni envoi de données de jeu. Les courbes restent 60 secondes en mémoire.
-PayPal ne s’ouvre qu’après un clic. Ne publiez ni phrase secrète ni session.json.
-Le code source de l’application est disponible dans app/. Les fichiers du SDK Cloud Imperium et les catalogues générés sont exclus de Git. Fournissez le SDK séparément via SCDDB_SDK_DIR ; voir les [instructions de développement](docs/entwicklung.md). Les essais réels avec le jeu et OBS
-restent nécessaires. Documentation : https://github.com/Chlorex/SCDDB
+- **Disposez librement les tuiles :** déplacez-les avec la poignée en croix, redimensionnez leurs bords ou leurs coins et alignez-les sur la grille de points. Les chevauchements sont empêchés.
+- **Organisez vos vues :** créez, renommez, dupliquez et réordonnez les onglets. Chaque fenêtre ou appareil peut afficher un onglet différent.
+- **Personnalisez chaque tuile :** choisissez son instrument, son titre, ses couleurs, sa transparence et les courbes d’historique adaptées.
+- **Protégez la disposition :** verrouillez une tuile ou tout un onglet. Les points de la grille disparaissent lorsque l’onglet est verrouillé.
+- **Utilisez l’espace disponible :** réglez la grille de 10 à 100 px. Les onglets vides proposent initialement 4 × 4 emplacements. La position et la taille des tuiles s’adaptent proportionnellement à la fenêtre.
+- **Conservez vos réglages :** onglets, dispositions et profils d’instruments sont préservés au redémarrage.
 
-Star Citizen® est une marque de Cloud Imperium Rights LLC. Les noms du jeu
-appartiennent à Cloud Imperium et/ou à leurs titulaires respectifs. SCDDB est
-indépendant et non officiel, ni soutenu ni recommandé par CIG/RSI. Voir licenses.
+Vous disposez de **210 instruments dans 16 catégories**. Les données réellement disponibles dépendent de l’état du jeu et des options de télémétrie activées. Les mesures individuelles adaptées proposent un historique de 60 secondes ; la courbe de fréquence cardiaque est activée par défaut.
 
-## Tableau de bord en réseau
+## En superposition au-dessus du jeu
 
-Dans LAN / DASHBOARD, sélectionnez **Autoriser l’accès réseau**, puis confirmez. Ouvrez le lien affiché sur l’autre appareil ou scannez son code QR. Si plusieurs interfaces IPv4 privées sont affichées, choisissez celle du réseau utilisé. Port par défaut : **29421/TCP** ; l’accès local reste sur 29420.
+Dans l’en-tête de chaque tableau de bord, **Superposition de la fenêtre** ouvre les options propres à cette fenêtre :
 
-L’accès est désactivé au démarrage. Il prend fin à la fermeture de SCDDB ou via **Désactiver l’accès réseau**. Les connexions sont fermées et les anciens liens deviennent invalides. Chaque activation crée un nouveau lien. Les appareils autorisés peuvent consulter la télémétrie et modifier le tableau de bord partagé. Les identifiants du jeu et les commandes de l’application restent locaux. Tous les appareils partagent la même disposition.
+- **Transparence du fond :** activez l’interrupteur, puis réglez la valeur de 0 à 100 % avec le curseur qui apparaît. Les tuiles conservent leur propre apparence.
+- **Garder le tableau de bord au premier plan :** affichez la fenêtre Windows au-dessus des fenêtres ordinaires.
+- **Laisser passer les clics :** utilisez le tableau de bord comme affichage passif. Les clics atteignent l’application derrière, même sous une tuile visible. L’en-tête et les commandes d’édition sont alors masqués.
 
-HTTP n’est pas chiffré. Utilisez uniquement un réseau privé de confiance et protégez le lien comme un mot de passe. Si nécessaire, autorisez SCDDB.Telemetry.exe / TCP 29421 uniquement sur les réseaux privés dans le pare-feu Windows. Aucune règle de pare-feu ou de routeur n’est modifiée automatiquement. Ne configurez aucune redirection de port. L’isolation du Wi-Fi invité peut bloquer l’accès. IPv4 privé uniquement (10/8, 172.16/12, 192.168/16).
+Vous pouvez utiliser deux fenêtres configurées différemment en même temps :
 
-Onglets nommés avec grilles indépendantes de 1 à 10 lignes et colonnes, disponibles sur les appareils autorisés. Notification automatique des mises à jour GitHub au démarrage.
-## Fonctionnalités depuis la version 0.8.0-rc1
+1. **Au-dessus du jeu :** activez la transparence, le premier plan et le passage des clics.
+2. **Sur le second écran :** ouvrez un autre tableau de bord et laissez le passage des clics désactivé. Ses menus, ses tuiles et ses boutons d’action restent interactifs.
 
-Disposition libre des tuiles avec grille de points de 10 à 100 px, poignées de déplacement et de redimensionnement, prévention des chevauchements et verrouillage des onglets. Les onglets vides proposent 4 × 4 emplacements. La disposition s’adapte à la fenêtre. La palette globale du fabricant ou de la faction s’applique à l’application ; chaque tuile conserve ses propres couleurs. La section 04 autorise plusieurs fenêtres partageant les mêmes onglets. Les actions fournies par le jeu sont regroupées par catégorie. Le clic droit permet d’associer un capteur à son action compatible ou de créer un bouton d’action seul. Activez Game Telemetry Actions dans le jeu. Un clic volontaire envoie une commande ; aucune automatisation liée à la télémétrie. Les paramètres et liens OBS sont conservés avec une sauvegarde pre-0.8. Tests réalisés avec un serveur gRPC et l’interface Windows ; les actions disponibles dépendent du contexte du jeu.
+Les deux fenêtres partagent les mêmes onglets et tuiles, mais disposent de réglages de superposition et d’un onglet actif indépendants. Le premier plan et le passage des clics nécessitent une fenêtre d’application Windows. Utilisez le jeu en mode fenêtré ou sans bordure ; le plein écran exclusif peut masquer les superpositions du bureau.
 
-## 0.8.2-beta
+Dans **04 / Tableau de bord**, définissez la transparence initiale des fenêtres sans réglages propres. **Rétablir l’interaction des fenêtres** permet de modifier de nouveau les fenêtres passives. La fenêtre principale reste accessible via **Ouvrir dans la zone de notification**.
 
-- Clics du tableau de bord réparés avec une surface WebView2 composée au lieu de la transparence globale par couleur.
-- Menu de superposition dans chaque en-tête : transparence, premier plan et passage des clics conservés indépendamment.
-- Transparence par interrupteur ; curseur affiché seulement si elle est activée, y compris dans 04 / Tableau de bord.
-- Valeurs initiales et bouton de rétablissement de l’interaction dans la fenêtre principale.
-- Les anciens réglages globaux de premier plan et de clics ne s’appliquent plus à toutes les fenêtres. Onglets, profils et liens OBS conservés.
-- Premier plan géré par une seule fenêtre native indépendante, sans fenêtre de fond distincte.
-- Windows 10 version 1903 ou ultérieure / Windows 11 ; DLL WPF WebView2 incluse dans le ZIP.
-- 31 tests automatisés et vérifications natives ; deux tableaux de bord Windows simultanés testés avec de vrais clics.
+[Guide de superposition du jeu et du second écran](docs/dashboard-overlay.fr.md)
 
-[Guide superposition du jeu et second écran](docs/dashboard-overlay.fr.md)
+## Voir l’état et déclencher les actions correspondantes
+
+Une tuile peut associer un capteur à une action documentée et compatible. Par exemple, **Éclairage extérieur** affiche l’état signalé des feux du vaisseau et propose un bouton **v_lights** pour les allumer ou les éteindre. Des tuiles affichant uniquement une action sont également possibles.
+
+Activez **Game Telemetry Actions** dans le jeu, puis reconnectez SCDDB. Les actions disponibles sont fournies par le jeu ; chacune nécessite un clic volontaire. Ces boutons ne sont pas utilisables dans une superposition passive, mais restent accessibles dans un second tableau de bord interactif.
+
+[Pas à pas : actions et tuile d’éclairage du vaisseau](docs/dashboard-overlay.fr.md)
+
+## Votre tableau de bord sur d’autres appareils
+
+Après autorisation explicite dans **02 / LAN / DASHBOARD**, ouvrez le tableau de bord sur un autre appareil du réseau privé. SCDDB affiche un lien d’accès et un code QR généré localement.
+
+Les appareils disposant du lien peuvent consulter la télémétrie, modifier les onglets partagés et déclencher les actions de jeu autorisées. L’accès peut être révoqué et prend fin à la fermeture de SCDDB. Les échanges utilisent HTTP sans chiffrement ; utilisez un réseau privé de confiance et gardez le lien confidentiel.
+
+[Configurer l’accès réseau](docs/netzwerk.md) (en allemand)
+
+## Un complément pratique pour les streamers : les sources navigateur OBS
+
+En complément du tableau de bord, utilisez des instruments individuels comme sources navigateur OBS, positionnables librement. Ajoutez par exemple la vitesse, les boucliers ou les signes vitaux à votre scène de diffusion.
+
+Sélectionnez un instrument, copiez son lien fixe et ajoutez-le une seule fois comme source navigateur OBS de **480 × 180**. Les modifications de couleurs, de transparence et de courbes sont ensuite appliquées automatiquement, sans remplacer le lien.
+
+Chaque tuile possède son propre profil d’instrument et peut fournir son lien OBS fixe via le menu contextuel. Vous pouvez ainsi créer plusieurs présentations indépendantes d’un même instrument. Les sources OBS restent des affichages sans commande ; utilisez le tableau de bord interactif pour les actions du jeu.
+
+[Configurer les sources navigateur OBS et les courbes](docs/overlay.md) (en allemand)
+
+## Téléchargement et premier démarrage
+
+**[Télécharger la version Windows 0.8.2-beta](https://github.com/Chlorex/SCDDB/releases/tag/v0.8.2-beta)**
+
+1. Fermez complètement toute ancienne version, y compris dans la zone de notification.
+2. Extrayez tout le ZIP et lancez **SCDDB.exe**. Gardez tous les fichiers ensemble.
+3. Dans Star Citizen, ouvrez **Options → Comms, FOIP, VR & Head Tracking**, activez **Game Telemetry** et copiez la phrase secrète.
+4. Connectez-vous dans **01 / CONNEXION à Star Citizen** de SCDDB, puis choisissez **Ouvrir le tableau de bord**.
+
+Windows 10 version 1903 ou ultérieure / Windows 11 x64, .NET Framework 4.8 et Microsoft Edge WebView2 Runtime sont requis. Node.js et le descripteur du SDK sont intégrés ; le paquet Windows ne nécessite pas d’installation séparée du SDK. L’application n’est pas signée.
+
+Choisissez **DE / EN / FR** près du numéro de version. La palette globale du fabricant ou de la faction habille l’application ; chaque tuile peut utiliser sa propre palette ou des couleurs choisies manuellement.
+
+À la fermeture de la fenêtre principale, vous pouvez quitter SCDDB ou le laisser fonctionner dans la zone de notification. Fermer uniquement une fenêtre du tableau de bord n’arrête pas le service de télémétrie.
+
+## Réglages, confidentialité et code source
+
+Les réglages se trouvent dans **%LOCALAPPDATA%\\SCDDB**. Conservez ce dossier lors des mises à jour pour garder les profils et les liens OBS fixes. Les phrases secrètes protégées et les réglages d’affichage de l’ancien dossier CitizenHUD sont repris si nécessaire.
+
+Aucun suivi ni envoi de valeurs de jeu. Les courbes restent dans la mémoire de la vue concernée. Assistance et contact pour la confidentialité : [GitHub Issues](https://github.com/Chlorex/SCDDB/issues). Ne publiez ni phrase secrète, ni jeton d’administration, ni donnée personnelle de télémétrie.
+
+Le code de l’application, les tests et les scripts de compilation sont dans [app](app). **Les fichiers du SDK Cloud Imperium, les schémas Protobuf et les catalogues générés ne font pas partie de ce dépôt.** Pour compiler vous-même l’application, fournissez le SDK séparément via SCDDB_SDK_DIR. Les archives « Source code » de GitHub ne sont pas des applications Windows directement exécutables.
+
+[Instructions de développement et de compilation](docs/entwicklung.md) (en allemand)
+
+## Documentation complémentaire
+
+- [Installation et mise à niveau](docs/installation.md) (en allemand)
+- [Utilisation](docs/bedienung.md) (en allemand)
+- [Tableau de bord et onglets](docs/dashboard.md) (en allemand)
+- [Palettes de couleurs](docs/farben.md) (en allemand)
+- [API officielle de télémétrie](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/)
+- [Vérifications et limites](docs/pruefstand.fr.md)
+- [Historique des modifications](CHANGELOG.fr.md)
+
+## Mentions de marque
+
+Star Citizen® est une marque de Cloud Imperium Rights LLC. Les noms et désignations du jeu sont des marques ou des dénominations protégées de Cloud Imperium et/ou de leurs titulaires respectifs. SCDDB est un projet indépendant et non officiel, ni soutenu ni recommandé par Cloud Imperium Games / Roberts Space Industries. [Informations juridiques officielles](https://robertsspaceindustries.com/en/legal).
 

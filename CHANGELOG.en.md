@@ -2,6 +2,11 @@
 
 [Deutsch](CHANGELOG.md) · [English](CHANGELOG.en.md) · [Français](CHANGELOG.fr.md)
 
+## Unreleased
+
+- Reorganised the German, English and French READMEs around dashboards, game overlays and multiple windows; presented OBS browser sources as a handy companion for streamers.
+- Removed outdated grid descriptions and duplicated feature summaries; aligned instructions, system requirements and documentation links across languages.
+
 ## 0.8.2-beta
 
 - Fixed dashboard mouse input using a composed native WebView2 surface instead of global colour-key transparency.

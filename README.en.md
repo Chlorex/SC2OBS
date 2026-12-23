@@ -1,74 +1,113 @@
-# SCDDB
+# SCDDB – Star Citizen Data DashBoard
 
 [Deutsch](README.md) · [English](README.en.md) · [Français](README.fr.md)
 
-www.Projekt1492.de by Chlorex – https://www.Projekt1492.de
+<img src="assets/scddb-logo.png" alt="SCDDB logo" width="240">
 
-The current source version is 0.8.2-beta. The Windows package is [0.8.2-beta](https://github.com/Chlorex/SCDDB/releases/tag/v0.8.2-beta).
+**0.8.2-beta · Windows 10 version 1903 or later / Windows 11 x64**
 
-For that binary package, extract the entire ZIP and run SCDDB.exe. Keep all files together.
-Requires Windows 10/11 x64, .NET Framework 4.8 and Microsoft Edge WebView2 Runtime.
-Node.js and the SDK descriptor are included. The application is unsigned.
+**[www.Projekt1492.de by Chlorex](https://www.Projekt1492.de)**
 
-Choose DE / EN / FR next to the version number. The selection applies to setup,
-dashboard, instrument labels, state values and Windows dialogs. Game content
-and original SDK documentation retain their supplied language.
+SCDDB turns your Star Citizen telemetry into a personal dashboard. Choose the instruments you want to keep in view while playing: on a second monitor, as a transparent overlay above the game, or on another device on your private network.
 
-Enable Game Telemetry in Star Citizen and enter its passphrase in SCDDB.
-Enable Game Telemetry Debug Info for performance and network values.
-Optional passphrase storage uses Windows DPAPI for your Windows account.
+Customisable tiles, multiple views and independent dashboard windows are at the heart of the application. For streamers, **OBS browser sources are a handy companion**: display individual instruments in your stream and style them to match your scene.
 
-OBS: Select an instrument and add its stable source link once as a 480 x 180
-browser source. Colour, transparency and chart changes update automatically.
-Old field-based URLs follow the instrument's default profile once created.
-Multiple old sources for the same instrument therefore share that profile.
+SCDDB runs locally and is an independent, unofficial project.
 
-Dashboard: Click Open dashboard next to connection status, then choose browser
-or application window. Add tiles; right-click to configure, lock or remove.
-Move unlocked tiles with the cross handle and resize at their edges. Each tab uses a 10–100 px dotted grid; empty tabs start with 4 x 4 slots. Tiles scale with the window.
-Full screen is available. Each tile has an independent profile; its context
-menu can copy a stable OBS link. Changes to the tile update that OBS source.
-Closing the dashboard alone keeps the service running.
+## Your dashboard, your instruments
 
-Closing the main window offers Quit, Keep running in tray or Cancel.
-The tray menu offers Open, Dashboard, Donate and Close.
-Settings: %LOCALAPPDATA%\SCDDB. Existing protected passphrase and display files
-are copied from CitizenHUD when needed. The previous WebView2 profile may be
-reused to retain local designer preferences. Quit the old version before updating.
-Keep the settings folder to preserve source IDs between versions.
+Open the dashboard in a browser or its own Windows application window. Create named tabs for activities such as flight, missions, mining or salvage, and populate them with the data available in each situation.
 
-No tracking or upload of game data. Chart history stays in memory for 60 seconds.
-PayPal opens in your browser only when clicked. Never publish passphrases or
-session.json. Application source is available in app/. Cloud Imperium SDK files and generated catalogues are excluded from Git. Supply the SDK separately using SCDDB_SDK_DIR; see [development instructions](docs/entwicklung.md). Actual game/OBS live testing
-is still required. Documentation: https://github.com/Chlorex/SCDDB
+- **Arrange tiles freely:** move them with the cross handle, resize at their edges and corners, and align them to the dotted grid. Overlaps are prevented.
+- **Organise your views:** create, rename, duplicate and reorder tabs. Each window or device can display a different tab.
+- **Customise each tile:** choose its instrument, title, colours, background transparency and suitable history charts.
+- **Protect your layout:** lock individual tiles or an entire tab. Grid dots disappear when the tab is locked.
+- **Use your screen space:** choose grid spacing from 10 to 100 px. Empty tabs initially offer 4 × 4 slots. Tile positions and sizes scale proportionally with the window.
+- **Keep your settings:** tabs, layouts and instrument profiles survive restarts.
 
-Star Citizen® is a trademark of Cloud Imperium Rights LLC. In-game names belong
-to Cloud Imperium and/or their respective owners. SCDDB is independent and
-unofficial, not endorsed or supported by CIG/RSI. See licenses for notices.
+Choose from **210 instruments in 16 categories**. Actual data availability depends on the game state and enabled telemetry options. Suitable individual measurements offer a 60-second history; heart rate has its chart enabled by default.
 
-## Network dashboard
+## An overlay above the game
 
-Select **Allow network access** under LAN / DASHBOARD and confirm. Open the displayed access link on your other device or scan its QR code. Choose the correct private IPv4 interface if several are listed. Default: TCP **29421**; local access stays on 29420.
+In each dashboard header, **Window overlay** opens settings for that window only:
 
-Access is disabled at startup and ends when SCDDB exits or you select **Disable network access**. Existing connections are closed and old links invalidated. Every new permission creates a new link. Devices with the link may view telemetry and edit the shared dashboard; game credentials and program controls remain local. All devices share one layout.
+- **Background transparency:** enable the switch, then use the slider to choose 0–100 %. Tiles retain their own appearance.
+- **Keep dashboard on top:** display the Windows dashboard above normal application windows.
+- **Pass mouse clicks through:** use the dashboard as a passive display. Clicks reach the application underneath, even beneath visible tiles. The header and editing controls are hidden in this mode.
 
-HTTP traffic is unencrypted. Use only a trusted private network and treat the link as a password. Allow SCDDB.Telemetry.exe / TCP 29421 for private networks in Windows Firewall if necessary. No firewall or router rules are changed automatically. Never configure router port forwarding. Guest Wi-Fi isolation may block access. Private IPv4 networks only (10/8, 172.16/12, 192.168/16).
+You can use two differently configured windows at the same time:
 
-Named dashboard tabs with independent 1–10 row and column grids, shared across paired devices. Automatic GitHub update notifications on startup.
-## Features since 0.8.0-rc1
+1. **Above the game:** enable transparency, always-on-top and click-through.
+2. **On the second monitor:** open another dashboard and leave click-through off. Its menus, tiles and game-action buttons remain interactive.
 
-Free tile layout with 10–100 px dotted snapping grid, move and resize handles, collision prevention and tab locking. Empty tabs show 4 × 4 initial slots. Layout scales with the viewport. Global manufacturer/faction theme selection applies to the app and dashboard; tile palettes remain independent. Section 04 enables multiple native dashboard windows sharing the same tabs. Game-provided actions are grouped by category; right-click settings combine matching sensors and actuators or create action-only tiles. Enable Game Telemetry Actions in the game. Each deliberate click sends one command; telemetry never triggers commands automatically. Existing settings and OBS source IDs are preserved with a pre-0.8 backup. Tested with a gRPC fixture and Windows UI; real-game action availability depends on game context.
+Both windows share tabs and tiles, but have independent overlay settings and active-tab selections. Always-on-top and click-through require a Windows application window. Use windowed or borderless-windowed mode for the game overlay; exclusive fullscreen can obscure desktop overlays.
 
-## 0.8.2-beta
-
-- Fixed dashboard mouse input using a composed native WebView2 surface instead of global colour-key transparency.
-- Window overlay in each header stores independent transparency, on-top and click-through settings.
-- Transparency is a switch; its slider appears only when enabled, including in 04 / Dashboard.
-- The main window provides new-window defaults and a restore-interaction button.
-- Legacy global click-through/on-top flags no longer affect every window. Tabs, profiles and OBS links remain intact.
-- On-top uses one independent native window with no separate background window.
-- Windows 10 version 1903 or later / Windows 11; WebView2 WPF DLL included in the ZIP.
-- 31 automated tests plus native checks; two simultaneous Windows dashboards verified with real mouse input.
+Under **04 / Dashboard**, choose the default transparency for windows without their own saved preferences. **Restore dashboard window interaction** makes passive windows editable again. The main window is also accessible through **system tray → Open**.
 
 [Game overlay and second-monitor guide](docs/dashboard-overlay.en.md)
+
+## See status and trigger matching game actions
+
+A tile can combine a sensor with a compatible, documented game action. For example, **Exterior lights** displays the reported state of the ship's lights and provides a **v_lights** button to toggle them. Action-only tiles are also available.
+
+Enable **Game Telemetry Actions** in the game and reconnect SCDDB. Available actions are obtained from the game; each action requires a deliberate click. These buttons cannot be used in a passive click-through overlay, but remain usable in a second, interactive dashboard.
+
+[Step-by-step: actions and the ship-light tile](docs/dashboard-overlay.en.md)
+
+## Your dashboard on other devices
+
+After explicitly enabling access under **02 / LAN / DASHBOARD**, you can open the dashboard on another device on your private network. SCDDB displays an access link and a locally generated QR code.
+
+Devices with the link can view telemetry, edit shared dashboard tabs and trigger permitted game actions. Access can be revoked and ends when SCDDB exits. Traffic uses unencrypted HTTP; use a trusted private network and keep the access link confidential.
+
+[Network setup](docs/netzwerk.md) (German)
+
+## A handy companion for streamers: OBS browser sources
+
+Alongside the dashboard, you can use individual instruments as freely positioned OBS browser sources. Add speed, shields or vital signs to your stream scene, for example.
+
+Select an instrument, copy its stable source link and add it once as a **480 × 180** OBS browser source. Changes to colours, transparency and history charts update automatically, without replacing the link.
+
+Dashboard tiles have their own instrument profiles and can provide their stable OBS links through the right-click menu. This also lets you create independently styled versions of the same instrument. OBS sources remain display-only; use the interactive dashboard for game actions.
+
+[Set up OBS browser sources and history charts](docs/overlay.md) (German)
+
+## Download and first start
+
+**[Download Windows release 0.8.2-beta](https://github.com/Chlorex/SCDDB/releases/tag/v0.8.2-beta)**
+
+1. Fully quit any previous version, including its system-tray process.
+2. Extract the entire ZIP and run **SCDDB.exe**. Keep all files together.
+3. In Star Citizen, open **Options → Comms, FOIP, VR & Head Tracking**, enable **Game Telemetry** and copy the passphrase.
+4. Connect under **01 / CONNECTION to Star Citizen** in SCDDB, then choose **Open dashboard**.
+
+Requires Windows 10 version 1903 or later / Windows 11 x64, .NET Framework 4.8 and Microsoft Edge WebView2 Runtime. Node.js and the SDK descriptor are embedded; the Windows package does not require a separate SDK installation. The application is unsigned.
+
+Choose **DE / EN / FR** next to the version number. The global manufacturer/faction palette styles the application; tiles can use their own palettes or manually selected colours.
+
+When closing the main window, you can quit SCDDB or keep it running in the system tray. Closing a dashboard window alone does not stop the telemetry service.
+
+## Settings, privacy and source code
+
+Settings are stored in **%LOCALAPPDATA%\\SCDDB**. Keep this folder when updating to retain profiles and stable OBS links. Protected passphrases and display settings from the previous CitizenHUD folder are migrated when needed.
+
+No tracking or upload of game values. Chart history stays in the memory of the respective view. Support and privacy contact: [GitHub Issues](https://github.com/Chlorex/SCDDB/issues). Do not publish passphrases, administration tokens or personal telemetry data.
+
+Application source, tests and build scripts are in [app](app). **Cloud Imperium SDK files, Protobuf schemas and generated catalogue data are not included in this repository.** For your own build, supply the SDK separately through SCDDB_SDK_DIR. GitHub's “Source code” archives are not ready-to-run Windows applications.
+
+[Development and build instructions](docs/entwicklung.md) (German)
+
+## Further documentation
+
+- [Installation and upgrades](docs/installation.md) (German)
+- [Usage](docs/bedienung.md) (German)
+- [Dashboard and tabs](docs/dashboard.md) (German)
+- [Colour palettes](docs/farben.md) (German)
+- [Official telemetry API](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/)
+- [Validation and limitations](docs/pruefstand.en.md)
+- [Changelog](CHANGELOG.en.md)
+
+## Trademark notice
+
+Star Citizen® is a trademark of Cloud Imperium Rights LLC. In-game names and designations are trademarks or protected names of Cloud Imperium and/or their respective owners. SCDDB is an independent, unofficial project and is not endorsed or supported by Cloud Imperium Games / Roberts Space Industries. [Official legal information](https://robertsspaceindustries.com/en/legal).
 
