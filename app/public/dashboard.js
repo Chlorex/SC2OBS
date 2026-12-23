@@ -1,3 +1,4 @@
+import {WindowOptions} from './window-options.js';
 import { rectangle,fits,snapRectangle,dockRectangle } from './layout.js';
 import { DashboardTabs } from './dashboard-tabs.js';
 import { SettingsClient } from './settings-client.js';
@@ -7,6 +8,7 @@ import { canChart,defaultHistory } from './history.js';
 import { initI18n,setLanguage,t,fieldLabel,translateDOM } from './i18n.js';
 const $=s=>document.querySelector(s),client=new SettingsClient(),widgets=new Map();let catalog,latest={},layout='',dragId=null,contextTile=null,editingTile=null,modalColors=[...themes[0].colors],messageTimer,nativeFullscreen=false;
 const tabs=new DashboardTabs(client,()=>{dragId=null;$('#tile-menu').hidden=true;$('#tile-dialog').close();render();});
+const windowOptions=new WindowOptions(client);
 const mutate=input=>tabs.mutate(input);
 function message(text){$('#dashboard-message').textContent=text;$('#dashboard-message').hidden=false;clearTimeout(messageTimer);messageTimer=setTimeout(()=>$('#dashboard-message').hidden=true,5000);}
 const error=e=>{const key='error.'+(e.message||'settings'),text=t(key);message(text===key?t('error.offline'):text);};

@@ -1,4 +1,4 @@
-# Dashboard – 0.8.1-beta
+# Dashboard – 0.8.2-beta
 
 
 
@@ -23,5 +23,5 @@ Tabs werden zentral gespeichert. Jedes Fenster und Gerät wählt seinen aktiven 
 
 [Deutsch](dashboard-overlay.md) · [English](dashboard-overlay.en.md) · [Français](dashboard-overlay.fr.md)
 
-Unter 04 / Dashboard werden Hintergrundtransparenz, Vordergrund und Durchklicken eingestellt. Die Windows-Optionen gelten für alle nativen Dashboard-Fenster und werden zentral gespeichert. Ein passives Dashboard wird über das Hauptfenster wieder bedienbar.
+Unter 04 / Dashboard stehen Transparenz-Standard und Wiederherstellung. Im Header unter Fenster-Overlay werden Transparenz, Vordergrund und Durchklicken pro Fenster eingestellt. Ein passives Overlay und ein bedienbares Dashboard können gleichzeitig laufen.
 

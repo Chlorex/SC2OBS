@@ -18,7 +18,7 @@ const packaged = isSea();
 const root = path.dirname(packaged ? process.execPath : fileURLToPath(import.meta.url));
 const port = Number(process.env.SCDDB_PORT || process.env.CITIZEN_HUD_PORT || 29420);
 const origin = `http://127.0.0.1:${port}`;
-const updates=new UpdateChecker('0.8.1-beta');
+const updates=new UpdateChecker('0.8.2-beta');
 const adminToken = crypto.randomBytes(32).toString('hex');
 const dataDir = process.env.SCDDB_DATA || process.env.CITIZEN_HUD_DATA || path.join(process.env.LOCALAPPDATA || root, 'SCDDB');
 fs.mkdirSync(dataDir, { recursive: true });
@@ -116,7 +116,7 @@ const handler = async (req, res) => {
   if (!req.scddbLanOrigin && req.headers.host !== `127.0.0.1:${port}`) return json(res, 403, { error: 'Ungültiger Host' });
   const url = new URL(req.url, origin);
   try {
-    if (url.pathname === '/health' && req.method === 'GET') return json(res, 200, { app: 'scddb', version: '0.8.1-beta' });
+    if (url.pathname === '/health' && req.method === 'GET') return json(res, 200, { app: 'scddb', version: '0.8.2-beta' });
     if (url.pathname === '/actions' && req.method === 'GET') return json(res, 200, { enabled: triggerableActions.length > 0, actions: triggerableActions });
     if (url.pathname === '/updates' && req.method === 'GET') return json(res,200,updates.snapshot());
     if (url.pathname === '/catalog' && req.method === 'GET') return json(res, 200, catalog);
@@ -167,7 +167,7 @@ const handler = async (req, res) => {
       return json(res, 404, { error: 'Unbekannte Aktion' });
     }
     if (req.method !== 'GET') return json(res, 405, { error: 'GET erforderlich' });
-    const assets = { '/layout.js':['layout.js','text/javascript'], '/dashboard':['dashboard.html','text/html'], '/network-ui.js':['network-ui.js','text/javascript'], '/update-ui.js':['update-ui.js','text/javascript'], '/dashboard-tabs.js':['dashboard-tabs.js','text/javascript'], '/dashboard.js':['dashboard.js','text/javascript'], '/dashboard.css':['dashboard.css','text/css'], '/instrument.js':['instrument.js','text/javascript'], '/settings-client.js':['settings-client.js','text/javascript'], '/i18n.js':['i18n.js','text/javascript'], '/locales.json':['locales.json','application/json'], '/history.js': ['history.js','text/javascript'], '/': ['index.html', 'text/html'], '/overlay': ['overlay.html', 'text/html'], '/app.js': ['app.js', 'text/javascript'], '/overlay.js': ['overlay.js', 'text/javascript'], '/themes.js': ['themes.js', 'text/javascript'], '/style.css': ['style.css', 'text/css'] };
+    const assets = { '/window-options.js':['window-options.js','text/javascript'], '/layout.js':['layout.js','text/javascript'], '/dashboard':['dashboard.html','text/html'], '/network-ui.js':['network-ui.js','text/javascript'], '/update-ui.js':['update-ui.js','text/javascript'], '/dashboard-tabs.js':['dashboard-tabs.js','text/javascript'], '/dashboard.js':['dashboard.js','text/javascript'], '/dashboard.css':['dashboard.css','text/css'], '/instrument.js':['instrument.js','text/javascript'], '/settings-client.js':['settings-client.js','text/javascript'], '/i18n.js':['i18n.js','text/javascript'], '/locales.json':['locales.json','application/json'], '/history.js': ['history.js','text/javascript'], '/': ['index.html', 'text/html'], '/overlay': ['overlay.html', 'text/html'], '/app.js': ['app.js', 'text/javascript'], '/overlay.js': ['overlay.js', 'text/javascript'], '/themes.js': ['themes.js', 'text/javascript'], '/style.css': ['style.css', 'text/css'] };
     for (const [file,mime] of [['paypal-donate.gif','image/gif'],['paypal-donate-en.gif','image/gif'],['paypal-donate-fr.gif','image/gif'],['scddb-icon-128.png','image/png'],['scddb.ico','image/x-icon'],['scddb-icon-192.png','image/png'],['scddb-icon-256.png','image/png'],['scddb-logo.png','image/png']]) assets['/branding/'+file]=['branding/'+file,mime];
     const asset = assets[url.pathname]; if (!asset) return json(res, 404, { error: 'Nicht gefunden' });
     res.writeHead(200, { 'Content-Type': asset[1] + (asset[1].startsWith('image/') ? '' : '; charset=utf-8') });
@@ -197,7 +197,7 @@ server.on('error', async err => {
       const session = JSON.parse(fs.readFileSync(path.join(health.app==='citizen-hud'?legacyDataDir:dataDir, 'session.json'), 'utf8'));
       if (['citizen-hud','scddb'].includes(health.app) && typeof session.url === 'string'
           && session.url.startsWith(origin + '/#') && /^#[a-f0-9]{64}$/.test(new URL(session.url).hash)) {
-        if(health.version!=='0.8.1-beta'){
+        if(health.version!=='0.8.2-beta'){
           const stopped=await fetch(origin+'/api/stop',{method:'POST',headers:{'X-Admin-Token':new URL(session.url).hash.slice(1),'Content-Type':'application/json'},body:'{}'});
           if(!stopped.ok)throw Error('Vorherige Version konnte nicht beendet werden');
           let free=false;

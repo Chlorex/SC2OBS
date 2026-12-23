@@ -4,7 +4,7 @@
 
 www.Projekt1492.de by Chlorex – https://www.Projekt1492.de
 
-La version actuelle du code source est 0.8.1-beta. Le paquet Windows est [0.8.1-beta](https://github.com/Chlorex/SCDDB/releases/tag/v0.8.1-beta).
+La version actuelle du code source est 0.8.2-beta. Le paquet Windows est [0.8.2-beta](https://github.com/Chlorex/SCDDB/releases/tag/v0.8.2-beta).
 
 Pour ce paquet binaire, extrayez l’intégralité du ZIP et lancez SCDDB.exe. Gardez tous les fichiers ensemble.
 Windows 10/11 x64, .NET Framework 4.8 et Microsoft Edge WebView2 Runtime sont requis.
@@ -60,9 +60,16 @@ Onglets nommés avec grilles indépendantes de 1 à 10 lignes et colonnes, dispo
 
 Disposition libre des tuiles avec grille de points de 10 à 100 px, poignées de déplacement et de redimensionnement, prévention des chevauchements et verrouillage des onglets. Les onglets vides proposent 4 × 4 emplacements. La disposition s’adapte à la fenêtre. La palette globale du fabricant ou de la faction s’applique à l’application ; chaque tuile conserve ses propres couleurs. La section 04 autorise plusieurs fenêtres partageant les mêmes onglets. Les actions fournies par le jeu sont regroupées par catégorie. Le clic droit permet d’associer un capteur à son action compatible ou de créer un bouton d’action seul. Activez Game Telemetry Actions dans le jeu. Un clic volontaire envoie une commande ; aucune automatisation liée à la télémétrie. Les paramètres et liens OBS sont conservés avec une sauvegarde pre-0.8. Tests réalisés avec un serveur gRPC et l’interface Windows ; les actions disponibles dépendent du contexte du jeu.
 
-## Nouveautés de la version 0.8.1-beta
+## 0.8.2-beta
 
-**04 / Tableau de bord** propose la transparence du fond (0–100 %), **Garder le tableau de bord au premier plan** et **Afficher uniquement le tableau de bord – laisser passer les clics**. Les deux options concernent les fenêtres Windows natives. En superposition passive, les tuiles restent visibles et les clics atteignent l’application derrière. Pour modifier le tableau de bord, désactivez le passage des clics dans la fenêtre principale ; utilisez Ouvrir dans la zone de notification si elle est masquée. Les réglages sont conservés et appliqués en direct à toutes les fenêtres.
+- Clics du tableau de bord réparés avec une surface WebView2 composée au lieu de la transparence globale par couleur.
+- Menu de superposition dans chaque en-tête : transparence, premier plan et passage des clics conservés indépendamment.
+- Transparence par interrupteur ; curseur affiché seulement si elle est activée, y compris dans 04 / Tableau de bord.
+- Valeurs initiales et bouton de rétablissement de l’interaction dans la fenêtre principale.
+- Les anciens réglages globaux de premier plan et de clics ne s’appliquent plus à toutes les fenêtres. Onglets, profils et liens OBS conservés.
+- Premier plan géré par une seule fenêtre native indépendante, sans fenêtre de fond distincte.
+- Windows 10 version 1903 ou ultérieure / Windows 11 ; DLL WPF WebView2 incluse dans le ZIP.
+- 31 tests automatisés et vérifications natives ; deux tableaux de bord Windows simultanés testés avec de vrais clics.
 
-[Guide : actions, éclairage du vaisseau et superposition](docs/dashboard-overlay.fr.md) · [Historique](CHANGELOG.fr.md)
+[Guide superposition du jeu et second écran](docs/dashboard-overlay.fr.md)
 

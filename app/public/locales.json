@@ -500,7 +500,13 @@
     "Vordergrund und durchgereichte Mausklicks gelten für Windows-Anwendungsfenster. Im Overlay-Modus sind die Dashboard-Menüs ausgeblendet. Zum Bearbeiten diesen Schalter hier im Hauptfenster wieder ausschalten; erreichbar auch über „Öffnen“ im Systemtray.": "Vordergrund und durchgereichte Mausklicks gelten für Windows-Anwendungsfenster. Im Overlay-Modus sind die Dashboard-Menüs ausgeblendet. Zum Bearbeiten diesen Schalter hier im Hauptfenster wieder ausschalten; erreichbar auch über „Öffnen“ im Systemtray.",
     "error.appearance": "Eine Hintergrundtransparenz zwischen 0 und 100 Prozent wählen.",
     "04 / Dashboard": "04 / Dashboard",
-    "Für Aktor-Kacheln zusätzlich Game Telemetry Actions im Spiel aktivieren und SCDDB neu verbinden.": "Für Aktor-Kacheln zusätzlich Game Telemetry Actions im Spiel aktivieren und SCDDB neu verbinden."
+    "Für Aktor-Kacheln zusätzlich Game Telemetry Actions im Spiel aktivieren und SCDDB neu verbinden.": "Für Aktor-Kacheln zusätzlich Game Telemetry Actions im Spiel aktivieren und SCDDB neu verbinden.",
+    "Fenster-Overlay": "Fenster-Overlay",
+    "Overlay für dieses Fenster": "Overlay für dieses Fenster",
+    "Transparenz": "Transparenz",
+    "Standard für neue Dashboard-Fenster. Bereits geöffnete Fenster werden separat im Header über Fenster-Overlay eingestellt.": "Standard für neue Dashboard-Fenster. Bereits geöffnete Fenster werden separat im Header über Fenster-Overlay eingestellt.",
+    "Dashboard-Fenster wieder bedienbar machen": "Dashboard-Fenster wieder bedienbar machen",
+    "Diese Optionen gelten nur für dieses Fenster. Vordergrund und Durchklicken benötigen ein Windows-Anwendungsfenster. Zum Beenden des Durchklick-Modus im Hauptfenster unter 04 / Dashboard die Fenster wieder bedienbar machen.": "Diese Optionen gelten nur für dieses Fenster. Vordergrund und Durchklicken benötigen ein Windows-Anwendungsfenster. Zum Beenden des Durchklick-Modus im Hauptfenster unter 04 / Dashboard die Fenster wieder bedienbar machen."
   },
   "en": {
     "Ein Instrument. Deine Farben. Dein Stream.": "Your data. Your dashboard. Your stream.",
@@ -1003,7 +1009,13 @@
     "Vordergrund und durchgereichte Mausklicks gelten für Windows-Anwendungsfenster. Im Overlay-Modus sind die Dashboard-Menüs ausgeblendet. Zum Bearbeiten diesen Schalter hier im Hauptfenster wieder ausschalten; erreichbar auch über „Öffnen“ im Systemtray.": "Always-on-top and mouse click-through apply to Windows application windows. Dashboard menus are hidden in overlay mode. To edit, turn this switch off in the main window, also accessible via Open in the system tray.",
     "error.appearance": "Choose a background transparency between 0 and 100 percent.",
     "04 / Dashboard": "04 / Dashboard",
-    "Für Aktor-Kacheln zusätzlich Game Telemetry Actions im Spiel aktivieren und SCDDB neu verbinden.": "For action tiles, also enable Game Telemetry Actions in the game and reconnect SCDDB."
+    "Für Aktor-Kacheln zusätzlich Game Telemetry Actions im Spiel aktivieren und SCDDB neu verbinden.": "For action tiles, also enable Game Telemetry Actions in the game and reconnect SCDDB.",
+    "Fenster-Overlay": "Window overlay",
+    "Overlay für dieses Fenster": "Overlay for this window",
+    "Transparenz": "Transparency",
+    "Standard für neue Dashboard-Fenster. Bereits geöffnete Fenster werden separat im Header über Fenster-Overlay eingestellt.": "Default for new dashboard windows. Configure existing windows separately using Window overlay in their header.",
+    "Dashboard-Fenster wieder bedienbar machen": "Restore dashboard window interaction",
+    "Diese Optionen gelten nur für dieses Fenster. Vordergrund und Durchklicken benötigen ein Windows-Anwendungsfenster. Zum Beenden des Durchklick-Modus im Hauptfenster unter 04 / Dashboard die Fenster wieder bedienbar machen.": "These options affect only this window. Always-on-top and click-through require a Windows application window. Restore interaction from 04 / Dashboard in the main window to exit click-through mode."
   },
   "fr": {
     "Ein Instrument. Deine Farben. Dein Stream.": "Vos données. Votre tableau de bord. Votre stream.",
@@ -1506,6 +1518,12 @@
     "Vordergrund und durchgereichte Mausklicks gelten für Windows-Anwendungsfenster. Im Overlay-Modus sind die Dashboard-Menüs ausgeblendet. Zum Bearbeiten diesen Schalter hier im Hauptfenster wieder ausschalten; erreichbar auch über „Öffnen“ im Systemtray.": "Le premier plan et le passage des clics concernent les fenêtres Windows. Les menus sont masqués en mode superposition. Pour modifier le tableau de bord, désactivez cette option dans la fenêtre principale, accessible via Ouvrir dans la zone de notification.",
     "error.appearance": "Choisissez une transparence de fond entre 0 et 100 pour cent.",
     "04 / Dashboard": "04 / Tableau de bord",
-    "Für Aktor-Kacheln zusätzlich Game Telemetry Actions im Spiel aktivieren und SCDDB neu verbinden.": "Pour les tuiles d’action, activez aussi Game Telemetry Actions dans le jeu puis reconnectez SCDDB."
+    "Für Aktor-Kacheln zusätzlich Game Telemetry Actions im Spiel aktivieren und SCDDB neu verbinden.": "Pour les tuiles d’action, activez aussi Game Telemetry Actions dans le jeu puis reconnectez SCDDB.",
+    "Fenster-Overlay": "Superposition de la fenêtre",
+    "Overlay für dieses Fenster": "Superposition pour cette fenêtre",
+    "Transparenz": "Transparence",
+    "Standard für neue Dashboard-Fenster. Bereits geöffnete Fenster werden separat im Header über Fenster-Overlay eingestellt.": "Valeur initiale des nouvelles fenêtres. Configurez chaque fenêtre ouverte via Superposition de la fenêtre dans son en-tête.",
+    "Dashboard-Fenster wieder bedienbar machen": "Rétablir l’interaction des fenêtres",
+    "Diese Optionen gelten nur für dieses Fenster. Vordergrund und Durchklicken benötigen ein Windows-Anwendungsfenster. Zum Beenden des Durchklick-Modus im Hauptfenster unter 04 / Dashboard die Fenster wieder bedienbar machen.": "Ces options concernent uniquement cette fenêtre. Le premier plan et le passage des clics nécessitent une fenêtre Windows. Pour quitter le mode passif, rétablissez l’interaction dans 04 / Tableau de bord de la fenêtre principale."
   }
 }

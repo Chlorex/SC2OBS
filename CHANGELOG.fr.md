@@ -2,6 +2,17 @@
 
 [Deutsch](CHANGELOG.md) · [English](CHANGELOG.en.md) · [Français](CHANGELOG.fr.md)
 
+## 0.8.2-beta
+
+- Clics du tableau de bord réparés avec une surface WebView2 composée au lieu de la transparence globale par couleur.
+- Menu de superposition dans chaque en-tête : transparence, premier plan et passage des clics conservés indépendamment.
+- Transparence par interrupteur ; curseur affiché seulement si elle est activée, y compris dans 04 / Tableau de bord.
+- Valeurs initiales et bouton de rétablissement de l’interaction dans la fenêtre principale.
+- Les anciens réglages globaux de premier plan et de clics ne s’appliquent plus à toutes les fenêtres. Onglets, profils et liens OBS conservés.
+- Premier plan géré par une seule fenêtre native indépendante, sans fenêtre de fond distincte.
+- Windows 10 version 1903 ou ultérieure / Windows 11 ; DLL WPF WebView2 incluse dans le ZIP.
+- 31 tests automatisés et vérifications natives ; deux tableaux de bord Windows simultanés testés avec de vrais clics.
+
 ## 0.8.1-beta
 
 - Curseur de transparence du fond de 0 à 100 % dans 04 / Tableau de bord ; le texte et les tuiles conservent leur propre apparence.

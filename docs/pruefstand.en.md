@@ -1,7 +1,7 @@
-# Validation 0.8.1-beta
+# Validation 0.8.2-beta
 
-30 automated tests pass, covering gRPC commands, authentication/origin checks, settings persistence/migration, layout collisions and overlay-setting validation. Native policy/parser checks pass.
+31 automated tests plus native policy/parser checks cover per-window isolation, persistence, validation, recovery and existing gRPC/layout/localisation/migration behaviour. Legacy global click-through/on-top flags are ignored for new windows.
 
-Windows visual/input testing used a separate gold-coloured test window with a click counter. Background alpha was checked at 50 and 100 percent while tile text stayed visible. Clicks through both empty areas and visible tiles incremented the underlying application's counter. The overlay remained on top without taking click focus. Disabling passive mode restored dashboard editing. DE/EN/FR controls were inspected in the browser.
+Real Windows mouse input verified header menus, enabling transparency, moving the 50 % slider, saving, adding tiles, right-clicking and resizing. Two simultaneous windows were tested: #1 transparent, topmost and click-through; #2 remained interactive with independent options. Clicking through a visible tile incremented another application's counter while the overlay stayed above it. Main-window recovery and conditional slider visibility were checked in the browser, including French labels.
 
-No live Star Citizen session, exclusive-fullscreen game or physical second device was tested.
+No live Star Citizen or two physical monitors were tested. Parallel windows were checked on one desktop; exclusive fullscreen is not guaranteed.

@@ -2,6 +2,17 @@
 
 [Deutsch](CHANGELOG.md) · [English](CHANGELOG.en.md) · [Français](CHANGELOG.fr.md)
 
+## 0.8.2-beta
+
+- Dashboard-Mausbedienung repariert: zusammengesetzte native WebView2-Darstellung statt globaler Farbausblendung.
+- Fenster-Overlay im Header: Hintergrundtransparenz, Vordergrund und Durchklicken unabhängig je Fenster gespeichert.
+- Transparenz als Schalter; Regler nur bei eingeschalteter Option, auch unter 04 / Dashboard.
+- Hauptfenster enthält Standards für neue Fenster und eine Schaltfläche zur Wiederherstellung der Interaktion.
+- Alte globale Durchklick-/Vordergrundwerte wirken nicht mehr auf alle Fenster. Tabs, Profile und OBS-Links bleiben erhalten.
+- Vordergrund mit einem eigenständigen nativen Fenster ohne separaten Hintergrund verwaltet.
+- Windows 10 ab Version 1903 / Windows 11; neue WebView2-WPF-DLL im ZIP enthalten.
+- 31 automatisierte Tests und native Prüfungen, zwei parallele Windows-Dashboards mit echten Mausaktionen geprüft.
+
 ## 0.8.1-beta
 
 - Neuer Regler in 04 / Dashboard: 0–100 % Hintergrundtransparenz; Kacheln und Schrift behalten ihre eigene Darstellung.

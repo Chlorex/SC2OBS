@@ -1,8 +1,8 @@
-# Prüfstand 0.8.1-beta
+# Prüfstand 0.8.2-beta
 
-30 automatisierte Tests einschließlich echtem gRPC-Protokoll, Aktor-Whitelist und Origin-Prüfung, SSE, Settings-Persistenz, Legacy-Migration, Rechteck-Kollisionen und Sperren. Neue Tests für atomare Validierung und Speicherung der Overlay-Einstellungen ohne Änderung vorhandener Kacheln und Quellen-IDs. Native Parser- und Policytests bestehen.
+31 automatisierte Tests einschließlich fensterweiser Isolation, Persistenz, Validierung und Wiederherstellung sowie bestehender gRPC-, Layout-, Sprach- und Migrationstests. Native Policy-/Parserprüfungen bestätigen insbesondere, dass alte globale Durchklick-/Vordergrundwerte keine neuen Fenster passiv schalten.
 
-Windows-Sichtprüfung mit separater gelber Testfläche und Klickzähler: 50 % Hintergrundtransparenz mischt korrekt, 100 % lässt den Hintergrund vollständig durchscheinen. Kacheltext bleibt sichtbar. Auch Klicks unter sichtbaren Kacheln erreichen die Testfläche; deren Zähler steigt. Das Overlay bleibt über dem aktivierten Fremdfenster und übernimmt keinen Klickfokus. Ausschalten des passiven Modus über die Hauptansicht stellt Rahmen, Menü und Bearbeitungsanfasser wieder her. DE/EN/FR-Beschriftungen im Browser geprüft.
+Unter Windows mit echten Mausaktionen geprüft: Header-Menü öffnen, Transparenz einschalten, Regler auf 50 % ziehen, Speichern, Kachel hinzufügen, Rechtsklick und Größenänderung am Rand. Zwei native Fenster gleichzeitig: #1 transparent, im Vordergrund und durchklickbar; #2 weiterhin bedienbar mit eigenem Optionsdialog und ausgeschalteten Overlay-Schaltern. Wechsel zu einer fremden Testanwendung ließ das Overlay sichtbar; Klicks unter sichtbaren Kacheln erhöhten deren Klickzähler. Wiederherstellung über 04 / Dashboard und neuer Transparenz-Schalter mit bedingter Regleranzeige im Browser geprüft. Französische Beschriftung kontrolliert.
 
-Kein laufendes Star Citizen und kein physisches Zweitgerät wurden für diese Tests verwendet. Desktop-Overlay für Fenstermodus/randlosen Fenstermodus; exklusives Vollbild wurde nicht geprüft.
+Kein laufendes Star Citizen und keine zwei physischen Monitore getestet. Die parallele Fensterbedienung wurde auf einem Desktop geprüft. Exklusives Spiele-Vollbild bleibt außerhalb der Zusage.
 

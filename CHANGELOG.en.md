@@ -2,6 +2,17 @@
 
 [Deutsch](CHANGELOG.md) · [English](CHANGELOG.en.md) · [Français](CHANGELOG.fr.md)
 
+## 0.8.2-beta
+
+- Fixed dashboard mouse input using a composed native WebView2 surface instead of global colour-key transparency.
+- Window overlay in each header stores independent transparency, on-top and click-through settings.
+- Transparency is a switch; its slider appears only when enabled, including in 04 / Dashboard.
+- The main window provides new-window defaults and a restore-interaction button.
+- Legacy global click-through/on-top flags no longer affect every window. Tabs, profiles and OBS links remain intact.
+- On-top uses one independent native window with no separate background window.
+- Windows 10 version 1903 or later / Windows 11; WebView2 WPF DLL included in the ZIP.
+- 31 automated tests plus native checks; two simultaneous Windows dashboards verified with real mouse input.
+
 ## 0.8.1-beta
 
 - Background transparency slider in 04 / Dashboard, from 0 to 100 percent; text and tiles retain their own appearance.

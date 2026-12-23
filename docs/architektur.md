@@ -1,4 +1,4 @@
-# Architektur – 0.8.1-beta
+# Architektur – 0.8.2-beta
 
 **www.Projekt1492.de by Chlorex**
 
@@ -31,3 +31,9 @@ Jede Instrumentinstanz hält höchstens 122 Kurvenpunkte für 60 Sekunden im Spe
 SDK-Schemas und Feldkatalog bleiben außerhalb des Git-Repositorys. SCDDB_SDK_DIR gibt den lokalen SDK-Pfad an. app/catalog.json, SDK-Deskriptor und eine lokale Katalogdokumentation werden beim Start bzw. Build erzeugt und von Git ausgeschlossen. Der Anwendungsquelltext enthält die eigene Logik und die zur Integration notwendigen API-Bezeichner.
 
 Der ausdrücklich freizugebende LAN-Dienst verwendet einen separaten IPv4-Listener auf TCP 29421. Zugriff erfordert einen zufälligen, pro Freigabe erneuerten Zugangslink. Nach Pairing dient ein HttpOnly-/SameSite=Lax-Cookie zur Anmeldung. Die Fernschnittstelle erlaubt nur Dashboard-Anzeige und Anzeigeeinstellungen; Verwaltungsaktionen bleiben lokal. Widerruf schließt auch aktive Verbindungen. Keine automatische Firewall-Regel.
+
+## Fensterweise Overlays ab 0.8.2-beta
+
+Das Hauptfenster verwendet weiterhin WinForms. Native Dashboards verwenden WPF mit WebView2CompositionControl aus derselben WebView2-SDK-Version. Eine einzelne Oberfläche zeichnet Hintergrund-Alpha und Webinhalt; die frühere Farbausblendung und das separate Hintergrundfenster entfallen. Unabhängige native Fenster besitzen keine versteckte WinForms-Besitzerbindung. Vordergrund wird je Fenster über Topmost und SetWindowPos ohne Aktivierung gesetzt.
+
+Dashboard-Optionen liegen unter dashboardWindowPreferences mit begrenzten Fensterplätzen window-1 bis window-32. Die Webansicht verwendet die eigene Fensterkennung; Browser-Tabs speichern ihre eigenen Optionen in sessionStorage. dashboardAppearance ist nur noch der Standard für Fenster ohne eigene Werte. Globale Altwerte für Durchklicken/Vordergrund werden beim Lesen neuer Fenster ignoriert. window-recover schaltet die Durchklick-Einstellung aller bekannten nativen Fenster aus, ohne Layout oder Farben zu verändern.

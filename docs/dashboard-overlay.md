@@ -1,4 +1,4 @@
-# Dashboard-Overlay und Beleuchtungs-Kachel – 0.8.1-beta
+# Dashboard-Overlay und Beleuchtungs-Kachel – 0.8.2-beta
 
 [Deutsch](dashboard-overlay.md) · [English](dashboard-overlay.en.md) · [Français](dashboard-overlay.fr.md)
 
@@ -22,17 +22,26 @@ Die Aktionen werden beim Verbinden aus **ListTriggerableActions** eingelesen. Nu
 
 Eine vorhandene Kachel lässt sich über **Rechtsklick → Einstellungen** ergänzen. OBS-Quellen bleiben reine Anzeigen.
 
-## 04 / Dashboard
+## 04 / Dashboard und Fenster-Overlay
 
-**Dashboard-Hintergrundtransparenz**: 0 % ist deckend, 100 % vollständig transparent. Im Windows-Anwendungsfenster scheint der Desktop beziehungsweise das darunterliegende Programm durch. Schrift und Kacheln behalten ihre eigenen Farben und ihre separat eingestellte Kacheltransparenz. Im normalen Browser gilt die Transparenz innerhalb der Webseite; der Browser selbst wird dadurch nicht zum Desktop-Overlay.
+Unter **04 / Dashboard** ist die Hintergrundtransparenz jetzt ein Schalter. Nur wenn er an ist, erscheint der Regler. Dieser Bereich legt den Standard für Fenster ohne eigene Einstellungen fest. Über **Dashboard-Fenster wieder bedienbar machen** werden durchklickbare Anwendungsfenster wieder interaktiv.
 
-**Dashboard im Vordergrund halten**: Alle Windows-Dashboardfenster bleiben über normalen Anwendungsfenstern sichtbar. Für Star Citizen ist Fenster- oder randloser Fenstermodus vorgesehen; exklusives Vollbild kann Desktop-Overlays verdecken.
+Im Header jedes Dashboards öffnet **Fenster-Overlay** die Optionen **nur für dieses Fenster**: Transparenz ein/aus und 0–100 %, Vordergrund und Durchklicken. Änderungen mit **Speichern** übernehmen. Neue Fenster ohne eigene Einstellungen starten bedienbar; die frühere globale Durchklick-/Vordergrund-Einstellung wird nicht übernommen.
 
-**Dashboard nur darstellen – Mausklicks durchreichen**: Windows-Dashboardfenster werden rahmenlos und nehmen weder Mausklicks noch den Fokus durch solche Klicks an. Klicks treffen das darunterliegende Fenster, auch unter sichtbaren Kacheln. Menüs, Raster und Bearbeitungsanfasser werden ausgeblendet. In diesem Modus lassen sich auch Aktoren im Dashboard nicht anklicken.
+### Spiel-Overlay und zweiter Monitor
 
-Zum Zurückwechseln im **SCDDB-Hauptfenster → 04 / Dashboard** den Durchklick-Schalter ausschalten. Falls das Hauptfenster verborgen ist, **Systemtray → Öffnen** verwenden. Das Hauptfenster selbst bleibt bedienbar.
+1. Unter 04 / Dashboard **Dashboard mehrfach öffnen** aktivieren.
+2. Dashboard als Anwendungsfenster öffnen. Im Header **Fenster-Overlay** wählen, Transparenz einschalten und einstellen. **Dashboard im Vordergrund halten** sowie **Mausklicks durchreichen** einschalten und speichern.
+3. Über das Hauptfenster ein weiteres Dashboard öffnen und in der Abfrage **Ja** für ein neues Fenster wählen.
+4. Im zweiten Fenster unter **Fenster-Overlay** Durchklicken ausgeschaltet lassen und die übrigen Optionen nach Wunsch wählen. Auf den zweiten Monitor verschieben.
 
-Empfehlung als passives Overlay: Dashboard zunächst einrichten, bei Bedarf Tab sperren, Hintergrundtransparenz einstellen und anschließend Vordergrund sowie Durchklicken aktivieren. Alle Dashboard-Fenster übernehmen die Einstellungen live. Die Einstellungen bleiben nach Neustarts erhalten. Standardwerte bei älteren Konfigurationen: 0 % Hintergrundtransparenz, Vordergrund aus, Durchklicken aus.
+Beide Fenster teilen dieselben Tabs und Kacheln; die Auswahl des aktiven Tabs und die Overlay-Optionen sind unabhängig. Windows-Fenster werden als #1, #2 usw. bezeichnet und speichern ihre Optionen je Fensterplatz. Browser-Tabs speichern ihre eigenen Darstellungsoptionen für die jeweilige Sitzung; Windows-spezifische Schalter sind dort deaktiviert.
+
+Im Durchklick-Modus verschwinden Header, Raster und Bearbeitungsanfasser. Mausklicks einschließlich Klicks auf sichtbare Kacheln gehen an das darunterliegende Fenster. Aktor-Kacheln im zweiten, bedienbaren Fenster lassen sich weiterhin bedienen.
+
+Zum Bearbeiten eines passiven Fensters im Hauptfenster **04 / Dashboard → Dashboard-Fenster wieder bedienbar machen** wählen. Alternativ ein vorhandenes Anwendungsfenster über die Öffnen-Abfrage aufrufen; es wird dabei wieder interaktiv. Das Hauptfenster ist über **Systemtray → Öffnen** erreichbar.
+
+Die neue native Darstellung verwendet eine zusammengesetzte WebView2-Oberfläche statt Farbausblendung und separatem Hintergrundfenster. Dadurch bleiben Menüs bei Transparenz bedienbar; Vordergrund und Klickdurchleitung gelten je Fenster. Windows 10 ab Version 1903 beziehungsweise Windows 11, .NET Framework 4.8 und WebView2 Runtime werden benötigt. Star Citizen im Fenster- oder randlosen Fenstermodus nutzen; exklusives Vollbild kann Desktop-Overlays verdecken.
 
 ## Quellen
 

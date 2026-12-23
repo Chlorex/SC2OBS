@@ -14,5 +14,7 @@
 .dashboard .action-only{background:color-mix(in srgb,var(--panel) var(--panel-opacity),transparent)}
 body.dashboard{background:color-mix(in srgb,var(--ui-panel) var(--dashboard-background-opacity,100%),transparent)}
 body.dashboard.native-dashboard{background:transparent}
+#window-dialog{width:560px;max-height:90dvh;overflow:auto}#window-error{color:#ffb1a3}
+.dashboard.native-dashboard #toolbar-reveal{background:rgba(8,25,32,.04)}
 .dashboard.native-dashboard.is-click-through .dash-toolbar,.dashboard.native-dashboard.is-click-through #toolbar-reveal,.dashboard.native-dashboard.is-click-through #floating-add,.dashboard.native-dashboard.is-click-through .empty-tile,.dashboard.native-dashboard.is-click-through .tile-options,.dashboard.native-dashboard.is-click-through .tile-move,.dashboard.native-dashboard.is-click-through .resize-handle{display:none!important}
 .dashboard.native-dashboard.is-click-through .dashboard-grid{background-image:none}.dashboard.native-dashboard.is-click-through{pointer-events:none}

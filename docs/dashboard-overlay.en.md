@@ -1,4 +1,4 @@
-# Dashboard overlay and ship-light tile – 0.8.1-beta
+# Dashboard overlay and ship-light tile – 0.8.2-beta
 
 [Deutsch](dashboard-overlay.md) · [English](dashboard-overlay.en.md) · [Français](dashboard-overlay.fr.md)
 
@@ -22,16 +22,25 @@ SCDDB obtains permitted actions from **ListTriggerableActions** on connection. T
 
 For existing tiles use **Right-click → Settings**. OBS sources remain display-only.
 
-## 04 / Dashboard
+## 04 / Dashboard and Window overlay
 
-**Dashboard background transparency** ranges from 0 % opaque to 100 % transparent. Native Windows dashboard windows reveal the desktop or application behind them. Text and tiles retain their own colours and separate tile transparency. In a regular browser, transparency applies within the page; it does not turn the browser window into a desktop overlay.
+Background transparency is now a **switch**, with the slider visible only when enabled. The main-window section provides defaults for windows without their own saved settings. **Restore dashboard window interaction** makes passive application windows interactive again.
 
-**Keep dashboard on top** keeps all native dashboard windows above normal application windows. Use windowed or borderless-windowed Star Citizen; exclusive fullscreen can obscure desktop overlays.
+Each dashboard header has **Window overlay**, applying **only to that window**: transparency on/off and 0–100 %, always-on-top and click-through. Click **Save** to apply. New windows without saved preferences start interactive; legacy global click-through/on-top flags are ignored.
 
-**Display dashboard only – pass mouse clicks through** makes native dashboard windows borderless and passes clicks to the window underneath, including clicks on visible tiles, without taking input focus. Menus, editing handles and grid dots are hidden. Dashboard action buttons cannot be clicked in this mode.
+### Game overlay plus a second monitor
 
-To edit again, turn click-through off in the **SCDDB main window → 04 / Dashboard**. If hidden, use **system tray → Open**. The main window remains interactive.
+1. Enable **Allow multiple dashboard windows** under 04 / Dashboard.
+2. Open an application dashboard. In its header, open **Window overlay**, enable and adjust transparency, then enable **Keep dashboard on top** and **Pass mouse clicks through**. Save.
+3. Request another dashboard application window from the main window and choose **Yes** to create a new window.
+4. Leave click-through off in the second window, configure its other options independently and move it to the second monitor.
 
-Configure the dashboard first, optionally lock the tab, choose background transparency, then enable on-top and click-through for a passive overlay. Changes apply live to every native dashboard window and persist across restarts. Older settings default to 0 % background transparency, on-top off and click-through off.
+Both windows share tabs and tiles; active-tab selection and overlay options are independent. Native windows are numbered #1, #2, etc., with preferences saved per window slot. Browser tabs keep their own session preferences and disable native-only switches.
+
+Passive windows hide their header, grid and editing handles. Clicks, including clicks on visible tiles, reach the underlying application. Action tiles in the other, interactive dashboard remain usable.
+
+To edit a passive window again, use **main window → 04 / Dashboard → Restore dashboard window interaction**. Reopening an existing application window through the open-window choice also restores its interaction. The main window remains accessible through **system tray → Open**.
+
+The native dashboard now uses a composed WebView2 surface rather than a colour key and a separate background window, restoring mouse input with transparent backgrounds and making on-top/click-through independent per window. Requires Windows 10 version 1903 or later / Windows 11, .NET Framework 4.8 and WebView2 Runtime. Use windowed or borderless-windowed Star Citizen; exclusive fullscreen can obscure desktop overlays.
 
 [Official telemetry guide](https://github.com/cig-oss/starcitizen-sdk/blob/main/docs/telemetry-service.md) · [RSI API](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/)

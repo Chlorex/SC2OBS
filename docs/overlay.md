@@ -1,4 +1,4 @@
-# Live-OBS-Quellen – 0.8.1-beta
+# Live-OBS-Quellen – 0.8.2-beta
 
 **www.Projekt1492.de by Chlorex**
 

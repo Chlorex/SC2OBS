@@ -4,7 +4,7 @@
 
 www.Projekt1492.de by Chlorex – https://www.Projekt1492.de
 
-The current source version is 0.8.1-beta. The Windows package is [0.8.1-beta](https://github.com/Chlorex/SCDDB/releases/tag/v0.8.1-beta).
+The current source version is 0.8.2-beta. The Windows package is [0.8.2-beta](https://github.com/Chlorex/SCDDB/releases/tag/v0.8.2-beta).
 
 For that binary package, extract the entire ZIP and run SCDDB.exe. Keep all files together.
 Requires Windows 10/11 x64, .NET Framework 4.8 and Microsoft Edge WebView2 Runtime.
@@ -59,9 +59,16 @@ Named dashboard tabs with independent 1–10 row and column grids, shared across
 
 Free tile layout with 10–100 px dotted snapping grid, move and resize handles, collision prevention and tab locking. Empty tabs show 4 × 4 initial slots. Layout scales with the viewport. Global manufacturer/faction theme selection applies to the app and dashboard; tile palettes remain independent. Section 04 enables multiple native dashboard windows sharing the same tabs. Game-provided actions are grouped by category; right-click settings combine matching sensors and actuators or create action-only tiles. Enable Game Telemetry Actions in the game. Each deliberate click sends one command; telemetry never triggers commands automatically. Existing settings and OBS source IDs are preserved with a pre-0.8 backup. Tested with a gRPC fixture and Windows UI; real-game action availability depends on game context.
 
-## New in 0.8.1-beta
+## 0.8.2-beta
 
-**04 / Dashboard** adds background transparency (0–100 %), **Keep dashboard on top** and **Display dashboard only – pass mouse clicks through**. The two switches apply to native Windows dashboard windows. Passive overlays keep their tiles visible while clicks reach the application underneath. Turn click-through off in the main window to edit again; use system tray → Open if the main window is hidden. Settings persist and update all dashboard windows live.
+- Fixed dashboard mouse input using a composed native WebView2 surface instead of global colour-key transparency.
+- Window overlay in each header stores independent transparency, on-top and click-through settings.
+- Transparency is a switch; its slider appears only when enabled, including in 04 / Dashboard.
+- The main window provides new-window defaults and a restore-interaction button.
+- Legacy global click-through/on-top flags no longer affect every window. Tabs, profiles and OBS links remain intact.
+- On-top uses one independent native window with no separate background window.
+- Windows 10 version 1903 or later / Windows 11; WebView2 WPF DLL included in the ZIP.
+- 31 automated tests plus native checks; two simultaneous Windows dashboards verified with real mouse input.
 
-[Step-by-step: actions, ship-light tile and overlay](docs/dashboard-overlay.en.md) · [Changelog](CHANGELOG.en.md)
+[Game overlay and second-monitor guide](docs/dashboard-overlay.en.md)
 

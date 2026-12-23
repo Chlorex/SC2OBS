@@ -22,7 +22,7 @@ fs.writeFileSync(path.join(build,'sea-config.json'),JSON.stringify({main:'hud-bu
 const officialNode=path.join(workspace,'.cache/node-v24.24.0-win-x64/node.exe');
 run(officialNode,['--experimental-sea-config','sea-config.json'],build);
 const exe=path.join(output,'SCDDB.Telemetry.exe');fs.copyFileSync(officialNode,exe);
-await require('./tools/release-builder/node_modules/rcedit')(exe,{icon:path.join(app,'public/branding/scddb.ico'),'version-string':{ProductName:'SCDDB',FileDescription:'SCDDB · Projekt1492.de by Chlorex',CompanyName:'Projekt1492.de by Chlorex',InternalName:'SCDDB',OriginalFilename:'SCDDB.Telemetry.exe'},'file-version':'0.8.1.0','product-version':'0.8.1.0'});
+await require('./tools/release-builder/node_modules/rcedit')(exe,{icon:path.join(app,'public/branding/scddb.ico'),'version-string':{ProductName:'SCDDB',FileDescription:'SCDDB · Projekt1492.de by Chlorex',CompanyName:'Projekt1492.de by Chlorex',InternalName:'SCDDB',OriginalFilename:'SCDDB.Telemetry.exe'},'file-version':'0.8.2.0','product-version':'0.8.2.0'});
 run(process.execPath,[path.join(app,'tools/release-builder/node_modules/postject/dist/cli.js'),exe,'NODE_SEA_BLOB',path.join(build,'sea-prep.blob'),'--sentinel-fuse','NODE_SEA_FUSE_fce680ab2cc467b6e072b8b5df1996b2']);
 const bytes=fs.readFileSync(exe),pe=bytes.readUInt32LE(60);bytes.writeUInt16LE(2,pe+24+68);
 if(bytes.includes(Buffer.from(workspace))||bytes.includes(Buffer.from(workspace,'utf16le')))throw Error('Persönlicher Build-Pfad');

@@ -4,7 +4,7 @@
 
 <img src="assets/scddb-logo.png" alt="SCDDB Logo" width="240">
 
-**Quelltext 0.8.1-beta · Windows 10/11 x64 · externes SDK 5.0.4**
+**Quelltext 0.8.2-beta · Windows 10/11 x64 · externes SDK 5.0.4**
 
 **[www.Projekt1492.de by Chlorex](https://www.Projekt1492.de)**
 
@@ -12,11 +12,11 @@ SCDDB stellt Star-Citizen-Telemetrie als individuelles Dashboard und als frei po
 
 ## Download
 
-**[Windows-Release 0.8.1-beta](https://github.com/Chlorex/SCDDB/releases/tag/v0.8.1-beta)**
+**[Windows-Release 0.8.2-beta](https://github.com/Chlorex/SCDDB/releases/tag/v0.8.2-beta)**
 
 ZIP vollständig entpacken und **SCDDB.exe** starten. Alle Dateien zusammenlassen. Benötigt .NET Framework 4.8 und Microsoft Edge WebView2 Runtime. Node.js und der SDK-Deskriptor sind eingebettet. Die Anwendung ist nicht digital signiert.
 
-## Quelltext 0.8.1-beta
+## Quelltext 0.8.2-beta
 
 Der aktuelle Anwendungsquelltext mit Weboberfläche, Dashboard, Sprachdateien, nativen Windows-Fenstern, Tests und Build-Skripten liegt unter [app](app). [Entwicklungs- und Build-Anleitung](docs/entwicklung.md).
 
@@ -102,9 +102,16 @@ Mehrere benannte Dashboard-Tabs mit jeweils 1–10 Zeilen und Spalten, geräteü
 
 Die Integration wurde mit einem gRPC-Testserver und als Windows-Anwendung geprüft. Die praktische Freigabe und Wirkung einzelner Aktionen hängt vom laufenden Spiel und dessen Zustand ab.
 
-## Neu in 0.8.1-beta
+## 0.8.2-beta
 
-Unter **04 / Dashboard** stehen jetzt Hintergrundtransparenz (0–100 %), **Dashboard im Vordergrund halten** und **Dashboard nur darstellen – Mausklicks durchreichen** bereit. Die beiden Schalter gelten für Windows-Anwendungsfenster. Im passiven Overlay bleiben Kacheln sichtbar, während Klicks das darunterliegende Programm bedienen. Zum Bearbeiten den Schalter im Hauptfenster ausschalten; das Hauptfenster ist auch über Systemtray → Öffnen erreichbar. Einstellungen werden gespeichert und live in allen Dashboard-Fenstern übernommen.
+- Dashboard-Mausbedienung repariert: zusammengesetzte native WebView2-Darstellung statt globaler Farbausblendung.
+- Fenster-Overlay im Header: Hintergrundtransparenz, Vordergrund und Durchklicken unabhängig je Fenster gespeichert.
+- Transparenz als Schalter; Regler nur bei eingeschalteter Option, auch unter 04 / Dashboard.
+- Hauptfenster enthält Standards für neue Fenster und eine Schaltfläche zur Wiederherstellung der Interaktion.
+- Alte globale Durchklick-/Vordergrundwerte wirken nicht mehr auf alle Fenster. Tabs, Profile und OBS-Links bleiben erhalten.
+- Vordergrund mit einem eigenständigen nativen Fenster ohne separaten Hintergrund verwaltet.
+- Windows 10 ab Version 1903 / Windows 11; neue WebView2-WPF-DLL im ZIP enthalten.
+- 31 automatisierte Tests und native Prüfungen, zwei parallele Windows-Dashboards mit echten Mausaktionen geprüft.
 
-[Schritt-für-Schritt: Aktoren, Beleuchtungs-Kachel und Overlay](docs/dashboard-overlay.md) · [Änderungsprotokoll](CHANGELOG.md)
+[Anleitung für Spiel-Overlay und zweiten Monitor](docs/dashboard-overlay.md)
 

@@ -56,6 +56,8 @@ export class SettingsStore {
   if(!s||s.version!==2||!integer(s.revision,0,Number.MAX_SAFE_INTEGER)||!['de','en','fr'].includes(s.language)||!themes.some(t=>t.id===s.globalTheme)||!s.profiles||!s.defaults||!Array.isArray(s.dashboards)||!s.dashboards.length||s.dashboards.length>32)fail('settings');
   if(s.multiDashboard!==undefined&&typeof s.multiDashboard!=='boolean')fail('settings');
   if(s.dashboardAppearance){const a=s.dashboardAppearance;if(!integer(a.backgroundTransparency,0,100)||typeof a.topmost!=='boolean'||typeof a.clickThrough!=='boolean')fail('appearance');}
+  if(s.dashboardAppearance?.transparencyEnabled!==undefined&&typeof s.dashboardAppearance.transparencyEnabled!=='boolean')fail('appearance');
+  if(s.dashboardWindowPreferences){if(Object.getPrototypeOf(s.dashboardWindowPreferences)!==Object.prototype||Object.keys(s.dashboardWindowPreferences).length>32)fail('appearance');for(const [key,a]of Object.entries(s.dashboardWindowPreferences))if(!/^window-([1-9]|[12][0-9]|3[0-2])$/.test(key)||!a||!integer(a.backgroundTransparency,0,100)||!['transparencyEnabled','topmost','clickThrough'].every(k=>typeof a[k]==='boolean'))fail('appearance');}
   if([s.profiles,s.defaults,...s.dashboards].some(value=>!value||Object.getPrototypeOf(value)!==Object.prototype))fail('settings');
   if(Object.keys(s.profiles).length>4096||Object.keys(s.defaults).length>catalog.fields.length)fail('capacity');
   for(const [id,p] of Object.entries(s.profiles)){
@@ -100,8 +102,11 @@ export class SettingsStore {
    case 'multi-dashboard':if(typeof input.enabled!=='boolean')fail('settings');next.multiDashboard=input.enabled;break;
    case 'dashboard-appearance':{
     const a=input.appearance;if(!a||!integer(a.backgroundTransparency,0,100)||typeof a.topmost!=='boolean'||typeof a.clickThrough!=='boolean')fail('appearance');
-    next.dashboardAppearance={backgroundTransparency:a.backgroundTransparency,topmost:a.topmost,clickThrough:a.clickThrough};break;
+    if(a.transparencyEnabled!==undefined&&typeof a.transparencyEnabled!=='boolean')fail('appearance');
+    next.dashboardAppearance={backgroundTransparency:a.backgroundTransparency,topmost:a.topmost,clickThrough:a.clickThrough,...(a.transparencyEnabled!==undefined?{transparencyEnabled:a.transparencyEnabled}:{})};break;
    }
+   case 'window-appearance':{const a=input.appearance;if(!/^window-([1-9]|[12][0-9]|3[0-2])$/.test(input.window||'')||!a||!integer(a.backgroundTransparency,0,100)||!['transparencyEnabled','topmost','clickThrough'].every(k=>typeof a[k]==='boolean'))fail('appearance');next.dashboardWindowPreferences||={};next.dashboardWindowPreferences[input.window]={transparencyEnabled:a.transparencyEnabled,backgroundTransparency:a.backgroundTransparency,topmost:a.topmost,clickThrough:a.clickThrough};break;}
+   case 'window-recover':for(const a of Object.values(next.dashboardWindowPreferences||{}))a.clickThrough=false;break;
    case 'layout-grid':if(!integer(input.size,10,100)||input.size%10)fail('grid');d.gridSize=input.size;break;
    case 'tab-lock':if(typeof input.locked!=='boolean')fail('grid');d.locked=input.locked;break;
    case 'tile-rect':{const item=tile();if(d.locked||item.locked)fail('locked');if(!fits(input.rect,d.tiles,d,item.id))fail('overlap');item.rect={...input.rect};break;}

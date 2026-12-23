@@ -1,4 +1,4 @@
-# Superposition et tuile d’éclairage du vaisseau – 0.8.1-beta
+# Superposition et tuile d’éclairage du vaisseau – 0.8.2-beta
 
 [Deutsch](dashboard-overlay.md) · [English](dashboard-overlay.en.md) · [Français](dashboard-overlay.fr.md)
 
@@ -22,16 +22,25 @@ SCDDB lit les actions autorisées via **ListTriggerableActions** lors de la conn
 
 Pour une tuile existante : **Clic droit → Réglages**. Les sources OBS restent des affichages sans commande.
 
-## 04 / Tableau de bord
+## 04 / Tableau de bord et superposition par fenêtre
 
-La **transparence de l’arrière-plan** va de 0 % opaque à 100 % transparent. Les fenêtres Windows laissent voir le bureau ou l’application derrière elles. Le texte et les tuiles conservent leurs couleurs et leur transparence propre. Dans un navigateur classique, la transparence concerne la page ; elle ne transforme pas le navigateur en superposition du bureau.
+La transparence du fond possède désormais un **interrupteur** ; le curseur apparaît seulement lorsqu’il est activé. La fenêtre principale définit les valeurs initiales des fenêtres sans réglages propres. **Rétablir l’interaction des fenêtres** rend de nouveau les fenêtres passives interactives.
 
-**Garder le tableau de bord au premier plan** maintient toutes les fenêtres natives au-dessus des fenêtres ordinaires. Utilisez Star Citizen en mode fenêtré ou fenêtré sans bordure ; le plein écran exclusif peut masquer les superpositions du bureau.
+Chaque en-tête propose **Superposition de la fenêtre**, concernant **uniquement cette fenêtre** : transparence activée ou désactivée, valeur de 0 à 100 %, premier plan et passage des clics. Cliquez sur **Enregistrer**. Sans réglages propres, les nouvelles fenêtres sont interactives ; les anciens réglages globaux de premier plan et de passage des clics sont ignorés.
 
-**Afficher uniquement le tableau de bord – laisser passer les clics** supprime le cadre et transmet les clics à la fenêtre située derrière, même sous une tuile visible, sans prendre le focus. Les menus, la grille et les poignées sont masqués. Les boutons d’action du tableau de bord ne sont alors plus cliquables.
+### Superposition du jeu et second écran
 
-Pour modifier de nouveau le tableau de bord, désactivez cette option dans la **fenêtre principale SCDDB → 04 / Tableau de bord**. Si elle est masquée, choisissez **Ouvrir dans la zone de notification**. La fenêtre principale reste interactive.
+1. Activez **Autoriser plusieurs fenêtres du tableau de bord** dans 04 / Tableau de bord.
+2. Ouvrez un tableau de bord dans une fenêtre d’application. Dans son en-tête, choisissez **Superposition de la fenêtre**, réglez la transparence puis activez le premier plan et le passage des clics. Enregistrez.
+3. Demandez un autre tableau de bord depuis la fenêtre principale et choisissez **Oui** pour créer une nouvelle fenêtre.
+4. Laissez le passage des clics désactivé dans la seconde fenêtre, réglez les autres options indépendamment et déplacez-la sur le second écran.
 
-Configurez d’abord le tableau de bord, verrouillez éventuellement l’onglet, choisissez la transparence puis activez le premier plan et le passage des clics. Ces réglages s’appliquent en direct à toutes les fenêtres et sont conservés au redémarrage. Valeurs initiales pour les anciennes configurations : 0 % de transparence, premier plan désactivé et passage des clics désactivé.
+Les fenêtres partagent les mêmes onglets et tuiles ; l’onglet actif et les réglages de superposition restent indépendants. Les fenêtres natives sont numérotées #1, #2, etc., avec des paramètres conservés par emplacement de fenêtre. Les onglets du navigateur conservent leurs options pour la session ; les interrupteurs propres à Windows y sont désactivés.
+
+Une fenêtre passive masque en-tête, grille et poignées. Les clics, même sous une tuile visible, atteignent l’application derrière. Les tuiles d’action de l’autre fenêtre interactive restent utilisables.
+
+Pour modifier une fenêtre passive, choisissez **fenêtre principale → 04 / Tableau de bord → Rétablir l’interaction des fenêtres**. Rouvrir une fenêtre existante depuis la boîte de choix la rend également interactive. La fenêtre principale reste accessible via **Ouvrir dans la zone de notification**.
+
+Le tableau de bord natif utilise désormais une surface WebView2 composée, sans couleur de transparence ni fenêtre de fond distincte. Les menus redeviennent cliquables avec un fond transparent et chaque fenêtre gère son premier plan et ses clics. Windows 10 version 1903 ou ultérieure / Windows 11, .NET Framework 4.8 et WebView2 Runtime requis. Utilisez Star Citizen en mode fenêtré ou sans bordure ; le plein écran exclusif peut masquer les superpositions.
 
 [Guide officiel de télémétrie](https://github.com/cig-oss/starcitizen-sdk/blob/main/docs/telemetry-service.md) · [API RSI](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/)
