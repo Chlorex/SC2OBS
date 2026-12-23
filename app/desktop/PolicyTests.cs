@@ -3,6 +3,10 @@ namespace SCDDB {
     internal static class DesktopTests {
         private static void Check(bool condition) { if(!condition)throw new Exception("Desktop policy regression"); }
         private static int Main() {
+            uint modifiers,key;
+            Check(OverlayHotkeys.Parse("Ctrl+Shift+#",out modifiers,out key)&&modifiers==6&&key>0);
+            Check(OverlayHotkeys.Parse("Ctrl+Alt+F9",out modifiers,out key)&&modifiers==3&&key==120);
+            foreach(var shortcut in new[]{"A","Shift+A","Ctrl+F25","Ctrl+Enter","Ctrl+"})Check(!OverlayHotkeys.Parse(shortcut,out modifiers,out key));
             var token=new string('a',64);
             Check(Policy.IsSession("http://127.0.0.1:29420/#"+token,29420));
             foreach(var value in new[]{"http://127.0.0.1:29421/#"+token,"http://127.0.0.1:29420@evil.example/#"+token,"http://localhost:29420/#"+token,"http://127.0.0.1:29420/overlay#"+token,"http://127.0.0.1:29420/?x=1#"+token,"http://127.0.0.1:29420/#short"}) Check(!Policy.IsSession(value,29420));

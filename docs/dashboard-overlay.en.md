@@ -1,4 +1,4 @@
-# Dashboard overlay and ship-light tile – 0.8.2-beta
+# Dashboard overlay and ship-light tile – 0.8.3-beta
 
 [Deutsch](dashboard-overlay.md) · [English](dashboard-overlay.en.md) · [Français](dashboard-overlay.fr.md)
 
@@ -44,3 +44,14 @@ To edit a passive window again, use **main window → 04 / Dashboard → Restore
 The native dashboard now uses a composed WebView2 surface rather than a colour key and a separate background window, restoring mouse input with transparent backgrounds and making on-top/click-through independent per window. Requires Windows 10 version 1903 or later / Windows 11, .NET Framework 4.8 and WebView2 Runtime. Use windowed or borderless-windowed Star Citizen; exclusive fullscreen can obscure desktop overlays.
 
 [Official telemetry guide](https://github.com/cig-oss/starcitizen-sdk/blob/main/docs/telemetry-service.md) · [RSI API](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/)
+
+## 0.8.3-beta
+
+- New tabs start with an empty, subtle dot grid instead of 4 × 4 placeholders. Add tiles with + or right-click; unlocked tabs show tile dimensions in grid units.
+- Per-tile switch to hide missing readings in overlays. Click-through mode hides action buttons.
+- Window overlay: configurable global Windows shortcut, default Ctrl + Shift + #. Only overlay windows are toggled; matching shortcuts toggle multiple overlays together.
+- Tab menu: automatic activation for FPS, pilot, turret, crew, passenger, mining, salvage, scanning and quantum navigation. Enable automatic tab selection per window. Specialised operator modes take priority; unmatched contexts keep the current tab.
+- The reported pause-menu state temporarily hides overlays and passes input through. The current SDK does not expose a mobiGlas-open state; use the shortcut for that.
+- Existing tabs, tiles and profiles are preserved. Documentation and Windows packages include DE/EN/FR READMEs and changelogs.
+
+Right-click the tab name → Automatic activation → choose a situation. Enable Automatic tab selection under Window overlay. If multiple tabs match, the first is used. Focus the shortcut field, press the combination (Ctrl or Alt required) and save. Missing readings are hidden only in windows configured as overlays; they remain editable in an ordinary dashboard. Action-only tiles have no sensor and are not treated as missing readings.

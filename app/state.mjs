@@ -1,3 +1,4 @@
+import {situation as overlaySituation} from './public/overlay-policy.js';
 import { instrumentValues } from './catalog.mjs';
 const ratio = value => Number.isFinite(value) ? Math.min(1, Math.max(0, value)) : null;
 export class TelemetryState {
@@ -38,6 +39,7 @@ export class TelemetryState {
     const fresh = playing && actor;
     const next = {
       sampleAt:now,historyEpoch:this.historyEpoch,
+      overlayContext:{menuOpen:frame.game?.menuOpen===true||frame.game?.state===1,situation:overlaySituation(frame),role:playing&&situation?.locomotion===3?({1:'pilot',2:'turret',3:'crew'}[situation?.crewRole]||null):null},
       shields: fresh && vehicle?.shields ? ratio(vehicle.shields.level) : null,
       speed: fresh && vehicle?.flight?.instruments && Number.isFinite(vehicle.flight.instruments.speed)
         ? Math.max(0, vehicle.flight.instruments.speed) : null,
@@ -70,7 +72,7 @@ export class TelemetryState {
   snapshot() {
     if (!this.lastAt || this.clock() - this.lastAt >= 2000) {
       return { ...this.current, shields: null, speed: null, health: null, enemies: null,
-        mode: 'offline', pulses: { shields: 0, health: 0 }, values: {} };
+        overlayContext:null,mode: 'offline', pulses: { shields: 0, health: 0 }, values: {} };
     }
     return this.current;
   }

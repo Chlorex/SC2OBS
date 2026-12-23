@@ -4,7 +4,7 @@
 
 <img src="assets/scddb-logo.png" alt="SCDDB Logo" width="240">
 
-**0.8.2-beta · Windows 10 ab Version 1903 / Windows 11 x64**
+**0.8.3-beta · Windows 10 ab Version 1903 / Windows 11 x64**
 
 **[www.Projekt1492.de by Chlorex](https://www.Projekt1492.de)**
 
@@ -22,7 +22,7 @@ SCDDB läuft lokal und ist ein unabhängiges, inoffizielles Projekt.
 - **Ansichten organisieren:** Tabs anlegen, umbenennen, duplizieren und umordnen. Jedes geöffnete Fenster oder Gerät kann einen anderen Tab anzeigen.
 - **Darstellung anpassen:** Instrument, Titel, Farben, Hintergrundtransparenz und geeignete Verlaufskurven pro Kachel wählen.
 - **Layout schützen:** einzelne Kacheln oder den ganzen Tab sperren. Im gesperrten Tab verschwinden die Rasterpunkte.
-- **Platz nutzen:** Rasterabstand von 10 bis 100 px einstellen; leere Tabs bieten zunächst 4 × 4 Startplätze. Kachelpositionen und Größen passen sich anteilig an die Fenstergröße an.
+- **Platz nutzen:** Rasterabstand von 10 bis 100 px einstellen; neue Tabs beginnen mit einem leeren Raster. Kachelpositionen und Größen passen sich anteilig an die Fenstergröße an.
 - **Einstellungen behalten:** Tabs, Layouts und Instrumentprofile bleiben nach einem Neustart erhalten.
 
 Zur Auswahl stehen **210 Instrumente in 16 Kategorien**. Welche Werte tatsächlich verfügbar sind, hängt vom Spielzustand und den aktivierten Telemetrieoptionen ab. Geeignete Einzelmesswerte bieten einen Verlauf über die letzten 60 Sekunden; bei der Herzfrequenz ist er standardmäßig eingeschaltet.
@@ -50,7 +50,7 @@ Unter **04 / Dashboard** legst du den Transparenz-Standard für Fenster ohne eig
 
 Kacheln können einen Sensor mit einer passenden, dokumentierten Spielaktion verbinden. Beispielsweise zeigt **Außenbeleuchtung** den gemeldeten Zustand der Schiffsbeleuchtung und bietet mit **v_lights** einen Button zum Umschalten. Auch eigenständige Aktor-Kacheln sind möglich.
 
-Dafür im Spiel zusätzlich **Game Telemetry Actions** aktivieren und SCDDB neu verbinden. Die verfügbaren Aktionen werden vom Spiel eingelesen; jede Aktion benötigt einen bewussten Klick. Im passiven Durchklick-Overlay sind diese Buttons nicht bedienbar – im zweiten, interaktiven Dashboard dagegen schon.
+Dafür im Spiel zusätzlich **Game Telemetry Actions** aktivieren und SCDDB neu verbinden. Die verfügbaren Aktionen werden vom Spiel eingelesen; jede Aktion benötigt einen bewussten Klick. Im passiven Durchklick-Overlay werden diese Buttons ausgeblendet – im zweiten, interaktiven Dashboard dagegen schon.
 
 [Schritt-für-Schritt: Aktoren und Beleuchtungs-Kachel](docs/dashboard-overlay.md)
 
@@ -74,7 +74,7 @@ Dashboard-Kacheln besitzen eigene Instrumentprofile und können ihren festen OBS
 
 ## Download und erster Start
 
-**[Windows-Release 0.8.2-beta herunterladen](https://github.com/Chlorex/SCDDB/releases/tag/v0.8.2-beta)**
+**[Windows-Release 0.8.3-beta herunterladen](https://github.com/Chlorex/SCDDB/releases/tag/v0.8.3-beta)**
 
 1. Eine vorhandene Version vollständig beenden, auch im Systemtray.
 2. Das gesamte ZIP entpacken und **SCDDB.exe** starten. Alle Dateien zusammenlassen.
@@ -111,3 +111,12 @@ Der eigene Anwendungsquelltext einschließlich Tests und Build-Skripten liegt un
 
 Star Citizen® ist eine Marke von Cloud Imperium Rights LLC. Spielinterne Namen und Bezeichnungen sind Marken bzw. geschützte Kennzeichen von Cloud Imperium und/oder ihren jeweiligen Rechteinhabern. SCDDB ist ein unabhängiges, inoffizielles Projekt und wird von Cloud Imperium Games / Roberts Space Industries weder unterstützt noch empfohlen. [Offizielle rechtliche Hinweise](https://robertsspaceindustries.com/en/legal).
 
+
+## Tab- und Overlay-Steuerung ab 0.8.3-beta
+
+- Neue Tabs starten mit einem leeren, dezenten Punktraster ohne 4 × 4 Platzhalter. Kacheln werden über + oder Rechtsklick hinzugefügt; entsperrte Tabs zeigen die Kachelgröße in Rastereinheiten.
+- Pro Kachel: Schalter zum Ausblenden im Overlay bei fehlenden Daten. Im Durchklickmodus werden Aktor-Buttons ausgeblendet.
+- Fenster-Overlay: änderbare globale Windows-Tastenkombination, standardmäßig Strg + Umschalt + #. Sie schaltet nur Overlay-Fenster; gleiche Kombinationen schalten mehrere Overlays gemeinsam.
+- Tab-Menü: automatische Aktivierung für FPS, Pilot, Turm, Besatzungsstation, Passagier, Mining, Salvage, Scannen und Quantum-Navigation. Pro Fenster über „Automatische Tab-Auswahl“ aktivierbar. Spezialisierte Bedienmodi haben Vorrang; ohne passende Zuordnung bleibt der aktuelle Tab ausgewählt.
+- Beim gemeldeten Pausenmenü wird das Overlay vorübergehend unsichtbar und lässt Eingaben durch. Der aktuelle SDK-Stand liefert keinen mobiGlas-Öffnungszustand; dafür die Tastenkombination verwenden.
+- Bestehende Tabs, Kacheln und Profile bleiben erhalten. Dokumentation und Windows-Paket enthalten README und Changelog in DE/EN/FR.

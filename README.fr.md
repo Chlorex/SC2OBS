@@ -4,7 +4,7 @@
 
 <img src="assets/scddb-logo.png" alt="Logo SCDDB" width="240">
 
-**0.8.2-beta · Windows 10 version 1903 ou ultérieure / Windows 11 x64**
+**0.8.3-beta · Windows 10 version 1903 ou ultérieure / Windows 11 x64**
 
 **[www.Projekt1492.de by Chlorex](https://www.Projekt1492.de)**
 
@@ -22,7 +22,7 @@ Ouvrez le tableau de bord dans un navigateur ou dans sa propre fenêtre Windows.
 - **Organisez vos vues :** créez, renommez, dupliquez et réordonnez les onglets. Chaque fenêtre ou appareil peut afficher un onglet différent.
 - **Personnalisez chaque tuile :** choisissez son instrument, son titre, ses couleurs, sa transparence et les courbes d’historique adaptées.
 - **Protégez la disposition :** verrouillez une tuile ou tout un onglet. Les points de la grille disparaissent lorsque l’onglet est verrouillé.
-- **Utilisez l’espace disponible :** réglez la grille de 10 à 100 px. Les onglets vides proposent initialement 4 × 4 emplacements. La position et la taille des tuiles s’adaptent proportionnellement à la fenêtre.
+- **Utilisez l’espace disponible :** réglez la grille de 10 à 100 px. Les nouveaux onglets démarrent avec une grille vide. La position et la taille des tuiles s’adaptent proportionnellement à la fenêtre.
 - **Conservez vos réglages :** onglets, dispositions et profils d’instruments sont préservés au redémarrage.
 
 Vous disposez de **210 instruments dans 16 catégories**. Les données réellement disponibles dépendent de l’état du jeu et des options de télémétrie activées. Les mesures individuelles adaptées proposent un historique de 60 secondes ; la courbe de fréquence cardiaque est activée par défaut.
@@ -74,7 +74,7 @@ Chaque tuile possède son propre profil d’instrument et peut fournir son lien 
 
 ## Téléchargement et premier démarrage
 
-**[Télécharger la version Windows 0.8.2-beta](https://github.com/Chlorex/SCDDB/releases/tag/v0.8.2-beta)**
+**[Télécharger la version Windows 0.8.3-beta](https://github.com/Chlorex/SCDDB/releases/tag/v0.8.3-beta)**
 
 1. Fermez complètement toute ancienne version, y compris dans la zone de notification.
 2. Extrayez tout le ZIP et lancez **SCDDB.exe**. Gardez tous les fichiers ensemble.
@@ -111,3 +111,12 @@ Le code de l’application, les tests et les scripts de compilation sont dans [a
 
 Star Citizen® est une marque de Cloud Imperium Rights LLC. Les noms et désignations du jeu sont des marques ou des dénominations protégées de Cloud Imperium et/ou de leurs titulaires respectifs. SCDDB est un projet indépendant et non officiel, ni soutenu ni recommandé par Cloud Imperium Games / Roberts Space Industries. [Informations juridiques officielles](https://robertsspaceindustries.com/en/legal).
 
+
+## Commandes des onglets et superpositions en 0.8.3-beta
+
+- Les nouveaux onglets démarrent avec une grille de points discrète et vide, sans emplacements 4 × 4. Ajoutez des tuiles avec + ou le clic droit ; les onglets déverrouillés affichent leurs dimensions en unités de grille.
+- Interrupteur par tuile pour masquer les valeurs absentes dans la superposition. Le mode de passage des clics masque les boutons d’action.
+- Superposition : raccourci Windows global modifiable, Ctrl + Maj + # par défaut. Seules les fenêtres de superposition basculent ; un même raccourci bascule plusieurs superpositions ensemble.
+- Menu des onglets : activation automatique pour FPS, pilote, tourelle, équipage, passager, extraction minière, récupération, scan et navigation quantique. Sélection automatique activable par fenêtre. Les modes spécialisés sont prioritaires ; sans correspondance, l’onglet actuel est conservé.
+- Le menu pause signalé masque temporairement les superpositions et laisse passer les entrées. Le SDK actuel ne fournit pas l’état d’ouverture de mobiGlas ; utilisez le raccourci.
+- Onglets, tuiles et profils existants conservés. Documentation et paquet Windows comprennent README et historiques DE/EN/FR.

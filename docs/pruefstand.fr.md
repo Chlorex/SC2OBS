@@ -1,7 +1,7 @@
-# Vérifications 0.8.2-beta
+# Vérifications 0.8.3-beta
 
-31 tests automatisés et vérifications natives couvrent l’isolation des fenêtres, la conservation, la validation et la récupération des réglages ainsi que gRPC, disposition, langues et migration. Les anciens réglages globaux ne rendent pas les nouvelles fenêtres passives.
+35 tests automatisés couvrent sérialisation gRPC, persistance et migration, sélection des onglets avec priorité aux modes spécialisés, données absentes, masquage par menu, validation des raccourcis et DE/EN/FR. Vérifications natives comprenant le raccourci par défaut et les touches de fonction.
 
-Avec de vrais clics Windows : menus d’en-tête, activation de la transparence, curseur à 50 %, enregistrement, ajout de tuile, clic droit et redimensionnement. Deux fenêtres simultanées : #1 transparente, au premier plan et passive ; #2 interactive avec ses propres options. Un clic sous une tuile visible a incrémenté le compteur d’une autre application alors que la superposition restait visible. Récupération et curseur conditionnel vérifiés dans le navigateur, avec les libellés français.
+Interface Windows vérifiée avec un profil distinct et un serveur gRPC simulé : menu des onglets, grille discrète, dimensions des tuiles, onglets pilote/extraction vides, sélection automatique FPS → pilote → extraction et retour après le menu pause. Un raccourci personnalisé a été capturé, enregistré puis utilisé pour masquer et réafficher la superposition depuis la fenêtre principale. La tuile de vitesse absente a été masquée ; boutons d’action visibles en mode interactif et masqués avec passage des clics. Compilation Windows et démarrage autonome sans SDK installé vérifiés séparément.
 
-Aucune session réelle de Star Citizen ni deux moniteurs physiques n’ont été testés. Deux fenêtres ont été vérifiées sur un seul bureau ; le plein écran exclusif n’est pas garanti.
+Pas de test avec Star Citizen en cours, deux moniteurs physiques ou plein écran exclusif. Le SDK ne fournit pas l’état d’ouverture de mobiGlas ; son masquage automatique n’est pas annoncé. Ctrl + Maj + # vérifié dans l’analyseur natif ; l’essai clavier a utilisé un raccourci personnalisé avec une lettre.

@@ -17,12 +17,12 @@ using Microsoft.Web.WebView2.WinForms;
 [assembly: AssemblyTitle("SCDDB")]
 [assembly: AssemblyProduct("SCDDB")]
 [assembly: AssemblyCompany("www.Projekt1492.de by Chlorex")]
-[assembly: AssemblyVersion("0.8.2.0")]
-[assembly: AssemblyFileVersion("0.8.2.0")]
+[assembly: AssemblyVersion("0.8.3.0")]
+[assembly: AssemblyFileVersion("0.8.3.0")]
 
 namespace SCDDB {
     internal static class Policy {
-        internal const string Version = "0.8.2-beta";
+        internal const string Version = "0.8.3-beta";
         internal const string Donation = "https://www.paypal.com/donate/?hosted_button_id=UEJWNQLDVGCX2";
         internal static bool IsLocal(string value, int port) {
             Uri u;
@@ -178,14 +178,14 @@ namespace SCDDB {
                 var serializer=new JavaScriptSerializer();
                 var health=serializer.Deserialize<Health>(await http.GetStringAsync(origin+"/health"));
                 if(health.app!="scddb" || health.version!=Policy.Version)return null;
-                var session=serializer.Deserialize<Session>(File.ReadAllText(Path.Combine(dataDir,"session.json")));
+                var session=serializer.Deserialize<Session>(DashboardAppearance.ReadText(Path.Combine(dataDir,"session.json")));
                 return Policy.IsSession(session.url,port) ? session.url : null;
             } catch { return null; }
         }
 
         private void OpenDashboard(){
             if(exiting)return;if(!ready){pendingDashboard=true;return;}pendingDashboard=false;dashboardWindows.RemoveAll(w=>w.IsDisposed);if(dashboardWindow==null||dashboardWindow.IsDisposed)dashboardWindow=dashboardWindows.Count>0?dashboardWindows[0]:null;
-            if(dashboardWindow!=null&&!dashboardWindow.IsDisposed){bool multiple=false;try{var settings=new JavaScriptSerializer().Deserialize<System.Collections.Generic.Dictionary<string,object>>(File.ReadAllText(Path.Combine(dataDir,"display-settings.json")));multiple=settings.ContainsKey("multiDashboard")&&(bool)settings["multiDashboard"];}catch{}if(multiple&&dashboardWindow.ConfirmAdditionalWindow()){var extra=CreateDashboardWindow();extra.LanguageChanged+=UpdateNativeLanguage;dashboardWindows.Add(extra);extra.Show(this);return;}dashboardWindow.PresentInteractive();return;}
+            if(dashboardWindow!=null&&!dashboardWindow.IsDisposed){bool multiple=false;try{var settings=new JavaScriptSerializer().Deserialize<System.Collections.Generic.Dictionary<string,object>>(DashboardAppearance.ReadText(Path.Combine(dataDir,"display-settings.json")));multiple=settings.ContainsKey("multiDashboard")&&(bool)settings["multiDashboard"];}catch{}if(multiple&&dashboardWindow.ConfirmAdditionalWindow()){var extra=CreateDashboardWindow();extra.LanguageChanged+=UpdateNativeLanguage;dashboardWindows.Add(extra);extra.Show(this);return;}dashboardWindow.PresentInteractive();return;}
             dashboardWindow=CreateDashboardWindow();dashboardWindow.LanguageChanged+=UpdateNativeLanguage;dashboardWindows.Add(dashboardWindow);dashboardWindow.Show(this);
         }
 

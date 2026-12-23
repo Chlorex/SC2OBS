@@ -1,4 +1,4 @@
-# Superposition et tuile d’éclairage du vaisseau – 0.8.2-beta
+# Superposition et tuile d’éclairage du vaisseau – 0.8.3-beta
 
 [Deutsch](dashboard-overlay.md) · [English](dashboard-overlay.en.md) · [Français](dashboard-overlay.fr.md)
 
@@ -44,3 +44,14 @@ Pour modifier une fenêtre passive, choisissez **fenêtre principale → 04 / Ta
 Le tableau de bord natif utilise désormais une surface WebView2 composée, sans couleur de transparence ni fenêtre de fond distincte. Les menus redeviennent cliquables avec un fond transparent et chaque fenêtre gère son premier plan et ses clics. Windows 10 version 1903 ou ultérieure / Windows 11, .NET Framework 4.8 et WebView2 Runtime requis. Utilisez Star Citizen en mode fenêtré ou sans bordure ; le plein écran exclusif peut masquer les superpositions.
 
 [Guide officiel de télémétrie](https://github.com/cig-oss/starcitizen-sdk/blob/main/docs/telemetry-service.md) · [API RSI](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/)
+
+## 0.8.3-beta
+
+- Les nouveaux onglets démarrent avec une grille de points discrète et vide, sans emplacements 4 × 4. Ajoutez des tuiles avec + ou le clic droit ; les onglets déverrouillés affichent leurs dimensions en unités de grille.
+- Interrupteur par tuile pour masquer les valeurs absentes dans la superposition. Le mode de passage des clics masque les boutons d’action.
+- Superposition : raccourci Windows global modifiable, Ctrl + Maj + # par défaut. Seules les fenêtres de superposition basculent ; un même raccourci bascule plusieurs superpositions ensemble.
+- Menu des onglets : activation automatique pour FPS, pilote, tourelle, équipage, passager, extraction minière, récupération, scan et navigation quantique. Sélection automatique activable par fenêtre. Les modes spécialisés sont prioritaires ; sans correspondance, l’onglet actuel est conservé.
+- Le menu pause signalé masque temporairement les superpositions et laisse passer les entrées. Le SDK actuel ne fournit pas l’état d’ouverture de mobiGlas ; utilisez le raccourci.
+- Onglets, tuiles et profils existants conservés. Documentation et paquet Windows comprennent README et historiques DE/EN/FR.
+
+Clic droit sur le nom de l’onglet → Activation automatique → choisir une situation. Activez la sélection automatique dans Superposition de la fenêtre. Si plusieurs onglets correspondent, le premier est utilisé. Dans le champ du raccourci, appuyez sur la combinaison (Ctrl ou Alt requis), puis enregistrez. Les valeurs absentes ne sont masquées que dans les fenêtres de superposition ; elles restent configurables dans un tableau de bord ordinaire. Les tuiles d’action seules n’ont pas de capteur et ne sont pas considérées comme des valeurs absentes.

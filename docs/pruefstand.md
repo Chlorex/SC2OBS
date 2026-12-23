@@ -1,8 +1,7 @@
-# Prüfstand 0.8.2-beta
+# Prüfstand 0.8.3-beta
 
-31 automatisierte Tests einschließlich fensterweiser Isolation, Persistenz, Validierung und Wiederherstellung sowie bestehender gRPC-, Layout-, Sprach- und Migrationstests. Native Policy-/Parserprüfungen bestätigen insbesondere, dass alte globale Durchklick-/Vordergrundwerte keine neuen Fenster passiv schalten.
+35 automatisierte Tests: gRPC-Serialisierung, Speicherung und Migration, neue Tab-Aktivierung mit Vorrang spezialisierter Bedienmodi, fehlende Daten, Menü-Unterdrückung, Hotkey-Validierung sowie DE/EN/FR. Native Policy-/Parserprüfungen einschließlich Standard-Hotkey und Funktionstasten bestehen.
 
-Unter Windows mit echten Mausaktionen geprüft: Header-Menü öffnen, Transparenz einschalten, Regler auf 50 % ziehen, Speichern, Kachel hinzufügen, Rechtsklick und Größenänderung am Rand. Zwei native Fenster gleichzeitig: #1 transparent, im Vordergrund und durchklickbar; #2 weiterhin bedienbar mit eigenem Optionsdialog und ausgeschalteten Overlay-Schaltern. Wechsel zu einer fremden Testanwendung ließ das Overlay sichtbar; Klicks unter sichtbaren Kacheln erhöhten deren Klickzähler. Wiederherstellung über 04 / Dashboard und neuer Transparenz-Schalter mit bedingter Regleranzeige im Browser geprüft. Französische Beschriftung kontrolliert.
+Windows-Oberfläche mit separatem Testprofil und simuliertem gRPC-Spielserver geprüft: Tab-Menü, dezentere Rasterpunkte, Kachelgrößenangaben, leere Pilot-/Mining-Tabs, automatische Wechsel FPS → Pilot → Mining und Rückkehr nach Pausenmenü. Eigenes Tastenkürzel im Dialog erfasst und gespeichert; Overlay damit verborgen und aus dem Hauptfenster wieder sichtbar gemacht. Fehlender Geschwindigkeitswert mit aktivierter Option verborgen; Aktor-Button im bedienbaren Modus sichtbar und im Durchklickmodus verborgen. Windows-Build und Start ohne installiertes SDK werden separat geprüft.
 
-Kein laufendes Star Citizen und keine zwei physischen Monitore getestet. Die parallele Fensterbedienung wurde auf einem Desktop geprüft. Exklusives Spiele-Vollbild bleibt außerhalb der Zusage.
-
+Kein laufendes Star Citizen, keine zwei physischen Monitore und kein exklusives Spiele-Vollbild getestet. Das SDK liefert keinen mobiGlas-Öffnungszustand; automatisches Verbergen dafür wird nicht behauptet. Der Standard-Hotkey Strg + Umschalt + # wurde im nativen Parser geprüft; die reale Tastaturbedienung wurde mit einem geänderten Buchstabenkürzel geprüft.

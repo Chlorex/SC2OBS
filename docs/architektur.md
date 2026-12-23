@@ -1,4 +1,4 @@
-# Architektur – 0.8.2-beta
+# Architektur – 0.8.3-beta
 
 **www.Projekt1492.de by Chlorex**
 
@@ -32,7 +32,7 @@ SDK-Schemas und Feldkatalog bleiben außerhalb des Git-Repositorys. SCDDB_SDK_DI
 
 Der ausdrücklich freizugebende LAN-Dienst verwendet einen separaten IPv4-Listener auf TCP 29421. Zugriff erfordert einen zufälligen, pro Freigabe erneuerten Zugangslink. Nach Pairing dient ein HttpOnly-/SameSite=Lax-Cookie zur Anmeldung. Die Fernschnittstelle erlaubt nur Dashboard-Anzeige und Anzeigeeinstellungen; Verwaltungsaktionen bleiben lokal. Widerruf schließt auch aktive Verbindungen. Keine automatische Firewall-Regel.
 
-## Fensterweise Overlays ab 0.8.2-beta
+## Fensterweise Overlays ab 0.8.3-beta
 
 Das Hauptfenster verwendet weiterhin WinForms. Native Dashboards verwenden WPF mit WebView2CompositionControl aus derselben WebView2-SDK-Version. Eine einzelne Oberfläche zeichnet Hintergrund-Alpha und Webinhalt; die frühere Farbausblendung und das separate Hintergrundfenster entfallen. Unabhängige native Fenster besitzen keine versteckte WinForms-Besitzerbindung. Vordergrund wird je Fenster über Topmost und SetWindowPos ohne Aktivierung gesetzt.
 

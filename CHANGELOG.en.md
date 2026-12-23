@@ -4,10 +4,19 @@
 
 ## Unreleased
 
+## 0.8.3-beta
+
+- New tabs start with an empty, subtle dot grid instead of 4 × 4 placeholders. Add tiles with + or right-click; unlocked tabs show tile dimensions in grid units.
+- Per-tile switch to hide missing readings in overlays. Click-through mode hides action buttons.
+- Window overlay: configurable global Windows shortcut, default Ctrl + Shift + #. Only overlay windows are toggled; matching shortcuts toggle multiple overlays together.
+- Tab menu: automatic activation for FPS, pilot, turret, crew, passenger, mining, salvage, scanning and quantum navigation. Enable automatic tab selection per window. Specialised operator modes take priority; unmatched contexts keep the current tab.
+- The reported pause-menu state temporarily hides overlays and passes input through. The current SDK does not expose a mobiGlas-open state; use the shortcut for that.
+- Existing tabs, tiles and profiles are preserved. Documentation and Windows packages include DE/EN/FR READMEs and changelogs.
+
 - Reorganised the German, English and French READMEs around dashboards, game overlays and multiple windows; presented OBS browser sources as a handy companion for streamers.
 - Removed outdated grid descriptions and duplicated feature summaries; aligned instructions, system requirements and documentation links across languages.
 
-- Refreshed the READMEs and changelogs bundled in the Windows ZIP to match the current GitHub documentation; application binaries are unchanged.
+- The existing 0.8.2-beta Windows ZIP previously received updated READMEs and changelogs with unchanged application binaries.
 
 ## 0.8.2-beta
 

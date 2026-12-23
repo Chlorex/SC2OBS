@@ -4,10 +4,19 @@
 
 ## À venir
 
+## 0.8.3-beta
+
+- Les nouveaux onglets démarrent avec une grille de points discrète et vide, sans emplacements 4 × 4. Ajoutez des tuiles avec + ou le clic droit ; les onglets déverrouillés affichent leurs dimensions en unités de grille.
+- Interrupteur par tuile pour masquer les valeurs absentes dans la superposition. Le mode de passage des clics masque les boutons d’action.
+- Superposition : raccourci Windows global modifiable, Ctrl + Maj + # par défaut. Seules les fenêtres de superposition basculent ; un même raccourci bascule plusieurs superpositions ensemble.
+- Menu des onglets : activation automatique pour FPS, pilote, tourelle, équipage, passager, extraction minière, récupération, scan et navigation quantique. Sélection automatique activable par fenêtre. Les modes spécialisés sont prioritaires ; sans correspondance, l’onglet actuel est conservé.
+- Le menu pause signalé masque temporairement les superpositions et laisse passer les entrées. Le SDK actuel ne fournit pas l’état d’ouverture de mobiGlas ; utilisez le raccourci.
+- Onglets, tuiles et profils existants conservés. Documentation et paquet Windows comprennent README et historiques DE/EN/FR.
+
 - README allemand, anglais et français réorganisés autour du tableau de bord, des superpositions et des fenêtres multiples ; sources navigateur OBS présentées comme un complément pratique pour les streamers.
 - Anciennes descriptions de grille et résumés en double supprimés ; instructions, prérequis et liens documentaires harmonisés entre les langues.
 
-- README et historiques inclus dans le ZIP Windows actualisés pour correspondre à la documentation GitHub ; fichiers exécutables inchangés.
+- Le ZIP Windows 0.8.2-beta existant a également reçu les README et historiques actualisés, sans modification de ses exécutables.
 
 ## 0.8.2-beta
 

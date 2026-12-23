@@ -8,7 +8,7 @@ namespace SCDDB {
   private static Dictionary<string,Dictionary<string,string>> dictionaries;
   internal static string Language="de";
   internal static void Refresh(string directory) {
-   try { var value=File.ReadAllText(Path.Combine(directory,"language.txt")).Trim();if(value=="de"||value=="en"||value=="fr")Language=value; } catch { }
+   try { var value=DashboardAppearance.ReadText(Path.Combine(directory,"language.txt")).Trim();if(value=="de"||value=="en"||value=="fr")Language=value; } catch { }
   }
   internal static string T(string key) {
    try {

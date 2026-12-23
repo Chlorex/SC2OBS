@@ -4,10 +4,19 @@
 
 ## Noch nicht veröffentlicht
 
+## 0.8.3-beta
+
+- Neue Tabs starten mit einem leeren, dezenten Punktraster ohne 4 × 4 Platzhalter. Kacheln werden über + oder Rechtsklick hinzugefügt; entsperrte Tabs zeigen die Kachelgröße in Rastereinheiten.
+- Pro Kachel: Schalter zum Ausblenden im Overlay bei fehlenden Daten. Im Durchklickmodus werden Aktor-Buttons ausgeblendet.
+- Fenster-Overlay: änderbare globale Windows-Tastenkombination, standardmäßig Strg + Umschalt + #. Sie schaltet nur Overlay-Fenster; gleiche Kombinationen schalten mehrere Overlays gemeinsam.
+- Tab-Menü: automatische Aktivierung für FPS, Pilot, Turm, Besatzungsstation, Passagier, Mining, Salvage, Scannen und Quantum-Navigation. Pro Fenster über „Automatische Tab-Auswahl“ aktivierbar. Spezialisierte Bedienmodi haben Vorrang; ohne passende Zuordnung bleibt der aktuelle Tab ausgewählt.
+- Beim gemeldeten Pausenmenü wird das Overlay vorübergehend unsichtbar und lässt Eingaben durch. Der aktuelle SDK-Stand liefert keinen mobiGlas-Öffnungszustand; dafür die Tastenkombination verwenden.
+- Bestehende Tabs, Kacheln und Profile bleiben erhalten. Dokumentation und Windows-Paket enthalten README und Changelog in DE/EN/FR.
+
 - README auf Deutsch, Englisch und Französisch neu gegliedert: Dashboard, Spiel-Overlay und Mehrfenster-Nutzung stehen im Mittelpunkt; OBS-Browserquellen werden als praktischer Helfer für Streamer vorgestellt.
 - Veraltete Rasterangaben und doppelte Funktionsbeschreibungen entfernt; Anleitungen, Systemvoraussetzungen und Dokumentationslinks sprachlich angeglichen.
 
-- Mitgelieferte READMEs und Changelogs im Windows-ZIP mit dem aktuellen GitHub-Stand abgeglichen; Programmdateien bleiben unverändert.
+- Das bestehende Windows-ZIP 0.8.2-beta erhielt zuvor aktualisierte READMEs und Changelogs bei unveränderten Programmdateien.
 
 ## 0.8.2-beta
 

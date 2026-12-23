@@ -1,8 +1,8 @@
-# Dashboard – 0.8.2-beta
+# Dashboard – 0.8.3-beta
 
 
 
-- Freies Kachellayout: Raster mit 10–100 px Punktabstand, Verschieben am Pfeilkreuz, Größenänderung an Rändern und Ecken, Kollisionsschutz und Tab-Sperre. Leere Tabs zeigen 4 × 4 Startplätze. Positionen und Größen passen sich anteilig an andere Fenstergrößen an.
+- Freies Kachellayout: Raster mit 10–100 px Punktabstand, Verschieben am Pfeilkreuz, Größenänderung an Rändern und Ecken, Kollisionsschutz und Tab-Sperre. Neue Tabs zeigen nur das leere Punktraster. Positionen und Größen passen sich anteilig an andere Fenstergrößen an.
 - Zentrale Hersteller-/Fraktions-Farbwahl neben DE / EN / FR; Kacheln behalten ihre eigenen Farben.
 - 04 / Dashboard: Mehrere Anwendungsfenster erlauben; beim erneuten Öffnen zwischen neuem und vorhandenem Fenster wählen. Alle Fenster teilen dieselben Tabs.
 - Aktor-Kacheln: Die vom Spiel gemeldeten Aktionen sind nach Spielkategorie gruppiert. Passende Sensoren lassen sich per Rechtsklick mit ihrem SDK-Aktor kombinieren. „Nur Aktor anzeigen“ bietet eigenständige Aktionstasten.

@@ -1,4 +1,4 @@
-# Dashboard-Overlay und Beleuchtungs-Kachel – 0.8.2-beta
+# Dashboard-Overlay und Beleuchtungs-Kachel – 0.8.3-beta
 
 [Deutsch](dashboard-overlay.md) · [English](dashboard-overlay.en.md) · [Français](dashboard-overlay.fr.md)
 
@@ -46,3 +46,14 @@ Die neue native Darstellung verwendet eine zusammengesetzte WebView2-Oberfläche
 ## Quellen
 
 [Offizielle Telemetrie-Anleitung](https://github.com/cig-oss/starcitizen-sdk/blob/main/docs/telemetry-service.md) · [RSI API](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/)
+
+## 0.8.3-beta
+
+- Neue Tabs starten mit einem leeren, dezenten Punktraster ohne 4 × 4 Platzhalter. Kacheln werden über + oder Rechtsklick hinzugefügt; entsperrte Tabs zeigen die Kachelgröße in Rastereinheiten.
+- Pro Kachel: Schalter zum Ausblenden im Overlay bei fehlenden Daten. Im Durchklickmodus werden Aktor-Buttons ausgeblendet.
+- Fenster-Overlay: änderbare globale Windows-Tastenkombination, standardmäßig Strg + Umschalt + #. Sie schaltet nur Overlay-Fenster; gleiche Kombinationen schalten mehrere Overlays gemeinsam.
+- Tab-Menü: automatische Aktivierung für FPS, Pilot, Turm, Besatzungsstation, Passagier, Mining, Salvage, Scannen und Quantum-Navigation. Pro Fenster über „Automatische Tab-Auswahl“ aktivierbar. Spezialisierte Bedienmodi haben Vorrang; ohne passende Zuordnung bleibt der aktuelle Tab ausgewählt.
+- Beim gemeldeten Pausenmenü wird das Overlay vorübergehend unsichtbar und lässt Eingaben durch. Der aktuelle SDK-Stand liefert keinen mobiGlas-Öffnungszustand; dafür die Tastenkombination verwenden.
+- Bestehende Tabs, Kacheln und Profile bleiben erhalten. Dokumentation und Windows-Paket enthalten README und Changelog in DE/EN/FR.
+
+Rechtsklick auf den Tab-Namen → Automatische Aktivierung → Situation auswählen. Unter Fenster-Overlay die Automatische Tab-Auswahl einschalten. Bei mehreren Tabs mit derselben Situation wird der erste Tab verwendet. Im Tastenkombinationsfeld die gewünschte Kombination drücken (Strg oder Alt erforderlich) und speichern. Leere Kacheln werden nur in als Overlay eingerichteten Fenstern versteckt; im bedienbaren Dashboard bleiben sie einstellbar. Reine Aktor-Kacheln besitzen keinen Sensor und werden nicht als fehlende Messwerte gewertet.

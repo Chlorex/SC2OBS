@@ -1,7 +1,7 @@
-# Validation 0.8.2-beta
+# Validation 0.8.3-beta
 
-31 automated tests plus native policy/parser checks cover per-window isolation, persistence, validation, recovery and existing gRPC/layout/localisation/migration behaviour. Legacy global click-through/on-top flags are ignored for new windows.
+35 automated tests cover gRPC serialisation, persistence and migration, automatic tab selection with specialised modes taking priority, missing values, menu suppression, shortcut validation and DE/EN/FR. Native policy/parser checks include the default shortcut and function keys.
 
-Real Windows mouse input verified header menus, enabling transparency, moving the 50 % slider, saving, adding tiles, right-clicking and resizing. Two simultaneous windows were tested: #1 transparent, topmost and click-through; #2 remained interactive with independent options. Clicking through a visible tile incremented another application's counter while the overlay stayed above it. Main-window recovery and conditional slider visibility were checked in the browser, including French labels.
+Windows UI checked with a separate profile and simulated gRPC server: tab menu, subtle dots, tile dimensions, empty pilot/mining tabs, automatic FPS → pilot → mining selection and recovery after the pause menu. A custom shortcut was captured, saved and used to hide the overlay and restore it from the main window. The configured missing speed tile disappeared; action buttons were visible interactively and hidden in click-through mode. Windows build and standalone startup without an installed SDK are checked separately.
 
-No live Star Citizen or two physical monitors were tested. Parallel windows were checked on one desktop; exclusive fullscreen is not guaranteed.
+No live Star Citizen, two physical monitors or exclusive fullscreen test. The SDK provides no mobiGlas-open state; automatic hiding for that is not claimed. Ctrl + Shift + # was tested in the native parser; actual keyboard interaction used a modified letter shortcut.

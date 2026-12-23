@@ -18,3 +18,11 @@ body.dashboard.native-dashboard{background:transparent}
 .dashboard.native-dashboard #toolbar-reveal{background:rgba(8,25,32,.04)}
 .dashboard.native-dashboard.is-click-through .dash-toolbar,.dashboard.native-dashboard.is-click-through #toolbar-reveal,.dashboard.native-dashboard.is-click-through #floating-add,.dashboard.native-dashboard.is-click-through .empty-tile,.dashboard.native-dashboard.is-click-through .tile-options,.dashboard.native-dashboard.is-click-through .tile-move,.dashboard.native-dashboard.is-click-through .resize-handle{display:none!important}
 .dashboard.native-dashboard.is-click-through .dashboard-grid{background-image:none}.dashboard.native-dashboard.is-click-through{pointer-events:none}
+
+/* Keep the grid visible while editing, without competing with instruments. */
+.dashboard-grid{background-image:radial-gradient(circle,color-mix(in srgb,var(--ui-accent) 18%,transparent) .8px,transparent 1.2px)}
+.tile-dimensions{position:absolute;bottom:5px;right:9px;font-size:9px;line-height:1.2;opacity:.65;pointer-events:none;z-index:5;background:var(--ui-panel);padding:2px 3px}
+.window-overlay .hide-empty-overlay{visibility:hidden}
+.dashboard.native-dashboard.is-click-through .tile-action,.dashboard.native-dashboard.is-click-through .tile-dimensions{display:none!important}
+.dashboard.overlay-suppressed #dashboard-grid,.dashboard.overlay-suppressed #floating-add{visibility:hidden}
+#dashboard-tab-menu select{width:100%;margin-bottom:6px}#dashboard-tab-menu label{padding:4px 10px;font-size:12px}

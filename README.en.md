@@ -4,7 +4,7 @@
 
 <img src="assets/scddb-logo.png" alt="SCDDB logo" width="240">
 
-**0.8.2-beta · Windows 10 version 1903 or later / Windows 11 x64**
+**0.8.3-beta · Windows 10 version 1903 or later / Windows 11 x64**
 
 **[www.Projekt1492.de by Chlorex](https://www.Projekt1492.de)**
 
@@ -22,7 +22,7 @@ Open the dashboard in a browser or its own Windows application window. Create na
 - **Organise your views:** create, rename, duplicate and reorder tabs. Each window or device can display a different tab.
 - **Customise each tile:** choose its instrument, title, colours, background transparency and suitable history charts.
 - **Protect your layout:** lock individual tiles or an entire tab. Grid dots disappear when the tab is locked.
-- **Use your screen space:** choose grid spacing from 10 to 100 px. Empty tabs initially offer 4 × 4 slots. Tile positions and sizes scale proportionally with the window.
+- **Use your screen space:** choose grid spacing from 10 to 100 px. New tabs start with an empty grid. Tile positions and sizes scale proportionally with the window.
 - **Keep your settings:** tabs, layouts and instrument profiles survive restarts.
 
 Choose from **210 instruments in 16 categories**. Actual data availability depends on the game state and enabled telemetry options. Suitable individual measurements offer a 60-second history; heart rate has its chart enabled by default.
@@ -74,7 +74,7 @@ Dashboard tiles have their own instrument profiles and can provide their stable 
 
 ## Download and first start
 
-**[Download Windows release 0.8.2-beta](https://github.com/Chlorex/SCDDB/releases/tag/v0.8.2-beta)**
+**[Download Windows release 0.8.3-beta](https://github.com/Chlorex/SCDDB/releases/tag/v0.8.3-beta)**
 
 1. Fully quit any previous version, including its system-tray process.
 2. Extract the entire ZIP and run **SCDDB.exe**. Keep all files together.
@@ -111,3 +111,12 @@ Application source, tests and build scripts are in [app](app). **Cloud Imperium 
 
 Star Citizen® is a trademark of Cloud Imperium Rights LLC. In-game names and designations are trademarks or protected names of Cloud Imperium and/or their respective owners. SCDDB is an independent, unofficial project and is not endorsed or supported by Cloud Imperium Games / Roberts Space Industries. [Official legal information](https://robertsspaceindustries.com/en/legal).
 
+
+## Tab and overlay controls in 0.8.3-beta
+
+- New tabs start with an empty, subtle dot grid instead of 4 × 4 placeholders. Add tiles with + or right-click; unlocked tabs show tile dimensions in grid units.
+- Per-tile switch to hide missing readings in overlays. Click-through mode hides action buttons.
+- Window overlay: configurable global Windows shortcut, default Ctrl + Shift + #. Only overlay windows are toggled; matching shortcuts toggle multiple overlays together.
+- Tab menu: automatic activation for FPS, pilot, turret, crew, passenger, mining, salvage, scanning and quantum navigation. Enable automatic tab selection per window. Specialised operator modes take priority; unmatched contexts keep the current tab.
+- The reported pause-menu state temporarily hides overlays and passes input through. The current SDK does not expose a mobiGlas-open state; use the shortcut for that.
+- Existing tabs, tiles and profiles are preserved. Documentation and Windows packages include DE/EN/FR READMEs and changelogs.

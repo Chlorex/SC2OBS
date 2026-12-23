@@ -41,6 +41,7 @@ test('real gRPC serialization, auth, SSE, missing values, demo and shutdown', { 
   const base = `http://127.0.0.1:${port}`;
   await until(() => fetch(base + '/health').then(r => r.ok).catch(() => false));
   const page=await fetch(base+'/').then(r=>r.text());
+  assert.equal((await fetch(base+'/overlay-policy.js')).status,200);
   assert.match(page, /SC<span>DDB<\/span>/);assert.match(page,/Cloud Imperium Rights LLC/);
   assert.match(page, /action="https:\/\/www.paypal.com\/donate"/);
   assert.match(page, /name="hosted_button_id" value="UEJWNQLDVGCX2"/);
@@ -55,7 +56,7 @@ test('real gRPC serialization, auth, SSE, missing values, demo and shutdown', { 
     assert.equal(Buffer.from(await asset.arrayBuffer()).subarray(0,4).toString('hex'),signature);
   }
   assert.equal((await fetch(base+'/branding/private.json')).status,404);
-  const catalog=await fetch(base+'/catalog').then(r=>r.json());assert.equal(catalog.fields.length,210);assert.equal(catalog.version,'0.8.2-beta');
+  const catalog=await fetch(base+'/catalog').then(r=>r.json());assert.equal(catalog.fields.length,210);assert.equal(catalog.version,'0.8.3-beta');
   assert.ok(catalog.categories.some(c=>c.id==='contracts'));
   assert.equal((await fetch(base+'/dashboard')).status,200);
   assert.equal((await fetch(base+'/window-options.js')).status,200);

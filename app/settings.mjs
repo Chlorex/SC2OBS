@@ -1,3 +1,4 @@
+import {activationModes,validShortcut} from './public/overlay-policy.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -20,9 +21,10 @@ export function profile(input,existing){
  if(!integer(input.transparency,0,100)||typeof input.history!=='boolean')fail('options');
  if(input.title!=null&&(typeof input.title!=='string'||input.title.length>100))fail('title');
  if(input.action!=null&&(typeof input.action!=='string'||input.action.length>160||!/^[a-zA-Z0-9_.-]*$/.test(input.action)))fail('action');
+ if(input.hideWithoutData!==undefined&&typeof input.hideWithoutData!=='boolean')fail('options');
  if(input.actionOnly&&!input.action)fail('action');
  if(input.action&&!input.actionOnly&&field.action!==input.action)fail('action');
- return {id:existing?.id||crypto.randomUUID(),field:field.id,title:input.title?.trim()||'',theme:input.theme,colors:input.colors.map(s=>s.toUpperCase()),transparency:input.transparency,history:canChart(field)&&input.history,action:input.action||'',actionOnly:input.actionOnly===true};
+ return {id:existing?.id||crypto.randomUUID(),field:field.id,title:input.title?.trim()||'',theme:input.theme,colors:input.colors.map(s=>s.toUpperCase()),transparency:input.transparency,history:canChart(field)&&input.history,action:input.action||'',actionOnly:input.actionOnly===true,...((input.hideWithoutData??existing?.hideWithoutData)!==undefined?{hideWithoutData:input.hideWithoutData??existing.hideWithoutData}:{})};
 }
 const defaultProfile=field=>({field,theme:'rsi',colors:[...themes[0].colors],transparency:50,history:defaultHistory(fieldById.get(field))});
 function normalizeGrid(dashboard){
@@ -58,6 +60,7 @@ export class SettingsStore {
   if(s.dashboardAppearance){const a=s.dashboardAppearance;if(!integer(a.backgroundTransparency,0,100)||typeof a.topmost!=='boolean'||typeof a.clickThrough!=='boolean')fail('appearance');}
   if(s.dashboardAppearance?.transparencyEnabled!==undefined&&typeof s.dashboardAppearance.transparencyEnabled!=='boolean')fail('appearance');
   if(s.dashboardWindowPreferences){if(Object.getPrototypeOf(s.dashboardWindowPreferences)!==Object.prototype||Object.keys(s.dashboardWindowPreferences).length>32)fail('appearance');for(const [key,a]of Object.entries(s.dashboardWindowPreferences))if(!/^window-([1-9]|[12][0-9]|3[0-2])$/.test(key)||!a||!integer(a.backgroundTransparency,0,100)||!['transparencyEnabled','topmost','clickThrough'].every(k=>typeof a[k]==='boolean'))fail('appearance');}
+  for(const a of Object.values(s.dashboardWindowPreferences||{})){if(a.autoTabs!==undefined&&typeof a.autoTabs!=='boolean')fail('appearance');if(a.hotkey!==undefined&&!validShortcut(a.hotkey))fail('hotkey');}
   if([s.profiles,s.defaults,...s.dashboards].some(value=>!value||Object.getPrototypeOf(value)!==Object.prototype))fail('settings');
   if(Object.keys(s.profiles).length>4096||Object.keys(s.defaults).length>catalog.fields.length)fail('capacity');
   for(const [id,p] of Object.entries(s.profiles)){
@@ -68,6 +71,7 @@ export class SettingsStore {
   for(const d of s.dashboards){
   if(!/^[a-f0-9-]{36}$/.test(d.id)||tabs.has(d.id)||tabName(d.name)!==d.name)fail('tab');tabs.add(d.id);
   if(!integer(d.columns,1,10)||!integer(d.rows,1,10)||!Array.isArray(d.tiles)||d.tiles.length>100)fail('grid');
+  if(d.activation!==undefined&&d.activation!==''&&!activationModes.includes(d.activation))fail('activation');
   if(d.gridSize!==undefined&&(!integer(d.gridSize,10,100)||d.gridSize%10))fail('grid');
   if(d.locked!==undefined&&typeof d.locked!=='boolean')fail('grid');
   const slots=new Set();
@@ -89,6 +93,7 @@ export class SettingsStore {
   const tile=()=>d.tiles.find(t=>t.id===input.id)||fail('tile');
   switch(input.op){
    case 'tab-add':if(next.dashboards.length>=32)fail('capacity');next.dashboards.push(dashboard(tabName(input.name)));break;
+   case 'tab-activation':if(input.activation!==''&&!activationModes.includes(input.activation))fail('activation');d.activation=input.activation;break;
    case 'tab-rename':d.name=tabName(input.name);break;
    case 'tab-delete':if(next.dashboards.length===1)fail('last-tab');next.dashboards=next.dashboards.filter(v=>v.id!==d.id);garbageCollect();break;
    case 'tab-duplicate':{
@@ -105,7 +110,7 @@ export class SettingsStore {
     if(a.transparencyEnabled!==undefined&&typeof a.transparencyEnabled!=='boolean')fail('appearance');
     next.dashboardAppearance={backgroundTransparency:a.backgroundTransparency,topmost:a.topmost,clickThrough:a.clickThrough,...(a.transparencyEnabled!==undefined?{transparencyEnabled:a.transparencyEnabled}:{})};break;
    }
-   case 'window-appearance':{const a=input.appearance;if(!/^window-([1-9]|[12][0-9]|3[0-2])$/.test(input.window||'')||!a||!integer(a.backgroundTransparency,0,100)||!['transparencyEnabled','topmost','clickThrough'].every(k=>typeof a[k]==='boolean'))fail('appearance');next.dashboardWindowPreferences||={};next.dashboardWindowPreferences[input.window]={transparencyEnabled:a.transparencyEnabled,backgroundTransparency:a.backgroundTransparency,topmost:a.topmost,clickThrough:a.clickThrough};break;}
+   case 'window-appearance':{const a=input.appearance;if(!/^window-([1-9]|[12][0-9]|3[0-2])$/.test(input.window||'')||!a||!integer(a.backgroundTransparency,0,100)||!['transparencyEnabled','topmost','clickThrough'].every(k=>typeof a[k]==='boolean'))fail('appearance');if(a.autoTabs!==undefined&&typeof a.autoTabs!=='boolean')fail('appearance');if(a.hotkey!==undefined&&!validShortcut(a.hotkey))fail('hotkey');next.dashboardWindowPreferences||={};next.dashboardWindowPreferences[input.window]={transparencyEnabled:a.transparencyEnabled,backgroundTransparency:a.backgroundTransparency,topmost:a.topmost,clickThrough:a.clickThrough,...(a.autoTabs!==undefined?{autoTabs:a.autoTabs}:{}),...(a.hotkey!==undefined?{hotkey:a.hotkey}:{})};break;}
    case 'window-recover':for(const a of Object.values(next.dashboardWindowPreferences||{}))a.clickThrough=false;break;
    case 'layout-grid':if(!integer(input.size,10,100)||input.size%10)fail('grid');d.gridSize=input.size;break;
    case 'tab-lock':if(typeof input.locked!=='boolean')fail('grid');d.locked=input.locked;break;
