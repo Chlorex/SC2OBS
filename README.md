@@ -4,114 +4,110 @@
 
 <img src="assets/scddb-logo.png" alt="SCDDB Logo" width="240">
 
-**Quelltext 0.8.2-beta · Windows 10/11 x64 · externes SDK 5.0.4**
+**0.8.2-beta · Windows 10 ab Version 1903 / Windows 11 x64**
 
 **[www.Projekt1492.de by Chlorex](https://www.Projekt1492.de)**
 
-SCDDB stellt Star-Citizen-Telemetrie als individuelles Dashboard und als frei positionierbare OBS-Browserquellen dar. Die Anwendung läuft lokal und ist unabhängig und inoffiziell. Bis Version 0.5 hieß das Projekt SC2OBS.
+SCDDB macht deine Star-Citizen-Telemetrie zu einem persönlichen Dashboard: Stelle dir die Instrumente zusammen, die du beim Spielen im Blick behalten möchtest – als bedienbare Anzeige auf dem zweiten Monitor, als transparentes Overlay über dem Spiel oder auf einem weiteren Gerät im privaten Netzwerk.
 
-## Download
+Frei anpassbare Kacheln, mehrere Ansichten und unabhängige Dashboard-Fenster bilden den Mittelpunkt der Anwendung. Für Streamer sind die **OBS-Browserquellen ein praktischer Helfer**: Einzelne Instrumente lassen sich zusätzlich im Stream einblenden und passend zur eigenen Szene gestalten.
 
-**[Windows-Release 0.8.2-beta](https://github.com/Chlorex/SCDDB/releases/tag/v0.8.2-beta)**
+SCDDB läuft lokal und ist ein unabhängiges, inoffizielles Projekt.
 
-ZIP vollständig entpacken und **SCDDB.exe** starten. Alle Dateien zusammenlassen. Benötigt .NET Framework 4.8 und Microsoft Edge WebView2 Runtime. Node.js und der SDK-Deskriptor sind eingebettet. Die Anwendung ist nicht digital signiert.
+## Dein Dashboard, deine Instrumente
 
-## Quelltext 0.8.2-beta
+Öffne das Dashboard im Browser oder als eigenes Windows-Anwendungsfenster. Lege benannte Tabs für unterschiedliche Aktivitäten an, etwa Flug, Missionen, Mining oder Salvage, und bestücke sie mit den jeweils verfügbaren Daten.
 
-Der aktuelle Anwendungsquelltext mit Weboberfläche, Dashboard, Sprachdateien, nativen Windows-Fenstern, Tests und Build-Skripten liegt unter [app](app). [Entwicklungs- und Build-Anleitung](docs/entwicklung.md).
+- **Kacheln frei anordnen:** am Pfeilkreuz verschieben, an Rändern und Ecken skalieren und am Punktraster ausrichten. Überlappungen werden verhindert.
+- **Ansichten organisieren:** Tabs anlegen, umbenennen, duplizieren und umordnen. Jedes geöffnete Fenster oder Gerät kann einen anderen Tab anzeigen.
+- **Darstellung anpassen:** Instrument, Titel, Farben, Hintergrundtransparenz und geeignete Verlaufskurven pro Kachel wählen.
+- **Layout schützen:** einzelne Kacheln oder den ganzen Tab sperren. Im gesperrten Tab verschwinden die Rasterpunkte.
+- **Platz nutzen:** Rasterabstand von 10 bis 100 px einstellen; leere Tabs bieten zunächst 4 × 4 Startplätze. Kachelpositionen und Größen passen sich anteilig an die Fenstergröße an.
+- **Einstellungen behalten:** Tabs, Layouts und Instrumentprofile bleiben nach einem Neustart erhalten.
 
-**Cloud-Imperium-Daten sind nicht Bestandteil dieses Repositorys.** SDK, Protobuf-Schemas und Feldkatalog werden separat bereitgestellt. Mit SCDDB_SDK_DIR wird auf das externe SDK verwiesen; der benötigte Katalog wird ausschließlich lokal erzeugt und bleibt von Git ausgeschlossen. Die Instrumentenübersicht innerhalb der laufenden Anwendung bleibt verfügbar.
+Zur Auswahl stehen **210 Instrumente in 16 Kategorien**. Welche Werte tatsächlich verfügbar sind, hängt vom Spielzustand und den aktivierten Telemetrieoptionen ab. Geeignete Einzelmesswerte bieten einen Verlauf über die letzten 60 Sekunden; bei der Herzfrequenz ist er standardmäßig eingeschaltet.
 
-## Live-Einstellungen für OBS
+## Als Overlay über dem Spiel
 
-Instrument auswählen und den festen Quellen-Link einmal als Browserquelle mit **480 × 180** einfügen. Änderungen an Farben, Transparenz und Verlauf werden automatisch übernommen. Auch bereits geladene Quellen müssen dafür nicht neu geladen werden.
+Im Header jedes Dashboards öffnet **Fenster-Overlay** die Einstellungen für genau dieses Fenster:
 
-Jedes Instrument besitzt ein eigenes Standardprofil. Ältere feldbasierte Links folgen diesem Profil, sobald es angelegt wurde. Mehrere alte Links desselben Instruments übernehmen dann dieselbe Darstellung. Für unabhängige Varianten lassen sich Dashboard-Kacheln mit eigenen Profilen anlegen und deren feste OBS-Links kopieren.
+- **Hintergrundtransparenz:** per Schalter aktivieren und anschließend mit dem eingeblendeten Regler von 0 bis 100 % einstellen. Kacheln behalten ihre eigene Darstellung.
+- **Im Vordergrund halten:** das Windows-Dashboard über normalen Anwendungsfenstern anzeigen.
+- **Mausklicks durchreichen:** das Dashboard als passive Anzeige nutzen. Klicks erreichen das darunterliegende Programm, auch unter sichtbaren Kacheln. Header und Bearbeitungsfunktionen werden dabei ausgeblendet.
 
-## Dashboard
+So kannst du gleichzeitig zwei unterschiedliche Fenster verwenden:
 
-Neben dem Verbindungsstatus **Dashboard öffnen** wählen. Eine Abfrage bietet **Im Browser öffnen**, **Als Anwendungsfenster öffnen** und **Abbrechen**.
+1. **Über dem Spiel:** Transparenz, Vordergrund und Durchklicken einschalten.
+2. **Auf dem zweiten Monitor:** ein weiteres Dashboard öffnen und Durchklicken ausgeschaltet lassen. Dort bleiben Menüs, Kacheln und Spielaktionen bedienbar.
 
-- Kacheln hinzufügen und per Rechtsklick konfigurieren, sperren oder entfernen.
-- Kacheln am Pfeilkreuz verschieben und an Rändern skalieren; Überlappungen werden verhindert.
-- Je Tab ein Punktraster mit **10–100 px** Abstand; leere Tabs starten mit **4 × 4** leeren Plätzen.
-- Kachelgrößen passen sich anteilig an Fenster und Vollbild an.
-- Farben, Transparenz, Verlauf, Instrument und eigener Titel pro Kachel.
-- Layout und Quellen-IDs bleiben nach Neustarts erhalten.
-- Dashboard-Fenster schließen beendet den Telemetriedienst nicht.
+Beide Fenster teilen dieselben Tabs und Kacheln, haben aber unabhängige Overlay-Einstellungen und eine eigene Auswahl des aktiven Tabs. Vordergrund und Durchklicken benötigen ein Windows-Anwendungsfenster. Für das Spiel-Overlay Fenster- oder randlosen Fenstermodus verwenden; exklusives Vollbild kann Desktop-Overlays verdecken.
 
-## DE / EN / FR
+Unter **04 / Dashboard** legst du den Transparenz-Standard für Fenster ohne eigene Einstellungen fest. Mit **Dashboard-Fenster wieder bedienbar machen** holst du passive Fenster zur Bearbeitung zurück. Das Hauptfenster erreichst du auch über **Systemtray → Öffnen**.
 
-Die Sprachwahl oben bei der Versionsnummer gilt für Einrichtung, Dashboard, Katalogbezeichnungen, Statuswerte, Zahlenformatierung, Tray und Windows-Dialoge. Spielinhalte, Namen, API-Datenpfade und die separat aufklappbare Originaldokumentation des SDK bleiben unverändert.
+[Anleitung für Spiel-Overlay und zweiten Monitor](docs/dashboard-overlay.md)
 
-## Instrumente und Darstellung
+## Status sehen und passende Spielaktionen auslösen
 
-- **210 Instrumente in 16 Kategorien**, aus allen 179 einfachen bzw. wiederholten Datenpfaden und ergänzenden Zusammenfassungen.
-- Suchfeld, Kategorien, gekennzeichnete Vorschau und feste OBS-Links.
-- Zehn inspirierte Hersteller-/Fraktionspaletten und vier manuell einstellbare Farbrollen.
-- Hintergrundtransparenz 0–100 %, Standard 50 %.
-- 60-Sekunden-Verläufe für geeignete Einzelwerte; Herzfrequenz standardmäßig mit Kurve.
-- Fehlende Live-Werte bleiben im OBS-Overlay unsichtbar.
+Kacheln können einen Sensor mit einer passenden, dokumentierten Spielaktion verbinden. Beispielsweise zeigt **Außenbeleuchtung** den gemeldeten Zustand der Schiffsbeleuchtung und bietet mit **v_lights** einen Button zum Umschalten. Auch eigenständige Aktor-Kacheln sind möglich.
 
-## Fenster und Systemtray
+Dafür im Spiel zusätzlich **Game Telemetry Actions** aktivieren und SCDDB neu verbinden. Die verfügbaren Aktionen werden vom Spiel eingelesen; jede Aktion benötigt einen bewussten Klick. Im passiven Durchklick-Overlay sind diese Buttons nicht bedienbar – im zweiten, interaktiven Dashboard dagegen schon.
 
-Beim Schließen des Hauptfensters: **Beenden**, **Im Tray weiterlaufen**, **Abbrechen**. Im Tray bleiben Telemetrie und OBS-Quellen aktiv. Rechtsklick: **Öffnen**, **Dashboard**, **Spenden**, **Schließen**. Der PayPal-Button verwendet weiterhin die vorgegebene Spenden-ID von Chlorex und öffnet ausschließlich den Standardbrowser.
+[Schritt-für-Schritt: Aktoren und Beleuchtungs-Kachel](docs/dashboard-overlay.md)
 
-## Dokumentation
+## Dashboard auf weiteren Geräten
+
+Nach ausdrücklicher Freigabe unter **02 / LAN / DASHBOARD** lässt sich das Dashboard auch auf einem anderen Gerät im privaten Netzwerk öffnen. SCDDB zeigt den Zugangslink und einen lokal erzeugten QR-Code an.
+
+Geräte mit dem Link können Telemetrie anzeigen, gemeinsame Dashboard-Tabs bearbeiten und freigegebene Spielaktionen auslösen. Die Freigabe ist widerrufbar und endet beim Beenden von SCDDB. Die Übertragung erfolgt unverschlüsselt über HTTP; nur in einem vertrauenswürdigen privaten Netzwerk verwenden und den Zugangslink vertraulich behandeln.
+
+[Netzwerkzugriff einrichten](docs/netzwerk.md)
+
+## Praktischer Helfer für Streamer: OBS-Browserquellen
+
+Zusätzlich zum Dashboard kannst du einzelne Instrumente als frei positionierbare Browserquellen in OBS verwenden. So bringst du beispielsweise Geschwindigkeit, Schilde oder Vitalwerte in deine Stream-Szene.
+
+Instrument auswählen, den festen Quellen-Link kopieren und einmal als OBS-Browserquelle mit **480 × 180** einfügen. Änderungen an Farben, Transparenz und Verlauf werden danach automatisch übernommen – ohne den Link erneut einzufügen.
+
+Dashboard-Kacheln besitzen eigene Instrumentprofile und können ihren festen OBS-Link über das Rechtsklick-Menü bereitstellen. Damit lassen sich auch unabhängige Varianten eines Instruments gestalten. OBS-Quellen bleiben reine Anzeigen; Spielaktionen bedienst du im interaktiven Dashboard.
+
+[OBS-Browserquellen und Verlauf einrichten](docs/overlay.md)
+
+## Download und erster Start
+
+**[Windows-Release 0.8.2-beta herunterladen](https://github.com/Chlorex/SCDDB/releases/tag/v0.8.2-beta)**
+
+1. Eine vorhandene Version vollständig beenden, auch im Systemtray.
+2. Das gesamte ZIP entpacken und **SCDDB.exe** starten. Alle Dateien zusammenlassen.
+3. In Star Citizen unter **Options → Comms, FOIP, VR & Head Tracking** die Option **Game Telemetry** aktivieren und die Passphrase kopieren.
+4. In SCDDB unter **01 / VERBINDUNG zu Star Citizen** verbinden und anschließend **Dashboard öffnen** wählen.
+
+Benötigt werden Windows 10 ab Version 1903 beziehungsweise Windows 11 x64, .NET Framework 4.8 und Microsoft Edge WebView2 Runtime. Node.js und der SDK-Deskriptor sind eingebettet; für das fertige Windows-Paket ist keine separate SDK-Installation nötig. Die Anwendung ist nicht digital signiert.
+
+**DE / EN / FR** steht oben bei der Versionsnummer zur Auswahl. Die zentrale Hersteller-/Fraktionspalette gestaltet die Anwendung; Kacheln können ihre eigenen Paletten oder manuell gewählten Farben verwenden.
+
+Beim Schließen des Hauptfensters kannst du SCDDB beenden oder im Systemtray weiterlaufen lassen. Ein einzelnes Dashboard-Fenster zu schließen beendet den Telemetriedienst nicht.
+
+## Einstellungen, Datenschutz und Quelltext
+
+Einstellungen liegen unter **%LOCALAPPDATA%\\SCDDB**. Diesen Ordner beim Update behalten, damit vorhandene Profile und feste OBS-Links weiterverwendet werden können. Geschützte Passphrasen und Darstellungsdaten aus dem früheren Ordner CitizenHUD werden bei Bedarf übernommen.
+
+Kein Tracking oder Upload von Spielwerten. Verlaufskurven bleiben im Arbeitsspeicher der jeweiligen Ansicht. Support und Datenschutzkontakt: [GitHub Issues](https://github.com/Chlorex/SCDDB/issues). Keine Passphrasen, Verwaltungsschlüssel oder persönlichen Telemetriedaten veröffentlichen.
+
+Der eigene Anwendungsquelltext einschließlich Tests und Build-Skripten liegt unter [app](app). **Cloud-Imperium-SDK-Dateien, Protobuf-Schemas und generierte Katalogdaten sind nicht Bestandteil dieses Repositorys.** Für einen eigenen Build das SDK separat über SCDDB_SDK_DIR bereitstellen. GitHubs „Source code“-Archive sind keine direkt startbare Windows-Anwendung.
+
+[Entwicklungs- und Build-Anleitung](docs/entwicklung.md)
+
+## Weitere Dokumentation
 
 - [Installation und Umstieg](docs/installation.md)
 - [Bedienung](docs/bedienung.md)
-- [Dashboard](docs/dashboard.md)
-- [Live-OBS-Quellen und Verlauf](docs/overlay.md)
-- [Vollständiger Datenkatalog](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/)
+- [Dashboard und Tabs](docs/dashboard.md)
 - [Farbprofile](docs/farben.md)
-- [Architektur](docs/architektur.md)
+- [Offizielle Telemetrie-API](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/)
 - [Prüfstand und Grenzen](docs/pruefstand.md)
-- [Logo und Icon](assets/BRANDING.md)
 - [Änderungsprotokoll](CHANGELOG.md)
-
-Kein Tracking oder Upload von Spielwerten. Einstellungen liegen unter **%LOCALAPPDATA%\SCDDB**. Vorhandene geschützte Passphrasen und Darstellungsdateien aus dem früheren Ordner CitizenHUD werden bei Bedarf übernommen; das bisherige WebView2-Profil kann zur Übernahme lokaler Designer-Präferenzen weiterverwendet werden. Vor dem Update die vorherige Version vollständig beenden.
-
-Der aktuelle Repository-Stand enthält den eigenen Anwendungsquelltext, Tests, Build-Skripte, Dokumentation und Branding. Er enthält keine SDK-Dateien oder generierten CIG-Kataloge. GitHubs „Source code“-Archive enthalten Quelltext und sind keine direkt startbare Windows-Anwendung.
-
-Support und Datenschutzkontakt: [GitHub Issues](https://github.com/Chlorex/SCDDB/issues). Keine Passphrasen, Verwaltungsschlüssel oder persönlichen Telemetriedaten veröffentlichen.
 
 ## Markenhinweis
 
 Star Citizen® ist eine Marke von Cloud Imperium Rights LLC. Spielinterne Namen und Bezeichnungen sind Marken bzw. geschützte Kennzeichen von Cloud Imperium und/oder ihren jeweiligen Rechteinhabern. SCDDB ist ein unabhängiges, inoffizielles Projekt und wird von Cloud Imperium Games / Roberts Space Industries weder unterstützt noch empfohlen. [Offizielle rechtliche Hinweise](https://robertsspaceindustries.com/en/legal).
-
-## Dashboard im Netzwerk
-
-Unter **LAN / DASHBOARD** auf **Netzwerkzugriff erlauben** klicken und die Freigabe bestätigen. Danach den angezeigten Zugangslink öffnen oder den QR-Code mit dem anderen Gerät scannen. Bei mehreren privaten IPv4-Adressen die passende Netzwerkkarte wählen. Standardport: **29421/TCP**; der lokale Zugang auf 29420 bleibt erhalten.
-
-Die Freigabe gilt bis zum Beenden von SCDDB oder bis **Netzwerkzugriff beenden** gewählt wird. Dann werden bestehende Verbindungen getrennt und alte Links ungültig. Beim nächsten Freigeben entsteht ein neuer Link. Es gibt keine automatische Freigabe beim Programmstart.
-
-Geräte mit dem Link dürfen Telemetrie ansehen und das gemeinsame Dashboard bearbeiten. Passphrase, Spielverbindung, Programmende und Start weiterer Anwendungsfenster bleiben lokal. Alle Geräte verwenden denselben Dashboard-Aufbau.
-
-HTTP ist unverschlüsselt. Nur in einem vertrauenswürdigen privaten Netzwerk verwenden und den Zugangslink wie ein Passwort behandeln. Bei einer Windows-Firewall-Abfrage ausschließlich private Netzwerke erlauben. Keine Router-Portfreigabe einrichten. Bei ausbleibender Windows-Abfrage gegebenenfalls SCDDB.Telemetry.exe in der Windows-Firewall für private Netzwerke und TCP 29421 zulassen. Gäste-WLAN/Client-Isolation kann den Zugriff verhindern. Keine automatische Firewall- oder Routeränderung. Unterstützt werden private IPv4-Netze (10/8, 172.16/12, 192.168/16).
-
-Mehrere benannte Dashboard-Tabs mit jeweils 1–10 Zeilen und Spalten, geräteübergreifend verfügbar. Automatische Update-Hinweise beim Start. [Dashboard-Tabs](docs/dashboard.md) · [Update-Prüfung](docs/updates.md)
-## Funktionen seit 0.8.0-rc1
-
-- Freies Kachellayout: Raster mit 10–100 px Punktabstand, Verschieben am Pfeilkreuz, Größenänderung an Rändern und Ecken, Kollisionsschutz und Tab-Sperre. Leere Tabs zeigen 4 × 4 Startplätze. Positionen und Größen passen sich anteilig an andere Fenstergrößen an.
-- Zentrale Hersteller-/Fraktions-Farbwahl neben DE / EN / FR; Kacheln behalten ihre eigenen Farben.
-- 04 / Dashboard: Mehrere Anwendungsfenster erlauben; beim erneuten Öffnen zwischen neuem und vorhandenem Fenster wählen. Alle Fenster teilen dieselben Tabs.
-- Aktor-Kacheln: Die vom Spiel gemeldeten Aktionen sind nach Spielkategorie gruppiert. Passende Sensoren lassen sich per Rechtsklick mit ihrem SDK-Aktor kombinieren. „Nur Aktor anzeigen“ bietet eigenständige Aktionstasten.
-- Game Telemetry Actions muss im Spiel aktiviert sein. Jeder Tastendruck löst genau einen dokumentierten Aufruf aus; keine automatische Aktion aus Telemetrie. OBS-Quellen bleiben reine Anzeigen.
-- Bestehende Quellen-IDs, Farben und Tabs bleiben erhalten; vor der Übernahme wird display-settings.json.pre-0.8-backup angelegt.
-
-Die Integration wurde mit einem gRPC-Testserver und als Windows-Anwendung geprüft. Die praktische Freigabe und Wirkung einzelner Aktionen hängt vom laufenden Spiel und dessen Zustand ab.
-
-## 0.8.2-beta
-
-- Dashboard-Mausbedienung repariert: zusammengesetzte native WebView2-Darstellung statt globaler Farbausblendung.
-- Fenster-Overlay im Header: Hintergrundtransparenz, Vordergrund und Durchklicken unabhängig je Fenster gespeichert.
-- Transparenz als Schalter; Regler nur bei eingeschalteter Option, auch unter 04 / Dashboard.
-- Hauptfenster enthält Standards für neue Fenster und eine Schaltfläche zur Wiederherstellung der Interaktion.
-- Alte globale Durchklick-/Vordergrundwerte wirken nicht mehr auf alle Fenster. Tabs, Profile und OBS-Links bleiben erhalten.
-- Vordergrund mit einem eigenständigen nativen Fenster ohne separaten Hintergrund verwaltet.
-- Windows 10 ab Version 1903 / Windows 11; neue WebView2-WPF-DLL im ZIP enthalten.
-- 31 automatisierte Tests und native Prüfungen, zwei parallele Windows-Dashboards mit echten Mausaktionen geprüft.
-
-[Anleitung für Spiel-Overlay und zweiten Monitor](docs/dashboard-overlay.md)
 
