@@ -7,6 +7,8 @@
 - README allemand, anglais et français réorganisés autour du tableau de bord, des superpositions et des fenêtres multiples ; sources navigateur OBS présentées comme un complément pratique pour les streamers.
 - Anciennes descriptions de grille et résumés en double supprimés ; instructions, prérequis et liens documentaires harmonisés entre les langues.
 
+- README et historiques inclus dans le ZIP Windows actualisés pour correspondre à la documentation GitHub ; fichiers exécutables inchangés.
+
 ## 0.8.2-beta
 
 - Clics du tableau de bord réparés avec une surface WebView2 composée au lieu de la transparence globale par couleur.

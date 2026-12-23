@@ -7,6 +7,8 @@
 - README auf Deutsch, Englisch und Französisch neu gegliedert: Dashboard, Spiel-Overlay und Mehrfenster-Nutzung stehen im Mittelpunkt; OBS-Browserquellen werden als praktischer Helfer für Streamer vorgestellt.
 - Veraltete Rasterangaben und doppelte Funktionsbeschreibungen entfernt; Anleitungen, Systemvoraussetzungen und Dokumentationslinks sprachlich angeglichen.
 
+- Mitgelieferte READMEs und Changelogs im Windows-ZIP mit dem aktuellen GitHub-Stand abgeglichen; Programmdateien bleiben unverändert.
+
 ## 0.8.2-beta
 
 - Dashboard-Mausbedienung repariert: zusammengesetzte native WebView2-Darstellung statt globaler Farbausblendung.
