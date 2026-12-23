@@ -4,7 +4,7 @@
 
 www.Projekt1492.de by Chlorex – https://www.Projekt1492.de
 
-La version actuelle du code source est 0.7.4-beta. Le paquet Windows est [0.7.4-beta](https://github.com/Chlorex/SCDDB/releases/tag/v0.7.4-beta).
+La version actuelle du code source est 0.8.0-rc1. Le paquet Windows est [0.8.0-rc1](https://github.com/Chlorex/SCDDB/releases/tag/v0.8.0-rc1).
 
 Pour ce paquet binaire, extrayez l’intégralité du ZIP et lancez SCDDB.exe. Gardez tous les fichiers ensemble.
 Windows 10/11 x64, .NET Framework 4.8 et Microsoft Edge WebView2 Runtime sont requis.
@@ -26,10 +26,7 @@ instrument partagent donc ce profil.
 
 Tableau de bord : cliquez sur Ouvrir le tableau de bord près de l’état de connexion,
 puis choisissez le navigateur ou une fenêtre d’application. Ajoutez des tuiles ;
-clic droit pour configurer, verrouiller ou supprimer. Glissez les tuiles non
-verrouillées pour les déplacer ou les échanger. La grille de 5 x 5 par défaut
-permet 1 à 10 lignes et colonnes indépendamment par onglet, adaptées à la fenêtre et au
-plein écran. Chaque tuile a son propre profil. Son menu permet de copier un lien
+clic droit pour configurer, verrouiller ou supprimer. Déplacez les tuiles non verrouillées avec la poignée et redimensionnez leurs bords. Chaque onglet utilise une grille de points de 10 à 100 px ; les onglets vides proposent 4 x 4 emplacements. Les tuiles s’adaptent à la fenêtre et au plein écran. Chaque tuile a son propre profil. Son menu permet de copier un lien
 OBS fixe ; les modifications de la tuile sont aussi appliquées à cette source.
 Fermer le tableau de bord seul laisse le service actif.
 
@@ -59,3 +56,7 @@ L’accès est désactivé au démarrage. Il prend fin à la fermeture de SCDDB 
 HTTP n’est pas chiffré. Utilisez uniquement un réseau privé de confiance et protégez le lien comme un mot de passe. Si nécessaire, autorisez SCDDB.Telemetry.exe / TCP 29421 uniquement sur les réseaux privés dans le pare-feu Windows. Aucune règle de pare-feu ou de routeur n’est modifiée automatiquement. Ne configurez aucune redirection de port. L’isolation du Wi-Fi invité peut bloquer l’accès. IPv4 privé uniquement (10/8, 172.16/12, 192.168/16).
 
 Onglets nommés avec grilles indépendantes de 1 à 10 lignes et colonnes, disponibles sur les appareils autorisés. Notification automatique des mises à jour GitHub au démarrage.
+## Nouveautés de la version 0.8.0-rc1
+
+Disposition libre des tuiles avec grille de points de 10 à 100 px, poignées de déplacement et de redimensionnement, prévention des chevauchements et verrouillage des onglets. Les onglets vides proposent 4 × 4 emplacements. La disposition s’adapte à la fenêtre. La palette globale du fabricant ou de la faction s’applique à l’application ; chaque tuile conserve ses propres couleurs. La section 04 autorise plusieurs fenêtres partageant les mêmes onglets. Les actions fournies par le jeu sont regroupées par catégorie. Le clic droit permet d’associer un capteur à son action compatible ou de créer un bouton d’action seul. Activez Game Telemetry Actions dans le jeu. Un clic volontaire envoie une commande ; aucune automatisation liée à la télémétrie. Les paramètres et liens OBS sont conservés avec une sauvegarde pre-0.8. Tests réalisés avec un serveur gRPC et l’interface Windows ; les actions disponibles dépendent du contexte du jeu.
+

@@ -29,7 +29,7 @@ export class NetworkAccess {
    if(paired)res.setHeader('Set-Cookie',`scddb-lan=${this.token}; HttpOnly; SameSite=Lax; Path=/`);
    const authorized=paired||(req.headers.cookie||'').split(';').some(c=>c.trim()===`scddb-lan=${this.token}`);
    if(!authorized){res.writeHead(403,{'Content-Type':'text/plain; charset=utf-8'});return res.end('SCDDB: Open the dashboard using the current QR code / access link.');}
-   if(url.pathname.startsWith('/api/')&&!['/api/ui-session','/api/settings'].includes(url.pathname)){res.writeHead(403);return res.end('Local only');}
+   if(url.pathname.startsWith('/api/')&&!['/api/ui-session','/api/settings','/api/action'].includes(url.pathname)){res.writeHead(403);return res.end('Local only');}
    if(url.pathname==='/'){res.writeHead(303,{Location:'/dashboard'});return res.end();}
    req.scddbLanOrigin=origin;this.handler(req,res);
   });

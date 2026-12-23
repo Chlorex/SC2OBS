@@ -1,5 +1,15 @@
+import {t} from './i18n.js';
+import { themes } from './themes.js';
+function programTheme(settings){
+ if(!document.body.matches('.setup,.dashboard'))return;
+ const theme=themes.find(v=>v.id===settings.globalTheme)||themes[0];
+ for(const [i,key] of ['accent','text','panel','damage'].entries())document.documentElement.style.setProperty('--ui-'+key,theme.colors[i]);
+ let select=document.querySelector('#program-theme');
+ if(!select){select=document.createElement('select');select.id='program-theme';select.setAttribute('aria-label','Design');for(const item of themes)select.add(new Option(item.name,item.id));document.querySelector('.version-language,.dash-actions')?.append(select);select.onchange=()=>document.dispatchEvent(new CustomEvent('programtheme',{detail:select.value}));}
+ for(const option of select.options){const item=themes.find(v=>v.id===option.value);option.textContent=item.name.split(' · ').map(part=>t(part)).join(' · ');}select.value=theme.id;
+}
 export class SettingsClient {
- constructor(){this.value=null;this.listeners=new Set();this.pending=null;this.token=null;this.queue=Promise.resolve();}
+ constructor(){this.value=null;this.listeners=new Set();this.pending=null;this.token=null;this.queue=Promise.resolve();document.addEventListener('programtheme',e=>this.mutate({op:'global-theme',theme:e.detail}).catch(()=>{}));document.addEventListener('languagechange',()=>{if(this.value)programTheme(this.value);});this.onChange(programTheme);}
  onChange(fn){this.listeners.add(fn);return()=>this.listeners.delete(fn);}
  accept(value){if(!this.value||value.revision>=this.value.revision){this.value=value;for(const fn of this.listeners)fn(value);}return this.value;}
  async refresh(){if(this.pending)return this.pending;this.pending=(async()=>{const r=await fetch('/settings');if(!r.ok)throw Error('settings');return this.accept(await r.json());})();try{return await this.pending;}finally{this.pending=null;}}

@@ -1,4 +1,4 @@
-# Farbprofile – 0.7.4-beta
+# Farbprofile – 0.8.0-rc1
 
 **[www.Projekt1492.de by Chlorex](https://www.Projekt1492.de)**
 

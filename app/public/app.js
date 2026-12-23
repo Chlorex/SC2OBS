@@ -75,12 +75,13 @@ $('#connection').addEventListener('submit',async e=>{e.preventDefault();if(await
 $('#donation').addEventListener('submit',e=>{e.preventDefault();if(window.chrome?.webview)window.chrome.webview.postMessage('donate');else window.open('https://www.paypal.com/donate/?hosted_button_id=UEJWNQLDVGCX2','_blank','noopener,noreferrer');});
 $('#open-dashboard').addEventListener('click',()=>$('#dashboard-choice').showModal());
 $('#dashboard-browser').addEventListener('click',()=>{if(window.chrome?.webview)window.chrome.webview.postMessage('dashboard-browser');else window.open('/dashboard','_blank','noopener');$('#dashboard-choice').close();});
+$('#multi-dashboard').addEventListener('change',()=>client.mutate({op:'multi-dashboard',enabled:$('#multi-dashboard').checked}).catch(error));
 $('#dashboard-app').addEventListener('click',async()=>{try{await client.desktop();$('#dashboard-choice').close();}catch(e){$('#dashboard-choice-error').textContent=t('error.'+e.message);}});
 for(const b of document.querySelectorAll('[data-language]'))b.addEventListener('click',()=>client.mutate({op:'language',language:b.dataset.language}).catch(error));
 document.addEventListener('languagechange',()=>{if(!catalog)return;const id=$('#instrument').value;themeOptions();categories();populate(id,false);updateSwatches();$('#status').textContent=t(latest.status||'Nicht verbunden');});
 try{
- await initI18n();catalog=await fetch('/catalog').then(r=>r.json());await client.refresh();setLanguage(client.value.language);translateDOM();themeOptions();$('#theme').value=themes.some(v=>v.id===saved.theme)||saved.theme==='manual'?saved.theme:'rsi';
+ await initI18n();catalog=await fetch('/catalog').then(r=>r.json());await client.refresh();setLanguage(client.value.language);$('#multi-dashboard').checked=!!client.value.multiDashboard;translateDOM();themeOptions();$('#theme').value=themes.some(v=>v.id===saved.theme)||saved.theme==='manual'?saved.theme:'rsi';
  if(Array.isArray(saved.colors)&&saved.colors.length===4&&saved.colors.every(v=>/^#[0-9a-f]{6}$/i.test(v)))colors=[...saved.colors];$('#background-transparency').value=transparency(saved.transparency);
- client.onChange(settings=>{setLanguage(settings.language);window.chrome?.webview?.postMessage('language:'+settings.language);const p=currentProfile();if(p&&!dirty&&JSON.stringify(p)!==appliedProfile)applyControls(p);render();});categories();populate(saved.field||'adaptive.health');updateSwatches();
+ client.onChange(settings=>{$('#multi-dashboard').checked=!!settings.multiDashboard;setLanguage(settings.language);window.chrome?.webview?.postMessage('language:'+settings.language);const p=currentProfile();if(p&&!dirty&&JSON.stringify(p)!==appliedProfile)applyControls(p);render();});categories();populate(saved.field||'adaptive.health');updateSwatches();
  const stream=new EventSource('/events');stream.onmessage=e=>{latest=JSON.parse(e.data);client.observe(latest);$('#status').textContent=t(latest.status);$('#status').classList.toggle('demo',latest.demo);render();};stream.onerror=()=>{$('#status').textContent=t('Begleitprogramm nicht erreichbar');latest={};render();};
 }catch(e){error(e);}

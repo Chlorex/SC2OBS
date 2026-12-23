@@ -125,6 +125,12 @@ const handler = async (req, res) => {
       if(req.headers['x-scddb-ui']!=='1'||(req.headers.origin!==requestOrigin&&req.headers['sec-fetch-site']!=='same-origin'))return json(res,403,{error:'origin'});
       return json(res,200,{token:settingsToken});
     }
+    if (url.pathname === '/api/action') {
+      if(req.method!=='POST'||req.headers['x-settings-token']!==settingsToken||(req.headers.origin&&req.headers.origin!==requestOrigin))return json(res,403,{error:'origin'});
+      const input=await body(req),action=triggerableActions.find(v=>v.actionName===input.actionName);if(!action||!client||demo)return json(res,409,{error:'action-unavailable'});
+      const metadata=new grpc.Metadata();metadata.set('authorization','Bearer '+secret);
+      return client.triggerGameAction({actionName:action.actionName},metadata,{deadline:Date.now()+3000},(err,response)=>{if(err)return json(res,502,{error:'action-failed'});json(res,200,{ok:Number(response.status)===1,status:Number(response.status)});});
+    }
     if (url.pathname === '/api/settings' || url.pathname === '/api/desktop/dashboard') {
       if(req.method!=='POST'||req.headers['x-settings-token']!==settingsToken||(req.headers.origin&&req.headers.origin!==requestOrigin))return json(res,403,{error:'origin'});
       const input=await body(req);
@@ -157,23 +163,11 @@ const handler = async (req, res) => {
       }
       if (url.pathname === '/api/demo') { startDemo(); return json(res, 200, { ok: true }); }
       if (url.pathname === '/api/disconnect') { stopConnection(); status = 'Nicht verbunden'; return json(res, 200, { ok: true }); }
-      if (url.pathname === '/api/action') {
-        const action = triggerableActions.find(v => v.actionName === input.actionName);
-        if (!action) return json(res, 409, { error: 'action-unavailable' });
-        const holdMs = input.holdMs == null ? 0 : Number(input.holdMs);
-        if (!Number.isInteger(holdMs) || holdMs < 0 || holdMs > 10000 || (holdMs > 0 && !action.holdable)) return json(res, 400, { error: 'action-hold' });
-        if (!client || !secret) return json(res, 409, { error: 'not-connected' });
-        const metadata = new grpc.Metadata(); metadata.set('authorization', `Bearer ${secret}`);
-        return client.triggerGameAction({ actionName: action.actionName, ...(holdMs ? { holdMs } : {}) }, metadata, (err, response) => {
-          if (err) return json(res, 502, { error: 'action-failed' });
-          return json(res, 200, { ok: Number(response.status) === 1, status: Number(response.status), message: response.message || '' });
-        });
-      }
       if (url.pathname === '/api/stop') { json(res, 200, { ok: true }); setTimeout(close, 100); return; }
       return json(res, 404, { error: 'Unbekannte Aktion' });
     }
     if (req.method !== 'GET') return json(res, 405, { error: 'GET erforderlich' });
-    const assets = { '/dashboard':['dashboard.html','text/html'], '/network-ui.js':['network-ui.js','text/javascript'], '/update-ui.js':['update-ui.js','text/javascript'], '/dashboard-tabs.js':['dashboard-tabs.js','text/javascript'], '/dashboard.js':['dashboard.js','text/javascript'], '/dashboard.css':['dashboard.css','text/css'], '/instrument.js':['instrument.js','text/javascript'], '/settings-client.js':['settings-client.js','text/javascript'], '/i18n.js':['i18n.js','text/javascript'], '/locales.json':['locales.json','application/json'], '/history.js': ['history.js','text/javascript'], '/': ['index.html', 'text/html'], '/overlay': ['overlay.html', 'text/html'], '/app.js': ['app.js', 'text/javascript'], '/overlay.js': ['overlay.js', 'text/javascript'], '/themes.js': ['themes.js', 'text/javascript'], '/style.css': ['style.css', 'text/css'] };
+    const assets = { '/layout.js':['layout.js','text/javascript'], '/dashboard':['dashboard.html','text/html'], '/network-ui.js':['network-ui.js','text/javascript'], '/update-ui.js':['update-ui.js','text/javascript'], '/dashboard-tabs.js':['dashboard-tabs.js','text/javascript'], '/dashboard.js':['dashboard.js','text/javascript'], '/dashboard.css':['dashboard.css','text/css'], '/instrument.js':['instrument.js','text/javascript'], '/settings-client.js':['settings-client.js','text/javascript'], '/i18n.js':['i18n.js','text/javascript'], '/locales.json':['locales.json','application/json'], '/history.js': ['history.js','text/javascript'], '/': ['index.html', 'text/html'], '/overlay': ['overlay.html', 'text/html'], '/app.js': ['app.js', 'text/javascript'], '/overlay.js': ['overlay.js', 'text/javascript'], '/themes.js': ['themes.js', 'text/javascript'], '/style.css': ['style.css', 'text/css'] };
     for (const [file,mime] of [['paypal-donate.gif','image/gif'],['paypal-donate-en.gif','image/gif'],['paypal-donate-fr.gif','image/gif'],['scddb-icon-128.png','image/png'],['scddb.ico','image/x-icon'],['scddb-icon-192.png','image/png'],['scddb-icon-256.png','image/png'],['scddb-logo.png','image/png']]) assets['/branding/'+file]=['branding/'+file,mime];
     const asset = assets[url.pathname]; if (!asset) return json(res, 404, { error: 'Nicht gefunden' });
     res.writeHead(200, { 'Content-Type': asset[1] + (asset[1].startsWith('image/') ? '' : '; charset=utf-8') });

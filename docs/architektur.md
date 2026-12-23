@@ -1,4 +1,4 @@
-# Architektur – 0.7.4-beta
+# Architektur – 0.8.0-rc1
 
 **www.Projekt1492.de by Chlorex**
 
@@ -6,7 +6,7 @@ SCDDB.exe verwaltet Windows-Fenster und Tray; SCDDB.Telemetry.exe stellt den lok
 
 ## Live-Profile und Dashboard
 
-Darstellungsprofile, Standardzuordnungen, Sprache und Dashboard liegen in einer lokal atomar geschriebenen JSON-Datei. Validierte Einzeloperationen verhindern das Überschreiben paralleler Änderungen. Profile haben feste zufällige IDs. Gesperrte Kacheln können auch über die lokale API nicht verändert oder verschoben werden. Jeder der bis zu 32 Tabs besitzt ein eigenes Raster mit 1–10 Zeilen/Spalten und höchstens 100 Kacheln. Die Auswahl des aktiven Tabs bleibt im jeweiligen Browserfenster; Layout und Reihenfolge werden zentral gespeichert. Einstellungen im Format 1 werden mit Sicherung nach Format 2 übernommen.
+Darstellungsprofile, Standardzuordnungen, Sprache und Dashboard liegen in einer lokal atomar geschriebenen JSON-Datei. Validierte Einzeloperationen verhindern das Überschreiben paralleler Änderungen. Profile haben feste zufällige IDs. Gesperrte Kacheln können auch über die lokale API nicht verändert oder verschoben werden. Jeder der bis zu 32 Tabs besitzt ein freies, relatives Rechtecklayout mit 10–100 px Rasterweite und höchstens 100 Kacheln. Die Auswahl des aktiven Tabs bleibt im jeweiligen Browserfenster; Layout und Reihenfolge werden zentral gespeichert. Einstellungen im Format 1 werden mit Sicherung nach Format 2 übernommen.
 
 Ein Revisionswert im bestehenden SSE-Strom kündigt Änderungen an. Betroffene Seiten laden die bereinigten Darstellungsdaten neu und aktualisieren ihre Renderer ohne Navigation. Dashboard und OBS verwenden denselben Instrument-Renderer. Das Dashboard hat einen gemeinsamen Telemetriestrom für alle Kacheln; es erzeugt keine separaten Spielverbindungen oder Browser-Frames je Kachel.
 
@@ -14,7 +14,7 @@ Ein benutzerspezifischer Windows-Mutex und getrennte Öffnen-/Dashboard-Ereignis
 
 ## Berechtigungen
 
-Verbindungssteuerung, gespeicherte Passphrase und Beenden verlangen weiterhin den pro Start erzeugten Verwaltungsschlüssel. Die direkt aufrufbare Webansicht erhält nach einer Prüfung auf gleichen Ursprung einen separaten, beschränkten Schlüssel ausschließlich für Anzeigeeinstellungen und das Öffnen des Dashboard-Fensters. Dieser Schlüssel erlaubt weder Passphrasenzugriff noch Verbindungssteuerung oder Beenden. Beide Schlüssel fehlen in OBS-Links und Darstellungsdaten. Host-, Origin- und Schema-Prüfungen schützen die lokalen Endpunkte.
+Verbindungssteuerung, gespeicherte Passphrase und Beenden verlangen weiterhin den pro Start erzeugten Verwaltungsschlüssel. Die direkt aufrufbare Webansicht erhält nach einer Prüfung auf gleichen Ursprung einen separaten, beschränkten Schlüssel für Anzeigeeinstellungen, freigegebene Spielaktionen und das Öffnen des Dashboard-Fensters. Dieser Schlüssel erlaubt weder Passphrasenzugriff noch Verbindungssteuerung oder Beenden. Beide Schlüssel fehlen in OBS-Links und Darstellungsdaten. Host-, Origin- und Schema-Prüfungen schützen die lokalen Endpunkte.
 
 ## Lokalisierung
 

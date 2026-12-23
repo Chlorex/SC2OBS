@@ -130,10 +130,15 @@ const derived=[
  ['location.jurisdiction','Rechtsgebiet','location','jurisdiction'],['power.all','Alle Energiesysteme aktiv','ship','allPower'],
 ];
 for(const [id,title,cat,extract,index]of derived)fields.push({id:'derived.'+id,label:title,path:[],category:cat,kind:extract==='allPower'?'bool':extract.includes('Location')||extract==='jurisdiction'?'string':'float',extract,index,unit:extract==='shieldFace'?'%':'',ratio:extract==='shieldFace',precision:0,description:'Aus dokumentierten Telemetriefeldern zusammengefasst.'});
-const output={sdk:'5.0.4',version:'0.7.4-beta',categories,fields};
+const output={sdk:'5.0.4',version:'0.8.0-rc1',categories,fields};
 fs.writeFileSync(path.join(app,'catalog.json'),JSON.stringify(output,null,2));
-const md=['# Verfügbare Instrumente – 0.7.4-beta','','Automatisch aus allen darstellbaren Datenfeldern des SDK 5.0.4 erstellt. Die Verfügbarkeit hängt vom Spielzustand und den aktivierten Telemetrieoptionen ab. Wiederholte Daten werden als beschriftete Listen dargestellt. Debugdaten benötigen „Game Telemetry Debug Info“. Keine Gegnerzahl ist im Schema enthalten.','',`**${fields.length} Instrumente in ${categories.length} Kategorien.**`,''];
+const md=['# Verfügbare Instrumente – 0.8.0-rc1','','Automatisch aus allen darstellbaren Datenfeldern des SDK 5.0.4 erstellt. Die Verfügbarkeit hängt vom Spielzustand und den aktivierten Telemetrieoptionen ab. Wiederholte Daten werden als beschriftete Listen dargestellt. Debugdaten benötigen „Game Telemetry Debug Info“. Keine Gegnerzahl ist im Schema enthalten.','',`**${fields.length} Instrumente in ${categories.length} Kategorien.**`,''];
 md.push('Verlaufskurven sind für quantitative Einzelmesswerte zuschaltbar. Bei Herzfrequenz ist die Kurve standardmäßig aktiv. Zeitraum: letzte 60 Sekunden; ausschließlich im Arbeitsspeicher der Browserquelle.','');
 for(const c of categories){const list=fields.filter(f=>f.category===c.id);if(!list.length)continue;md.push('## '+c.label,'','| Instrument | Datenfeld | Format | Verlauf |','|---|---|---|---|',...list.map(f=>`| ${f.label.replaceAll('|','/')} | \`${f.id}\` | ${f.kind}${f.repeated?' · Liste':''}${f.unit?' · '+f.unit:''} | ${canChart(f)?defaultHistory(f)?'Standard an':'Optional':'–'} |`),'');}
 const generated=path.resolve(app,'../.cache/datenkatalog.md');fs.mkdirSync(path.dirname(generated),{recursive:true});fs.writeFileSync(generated,md.join('\n'));
 console.log(JSON.stringify({instruments:fields.length,categories:categories.length,leaves:fields.filter(f=>!['gauge','availability','adaptive'].includes(f.kind)&&!f.extract).length,descriptions:fields.filter(f=>f.description).length}));
+// Bind only SDK-declared sensor toggles; generated metadata stays outside Git.
+const actionCatalog=JSON.parse(fs.readFileSync(path.join(app,'catalog.json'),'utf8'));
+for(const f of actionCatalog.fields){const entry=byPath.get(f.id);const toggle=entry?.access?.Toggle;if(toggle){f.action=typeof toggle==='string'?toggle:toggle.action;f.actionInvert=typeof toggle==='object'&&!!toggle.invert;}}
+fs.writeFileSync(path.join(app,'catalog.json'),JSON.stringify(actionCatalog,null,2));
+

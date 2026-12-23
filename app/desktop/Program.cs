@@ -17,12 +17,12 @@ using Microsoft.Web.WebView2.WinForms;
 [assembly: AssemblyTitle("SCDDB")]
 [assembly: AssemblyProduct("SCDDB")]
 [assembly: AssemblyCompany("www.Projekt1492.de by Chlorex")]
-[assembly: AssemblyVersion("0.7.4.0")]
-[assembly: AssemblyFileVersion("0.7.4.0")]
+[assembly: AssemblyVersion("0.8.0.0")]
+[assembly: AssemblyFileVersion("0.8.0.0")]
 
 namespace SCDDB {
     internal static class Policy {
-        internal const string Version = "0.7.4-beta";
+        internal const string Version = "0.8.0-rc1";
         internal const string Donation = "https://www.paypal.com/donate/?hosted_button_id=UEJWNQLDVGCX2";
         internal static bool IsLocal(string value, int port) {
             Uri u;
@@ -72,6 +72,7 @@ namespace SCDDB {
         private readonly bool dashboardOnly;
         private bool pendingDashboard;
         private DashboardWindow dashboardWindow;
+        private readonly System.Collections.Generic.List<DashboardWindow> dashboardWindows=new System.Collections.Generic.List<DashboardWindow>();
         private readonly string origin;
         private readonly string dataDir;
         private readonly HttpClient http;
@@ -183,9 +184,9 @@ namespace SCDDB {
         }
 
         private void OpenDashboard(){
-            if(exiting)return;if(!ready){pendingDashboard=true;return;}pendingDashboard=false;
-            if(dashboardWindow!=null&&!dashboardWindow.IsDisposed){dashboardWindow.Show();if(dashboardWindow.WindowState==FormWindowState.Minimized)dashboardWindow.WindowState=FormWindowState.Normal;dashboardWindow.Activate();return;}
-            dashboardWindow=new DashboardWindow(origin+"/dashboard",port,web.CoreWebView2.Environment,Icon);dashboardWindow.LanguageChanged+=UpdateNativeLanguage;dashboardWindow.Show();
+            if(exiting)return;if(!ready){pendingDashboard=true;return;}pendingDashboard=false;dashboardWindows.RemoveAll(w=>w.IsDisposed);if(dashboardWindow==null||dashboardWindow.IsDisposed)dashboardWindow=dashboardWindows.Count>0?dashboardWindows[0]:null;
+            if(dashboardWindow!=null&&!dashboardWindow.IsDisposed){bool multiple=false;try{var settings=new JavaScriptSerializer().Deserialize<System.Collections.Generic.Dictionary<string,object>>(File.ReadAllText(Path.Combine(dataDir,"display-settings.json")));multiple=settings.ContainsKey("multiDashboard")&&(bool)settings["multiDashboard"];}catch{}if(multiple&&MessageBox.Show(this,NativeText.T("Neues Dashboard-Fenster öffnen? Nein öffnet das vorhandene Fenster."),"SCDDB",MessageBoxButtons.YesNo,MessageBoxIcon.Question)==DialogResult.Yes){var extra=new DashboardWindow(origin+"/dashboard",port,web.CoreWebView2.Environment,Icon);extra.LanguageChanged+=UpdateNativeLanguage;dashboardWindows.Add(extra);extra.Show(this);return;}dashboardWindow.Show();if(dashboardWindow.WindowState==FormWindowState.Minimized)dashboardWindow.WindowState=FormWindowState.Normal;dashboardWindow.Activate();return;}
+            dashboardWindow=new DashboardWindow(origin+"/dashboard",port,web.CoreWebView2.Environment,Icon);dashboardWindow.LanguageChanged+=UpdateNativeLanguage;dashboardWindows.Add(dashboardWindow);dashboardWindow.Show(this);
         }
 
         private void UpdateNativeLanguage(){NativeText.Refresh(dataDir);menu.Items[0].Text=NativeText.T("Öffnen");menu.Items[1].Text=NativeText.T("Dashboard");menu.Items[2].Text=NativeText.T("Spenden");menu.Items[3].Text=NativeText.T("Schließen");tray.Text=NativeText.T("SCDDB · Telemetrie für OBS");if(dashboardWindow!=null&&!dashboardWindow.IsDisposed)dashboardWindow.RefreshLanguage();}
@@ -235,7 +236,7 @@ namespace SCDDB {
         private async Task ExitApplication() {
             if(exiting)return;
             exiting=true; monitor.Stop(); menu.Enabled=false;
-            if(dashboardWindow!=null&&!dashboardWindow.IsDisposed)dashboardWindow.Close();
+            foreach(var dashboard in dashboardWindows.ToArray())if(!dashboard.IsDisposed)dashboard.Close();
             try {
                 var current=await GetSession();
                 if(current!=null) {

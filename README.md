@@ -4,7 +4,7 @@
 
 <img src="assets/scddb-logo.png" alt="SCDDB Logo" width="240">
 
-**Quelltext 0.7.4-beta · Windows 10/11 x64 · externes SDK 5.0.4**
+**Quelltext 0.8.0-rc1 · Windows 10/11 x64 · externes SDK 5.0.4**
 
 **[www.Projekt1492.de by Chlorex](https://www.Projekt1492.de)**
 
@@ -12,11 +12,11 @@ SCDDB stellt Star-Citizen-Telemetrie als individuelles Dashboard und als frei po
 
 ## Download
 
-**[Windows-Release 0.7.4-beta](https://github.com/Chlorex/SCDDB/releases/tag/v0.7.4-beta)**
+**[Windows-Release 0.8.0-rc1](https://github.com/Chlorex/SCDDB/releases/tag/v0.8.0-rc1)**
 
 ZIP vollständig entpacken und **SCDDB.exe** starten. Alle Dateien zusammenlassen. Benötigt .NET Framework 4.8 und Microsoft Edge WebView2 Runtime. Node.js und der SDK-Deskriptor sind eingebettet. Die Anwendung ist nicht digital signiert.
 
-## Quelltext 0.7.4-beta
+## Quelltext 0.8.0-rc1
 
 Der aktuelle Anwendungsquelltext mit Weboberfläche, Dashboard, Sprachdateien, nativen Windows-Fenstern, Tests und Build-Skripten liegt unter [app](app). [Entwicklungs- und Build-Anleitung](docs/entwicklung.md).
 
@@ -33,8 +33,8 @@ Jedes Instrument besitzt ein eigenes Standardprofil. Ältere feldbasierte Links 
 Neben dem Verbindungsstatus **Dashboard öffnen** wählen. Eine Abfrage bietet **Im Browser öffnen**, **Als Anwendungsfenster öffnen** und **Abbrechen**.
 
 - Kacheln hinzufügen und per Rechtsklick konfigurieren, sperren oder entfernen.
-- Freie Kacheln per Ziehen verschieben; belegte Plätze werden getauscht.
-- Standardraster **5 × 5**; unabhängig **1–10 Zeilen und Spalten je Tab** einstellbar.
+- Kacheln am Pfeilkreuz verschieben und an Rändern skalieren; Überlappungen werden verhindert.
+- Je Tab ein Punktraster mit **10–100 px** Abstand; leere Tabs starten mit **4 × 4** leeren Plätzen.
 - Kachelgrößen passen sich anteilig an Fenster und Vollbild an.
 - Farben, Transparenz, Verlauf, Instrument und eigener Titel pro Kachel.
 - Layout und Quellen-IDs bleiben nach Neustarts erhalten.
@@ -91,3 +91,14 @@ Geräte mit dem Link dürfen Telemetrie ansehen und das gemeinsame Dashboard bea
 HTTP ist unverschlüsselt. Nur in einem vertrauenswürdigen privaten Netzwerk verwenden und den Zugangslink wie ein Passwort behandeln. Bei einer Windows-Firewall-Abfrage ausschließlich private Netzwerke erlauben. Keine Router-Portfreigabe einrichten. Bei ausbleibender Windows-Abfrage gegebenenfalls SCDDB.Telemetry.exe in der Windows-Firewall für private Netzwerke und TCP 29421 zulassen. Gäste-WLAN/Client-Isolation kann den Zugriff verhindern. Keine automatische Firewall- oder Routeränderung. Unterstützt werden private IPv4-Netze (10/8, 172.16/12, 192.168/16).
 
 Mehrere benannte Dashboard-Tabs mit jeweils 1–10 Zeilen und Spalten, geräteübergreifend verfügbar. Automatische Update-Hinweise beim Start. [Dashboard-Tabs](docs/dashboard.md) · [Update-Prüfung](docs/updates.md)
+## Neu in 0.8.0-rc1
+
+- Freies Kachellayout: Raster mit 10–100 px Punktabstand, Verschieben am Pfeilkreuz, Größenänderung an Rändern und Ecken, Kollisionsschutz und Tab-Sperre. Leere Tabs zeigen 4 × 4 Startplätze. Positionen und Größen passen sich anteilig an andere Fenstergrößen an.
+- Zentrale Hersteller-/Fraktions-Farbwahl neben DE / EN / FR; Kacheln behalten ihre eigenen Farben.
+- 04 / Dashboard: Mehrere Anwendungsfenster erlauben; beim erneuten Öffnen zwischen neuem und vorhandenem Fenster wählen. Alle Fenster teilen dieselben Tabs.
+- Aktor-Kacheln: Die vom Spiel gemeldeten Aktionen sind nach Spielkategorie gruppiert. Passende Sensoren lassen sich per Rechtsklick mit ihrem SDK-Aktor kombinieren. „Nur Aktor anzeigen“ bietet eigenständige Aktionstasten.
+- Game Telemetry Actions muss im Spiel aktiviert sein. Jeder Tastendruck löst genau einen dokumentierten Aufruf aus; keine automatische Aktion aus Telemetrie. OBS-Quellen bleiben reine Anzeigen.
+- Bestehende Quellen-IDs, Farben und Tabs bleiben erhalten; vor der Übernahme wird display-settings.json.pre-0.8-backup angelegt.
+
+Die Integration wurde mit einem gRPC-Testserver und als Windows-Anwendung geprüft. Die praktische Freigabe und Wirkung einzelner Aktionen hängt vom laufenden Spiel und dessen Zustand ab.
+

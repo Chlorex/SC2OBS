@@ -1,4 +1,4 @@
-# Bedienung – 0.7.4-beta
+# Bedienung – 0.8.0-rc1
 
 **[www.Projekt1492.de by Chlorex](https://www.Projekt1492.de)**
 

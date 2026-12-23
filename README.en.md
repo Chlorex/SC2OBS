@@ -4,7 +4,7 @@
 
 www.Projekt1492.de by Chlorex – https://www.Projekt1492.de
 
-The current source version is 0.7.4-beta. The Windows package is [0.7.4-beta](https://github.com/Chlorex/SCDDB/releases/tag/v0.7.4-beta).
+The current source version is 0.8.0-rc1. The Windows package is [0.8.0-rc1](https://github.com/Chlorex/SCDDB/releases/tag/v0.8.0-rc1).
 
 For that binary package, extract the entire ZIP and run SCDDB.exe. Keep all files together.
 Requires Windows 10/11 x64, .NET Framework 4.8 and Microsoft Edge WebView2 Runtime.
@@ -25,8 +25,7 @@ Multiple old sources for the same instrument therefore share that profile.
 
 Dashboard: Click Open dashboard next to connection status, then choose browser
 or application window. Add tiles; right-click to configure, lock or remove.
-Drag unlocked tiles to move or swap them. The 5 x 5 default grid supports
-1–10 rows and columns independently per tab; tiles scale with the window.
+Move unlocked tiles with the cross handle and resize at their edges. Each tab uses a 10–100 px dotted grid; empty tabs start with 4 x 4 slots. Tiles scale with the window.
 Full screen is available. Each tile has an independent profile; its context
 menu can copy a stable OBS link. Changes to the tile update that OBS source.
 Closing the dashboard alone keeps the service running.
@@ -56,3 +55,7 @@ Access is disabled at startup and ends when SCDDB exits or you select **Disable 
 HTTP traffic is unencrypted. Use only a trusted private network and treat the link as a password. Allow SCDDB.Telemetry.exe / TCP 29421 for private networks in Windows Firewall if necessary. No firewall or router rules are changed automatically. Never configure router port forwarding. Guest Wi-Fi isolation may block access. Private IPv4 networks only (10/8, 172.16/12, 192.168/16).
 
 Named dashboard tabs with independent 1–10 row and column grids, shared across paired devices. Automatic GitHub update notifications on startup.
+## New in 0.8.0-rc1
+
+Free tile layout with 10–100 px dotted snapping grid, move and resize handles, collision prevention and tab locking. Empty tabs show 4 × 4 initial slots. Layout scales with the viewport. Global manufacturer/faction theme selection applies to the app and dashboard; tile palettes remain independent. Section 04 enables multiple native dashboard windows sharing the same tabs. Game-provided actions are grouped by category; right-click settings combine matching sensors and actuators or create action-only tiles. Enable Game Telemetry Actions in the game. Each deliberate click sends one command; telemetry never triggers commands automatically. Existing settings and OBS source IDs are preserved with a pre-0.8 backup. Tested with a gRPC fixture and Windows UI; real-game action availability depends on game context.
+

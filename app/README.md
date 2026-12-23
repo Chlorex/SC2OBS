@@ -1,4 +1,4 @@
-# SCDDB application source – 0.7.0-beta
+# SCDDB application source – 0.8.0-rc1
 
 [Project overview](../README.md) · [Development and build instructions](../docs/entwicklung.md)
 
