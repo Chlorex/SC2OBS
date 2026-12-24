@@ -4,7 +4,7 @@
 
 <img src="assets/scddb-logo.png" alt="SCDDB logo" width="240">
 
-**0.8.4-beta · Windows 10 version 1903 or later / Windows 11 x64**
+**0.8.5-beta · Windows 10 version 1903 or later / Windows 11 x64**
 
 <a href="https://www.Projekt1492.de"><img src="assets/projekt1492.jpeg" alt="Projekt1492 Logo" width="32" height="32"> www.Projekt1492.de</a>
 
@@ -76,7 +76,7 @@ Dashboard tiles have their own instrument profiles and can provide their stable 
 
 ## Download and first start
 
-**[Download Windows release 0.8.4-beta](https://github.com/Chlorex/SCDDB/releases/tag/v0.8.4-beta)**
+**[Download Windows release 0.8.5-beta](https://github.com/Chlorex/SCDDB/releases/tag/v0.8.5-beta)**
 
 1. Fully quit any previous version, including its system-tray process.
 2. Extract the entire ZIP and run **SCDDB.exe**. Keep all files together.
@@ -131,3 +131,12 @@ Star Citizen® is a trademark of Cloud Imperium Rights LLC. In-game names and de
 - Fixed unwanted mouse passthrough with click-through disabled: interactive windows retain a practically invisible input surface (alpha 1/255) even at 100 % background transparency. Drag operations end cleanly on focus/capture loss; unchanged native window styles are no longer repeatedly written.
 - Discord link and small linked Projekt1492 logo in SCDDB and the READMEs. Replaced the previous “by” attribution in maintained files; the project logo is bundled locally.
 - Rechecked current SDK schema, events and action API: no transmitted mobiGlas-open state. Menu suppression and the manual shortcut remain available.
+
+## 0.8.5-beta
+
+- “Reactivate overlay” in the system tray and under 04 / Dashboard. Its tooltip explains restoring the fullscreen menu; window-overlay help lists both routes. Manually or actor-hidden windows become visible and interactive again.
+- Successful mobiGlas/Starmap actions triggered through SCDDB toggle configured dashboard overlays. Rejected actions do not. This is session-level coupling to external actions, not a telemetry-reported game state. In-game keys remain unobserved; OBS sources and ordinary interactive dashboards stay visible.
+- Tile full-text search starts at two characters, including mid-word substrings (e.g. “freq” matches German “Herzfrequenz”), data paths, descriptions and action names.
+- Three-way All / Sensors / Actions slider directly below categories. Category/element lists filter together; the old action-only checkbox is removed. Sensors retain compatible optional actions; standalone actions are selected directly.
+- Design directly below the title: automatic / manual. Manufacturer list and custom colours appear only for manual selection. Both frame switches share one row.
+- DE/EN/FR updated. New folder structure and adjusted SDK path preserved; personal settings remain under %LOCALAPPDATA%\SCDDB.

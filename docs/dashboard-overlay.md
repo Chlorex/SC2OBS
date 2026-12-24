@@ -1,4 +1,4 @@
-# Dashboard-Overlay und Beleuchtungs-Kachel – 0.8.4-beta
+# Dashboard-Overlay und Beleuchtungs-Kachel – 0.8.5-beta
 
 [Deutsch](dashboard-overlay.md) · [English](dashboard-overlay.en.md) · [Français](dashboard-overlay.fr.md)
 
@@ -24,7 +24,7 @@ Eine vorhandene Kachel lässt sich über **Rechtsklick → Einstellungen** ergä
 
 ## 04 / Dashboard und Fenster-Overlay
 
-Unter **04 / Dashboard** ist die Hintergrundtransparenz jetzt ein Schalter. Nur wenn er an ist, erscheint der Regler. Dieser Bereich legt den Standard für Fenster ohne eigene Einstellungen fest. Über **Dashboard-Fenster wieder bedienbar machen** werden durchklickbare Anwendungsfenster wieder interaktiv.
+Unter **04 / Dashboard** ist die Hintergrundtransparenz jetzt ein Schalter. Nur wenn er an ist, erscheint der Regler. Dieser Bereich legt den Standard für Fenster ohne eigene Einstellungen fest. Über **Overlay reaktivieren** werden durchklickbare Anwendungsfenster wieder interaktiv.
 
 Im Header jedes Dashboards öffnet **Fenster-Overlay** die Optionen **nur für dieses Fenster**: Transparenz ein/aus und 0–100 %, Vordergrund und Durchklicken. Änderungen mit **Speichern** übernehmen. Neue Fenster ohne eigene Einstellungen starten bedienbar; die frühere globale Durchklick-/Vordergrund-Einstellung wird nicht übernommen.
 
@@ -39,7 +39,7 @@ Beide Fenster teilen dieselben Tabs und Kacheln; die Auswahl des aktiven Tabs un
 
 Im Durchklick-Modus verschwinden Header, Raster und Bearbeitungsanfasser. Mausklicks einschließlich Klicks auf sichtbare Kacheln gehen an das darunterliegende Fenster. Aktor-Kacheln im zweiten, bedienbaren Fenster lassen sich weiterhin bedienen.
 
-Zum Bearbeiten eines passiven Fensters im Hauptfenster **04 / Dashboard → Dashboard-Fenster wieder bedienbar machen** wählen. Alternativ ein vorhandenes Anwendungsfenster über die Öffnen-Abfrage aufrufen; es wird dabei wieder interaktiv. Das Hauptfenster ist über **Systemtray → Öffnen** erreichbar.
+Zum Bearbeiten eines passiven Fensters im Hauptfenster **04 / Dashboard → Overlay reaktivieren** wählen. Alternativ ein vorhandenes Anwendungsfenster über die Öffnen-Abfrage aufrufen; es wird dabei wieder interaktiv. Das Hauptfenster ist über **Systemtray → Öffnen** erreichbar.
 
 Die neue native Darstellung verwendet eine zusammengesetzte WebView2-Oberfläche statt Farbausblendung und separatem Hintergrundfenster. Dadurch bleiben Menüs bei Transparenz bedienbar; Vordergrund und Klickdurchleitung gelten je Fenster. Windows 10 ab Version 1903 beziehungsweise Windows 11, .NET Framework 4.8 und WebView2 Runtime werden benötigt. Star Citizen im Fenster- oder randlosen Fenstermodus nutzen; exklusives Vollbild kann Desktop-Overlays verdecken.
 
@@ -70,3 +70,12 @@ Rechtsklick auf den Tab-Namen → Automatische Aktivierung → Situation auswäh
 [GameFrame](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/gameframe/) · [GameEvent](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/gameevent/) · [VehicleState](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/vehiclestate/)
 
 SDK-Hinweis: `mobiglas` erscheint als Mock-Aktion in einem SDK-Test, nicht als eingehende Zustandsmeldung. Ob das echte Spiel diese Aktion anbietet, zeigt nur seine aktuelle Aktionsliste.
+
+## 0.8.5-beta
+
+- „Overlay reaktivieren“ im Systemtray und unter 04 / Dashboard. Der Mouseover erklärt die Wiederherstellung des Vollbild-Menüs; der Fenster-Overlay-Dialog nennt beide Wege. Auch manuell oder durch Aktoren verborgene Fenster werden wieder sichtbar und bedienbar.
+- Erfolgreiche, über SCDDB ausgelöste mobiGlas-/Starmap-Aktionen schalten die Sichtbarkeit konfigurierter Dashboard-Overlays um. Abgelehnte Aktionen verändern sie nicht. Dies ist eine sitzungsbezogene Kopplung an externe Aktoren, kein ausgelesener Spielzustand. Ingame-Tasten bleiben unbeobachtet; OBS-Quellen und gewöhnliche interaktive Dashboards werden nicht automatisch verborgen.
+- Kachelauswahl mit Volltextsuche ab zwei Zeichen, auch mitten im Wort (z. B. „freq“ → Herzfrequenz), in Datenpfaden, Beschreibungen und Aktornamen.
+- Dreifach-Schieber Alles / Sensoren / Aktoren direkt unter Kategorien. Kategorie- und Elementlisten werden gemeinsam gefiltert; die bisherige Checkbox für reine Aktoren entfällt. Sensoren behalten passende optionale Aktoren, eigenständige Aktoren lassen sich direkt auswählen.
+- Design direkt unter Titel: Automatik / manuelle Auswahl. Herstellerliste und eigene Farben erscheinen nur bei manueller Auswahl. Beide Rahmen-Schalter stehen gemeinsam in einer Zeile.
+- DE/EN/FR aktualisiert. Die neue Ordnerstruktur und die angepasste SDK-Pfadkonfiguration bleiben erhalten; persönliche Einstellungen bleiben unter %LOCALAPPDATA%\SCDDB.

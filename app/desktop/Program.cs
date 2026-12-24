@@ -17,12 +17,12 @@ using Microsoft.Web.WebView2.WinForms;
 [assembly: AssemblyTitle("SCDDB")]
 [assembly: AssemblyProduct("SCDDB")]
 [assembly: AssemblyCompany("www.Projekt1492.de")]
-[assembly: AssemblyVersion("0.8.4.0")]
-[assembly: AssemblyFileVersion("0.8.4.0")]
+[assembly: AssemblyVersion("0.8.5.0")]
+[assembly: AssemblyFileVersion("0.8.5.0")]
 
 namespace SCDDB {
     internal static class Policy {
-        internal const string Version = "0.8.4-beta";
+        internal const string Version = "0.8.5-beta";
         internal const string Donation = "https://www.paypal.com/donate/?hosted_button_id=UEJWNQLDVGCX2";
         internal static bool IsLocal(string value, int port) {
             Uri u;
@@ -102,6 +102,8 @@ namespace SCDDB {
             menu=new ContextMenuStrip();
             menu.Items.Add(NativeText.T("Öffnen"),null,delegate { ShowMain(); });
             menu.Items.Add(NativeText.T("Dashboard"),null,delegate { OpenDashboard(); });
+            var reactivate=menu.Items.Add(NativeText.T("Overlay reaktivieren"),null,async delegate { await ReactivateOverlay(); });
+            reactivate.ToolTipText=NativeText.T("Mit diesem Button wird das Menü des Vollbild-Overlay wieder bedienbar");
             menu.Items.Add(NativeText.T("Spenden"),null,delegate { OpenExternal(Policy.Donation); });
             menu.Items.Add(NativeText.T("Schließen"),null,async delegate { await ExitApplication(); });
             tray=new NotifyIcon { Icon=Icon, Text=NativeText.T("SCDDB · Telemetrie für OBS"), ContextMenuStrip=menu, Visible=true };
@@ -191,7 +193,24 @@ namespace SCDDB {
 
         private DashboardWindow CreateDashboardWindow(){int index=1;while(dashboardWindows.Exists(w=>!w.IsDisposed&&w.WindowKey=="window-"+index))index++;if(index>32)throw new InvalidOperationException("Too many dashboard windows");return new DashboardWindow(origin+"/dashboard",port,web.CoreWebView2.Environment,Icon,"window-"+index);}
 
-        private void UpdateNativeLanguage(){NativeText.Refresh(dataDir);menu.Items[0].Text=NativeText.T("Öffnen");menu.Items[1].Text=NativeText.T("Dashboard");menu.Items[2].Text=NativeText.T("Spenden");menu.Items[3].Text=NativeText.T("Schließen");tray.Text=NativeText.T("SCDDB · Telemetrie für OBS");if(dashboardWindow!=null&&!dashboardWindow.IsDisposed)dashboardWindow.RefreshLanguage();}
+        private async Task ReactivateOverlay(){
+            if(exiting)return;
+            try{
+                using(var request=new HttpRequestMessage(HttpMethod.Post,origin+"/api/ui-session")){
+                    request.Headers.Add("Origin",origin);request.Headers.Add("X-SCDDB-UI","1");
+                    using(var response=await http.SendAsync(request)){
+                        response.EnsureSuccessStatusCode();var session=new JavaScriptSerializer().Deserialize<System.Collections.Generic.Dictionary<string,object>>(await response.Content.ReadAsStringAsync());
+                        using(var restore=new HttpRequestMessage(HttpMethod.Post,origin+"/api/settings")){
+                            restore.Headers.Add("Origin",origin);restore.Headers.Add("X-Settings-Token",(string)session["token"]);restore.Content=new StringContent("{\"op\":\"window-recover\"}",Encoding.UTF8,"application/json");
+                            using(var result=await http.SendAsync(restore))result.EnsureSuccessStatusCode();
+                        }
+                    }
+                }
+            }catch{MessageBox.Show(this,NativeText.T("Overlay-Steuerung nicht erreichbar. Geöffnete Fenster werden lokal reaktiviert."),"SCDDB",MessageBoxButtons.OK,MessageBoxIcon.Information);}
+            var existing=dashboardWindows.FindAll(w=>!w.IsDisposed);if(existing.Count==0){OpenDashboard();return;}foreach(var dashboard in existing)dashboard.PresentInteractive();
+        }
+
+        private void UpdateNativeLanguage(){NativeText.Refresh(dataDir);menu.Items[0].Text=NativeText.T("Öffnen");menu.Items[1].Text=NativeText.T("Dashboard");menu.Items[2].Text=NativeText.T("Overlay reaktivieren");menu.Items[2].ToolTipText=NativeText.T("Mit diesem Button wird das Menü des Vollbild-Overlay wieder bedienbar");menu.Items[3].Text=NativeText.T("Spenden");menu.Items[4].Text=NativeText.T("Schließen");tray.Text=NativeText.T("SCDDB · Telemetrie für OBS");if(dashboardWindow!=null&&!dashboardWindow.IsDisposed)dashboardWindow.RefreshLanguage();}
 
         private void ShowMain() {
             if(exiting)return;

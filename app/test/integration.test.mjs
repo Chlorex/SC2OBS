@@ -17,8 +17,8 @@ const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 async function until(fn, timeout = 6000) { const end = Date.now() + timeout; while (Date.now() < end) { const result = await fn(); if (result) return result; await wait(40); } throw new Error('Timed out'); }
 
 test('real gRPC serialization, auth, SSE, missing values, demo and shutdown', { timeout: 20000 }, async t => {
-  const mock = new grpc.Server(); let stream, requests = 0,actionCalls=0;
-  mock.addService(service, { listTriggerableActions(call,done){done(null,{actions:[{actionName:'v_lights',category:'Vehicle',holdable:false}]});},triggerGameAction(call,done){assert.equal(call.metadata.get('authorization')[0],'Bearer correct');assert.equal(call.request.actionName,'v_lights');actionCalls++;done(null,{status:1});},telemetryStream(call) {
+  const mock = new grpc.Server(); let stream, requests = 0,actionCalls=0,actionStatus=1;
+  mock.addService(service, { listTriggerableActions(call,done){done(null,{actions:[{actionName:'v_lights',category:'Vehicle',holdable:false},{actionName:'mobiglas',category:'player'},{actionName:'mobiglasMap',category:'player'}]});},triggerGameAction(call,done){assert.equal(call.metadata.get('authorization')[0],'Bearer correct');assert.ok(['v_lights','mobiglas','mobiglasMap'].includes(call.request.actionName));actionCalls++;done(null,{status:actionStatus});},telemetryStream(call) {
     requests++;
     if (call.metadata.get('authorization')[0] !== 'Bearer correct') {
       call.emit('error', { code: grpc.status.UNAUTHENTICATED, details: 'Rejected' }); return;
@@ -59,7 +59,7 @@ test('real gRPC serialization, auth, SSE, missing values, demo and shutdown', { 
     assert.equal(Buffer.from(await asset.arrayBuffer()).subarray(0,4).toString('hex'),signature);
   }
   assert.equal((await fetch(base+'/branding/private.json')).status,404);
-  const catalog=await fetch(base+'/catalog').then(r=>r.json());assert.equal(catalog.fields.length,210);assert.equal(catalog.version,'0.8.4-beta');
+  const catalog=await fetch(base+'/catalog').then(r=>r.json());assert.equal(catalog.fields.length,210);assert.equal(catalog.version,'0.8.5-beta');
   assert.ok(catalog.categories.some(c=>c.id==='contracts'));
   assert.equal((await fetch(base+'/dashboard')).status,200);
   assert.equal((await fetch(base+'/window-options.js')).status,200);
@@ -89,6 +89,13 @@ test('real gRPC serialization, auth, SSE, missing values, demo and shutdown', { 
   assert.equal((await fetch(base+'/api/action',{method:'POST',headers:{...actionHeaders,Origin:'https://other.invalid'},body:JSON.stringify({actionName:'v_lights'})})).status,403);
   assert.equal((await fetch(base+'/api/action',{method:'POST',headers:actionHeaders,body:JSON.stringify({actionName:'not_allowed'})})).status,409);
   assert.equal((await fetch(base+'/api/action',{method:'POST',headers:actionHeaders,body:JSON.stringify({actionName:'v_lights'})}).then(r=>r.json())).ok,true);assert.equal(actionCalls,1);
+  await until(()=>latest?.overlayControl!==undefined);
+  const actor=name=>fetch(base+'/api/action',{method:'POST',headers:actionHeaders,body:JSON.stringify({actionName:name})}).then(r=>r.json());
+  assert.equal(latest.overlayControl.hidden,false);
+  await actor('mobiglas');await until(()=>latest.overlayControl.hidden);const actorRevision=latest.overlayControl.revision;
+  actionStatus=3;assert.equal((await actor('mobiglasMap')).ok,false);await wait(150);assert.equal(latest.overlayControl.hidden,true);assert.equal(latest.overlayControl.revision,actorRevision);
+  actionStatus=1;await displayPost({op:'window-recover'});await until(()=>!latest.overlayControl.hidden&&latest.overlayControl.recovery>0);
+  await actor('mobiglasMap');await until(()=>latest.overlayControl.hidden);await actor('mobiglasMap');await until(()=>!latest.overlayControl.hidden);
   await until(() => stream);
   const frame = { header: { sequence: '1' }, game: { state: 3 }, actor: { state: { crewRole: 1, locomotion: 3 }, vitals: { heartRate:72,health: { current: 80, max: 100 } } }, vehicle: { state: { type: 1, name: 'Test', flight: { instruments: { speed: 0 } }, shields: { level: .6 } } } };
   stream.write(frame);

@@ -4,7 +4,7 @@
 
 <img src="assets/scddb-logo.png" alt="SCDDB Logo" width="240">
 
-**0.8.4-beta · Windows 10 ab Version 1903 / Windows 11 x64**
+**0.8.5-beta · Windows 10 ab Version 1903 / Windows 11 x64**
 
 <a href="https://www.Projekt1492.de"><img src="assets/projekt1492.jpeg" alt="Projekt1492 Logo" width="32" height="32"> www.Projekt1492.de</a>
 
@@ -44,7 +44,7 @@ So kannst du gleichzeitig zwei unterschiedliche Fenster verwenden:
 
 Beide Fenster teilen dieselben Tabs und Kacheln, haben aber unabhängige Overlay-Einstellungen und eine eigene Auswahl des aktiven Tabs. Vordergrund und Durchklicken benötigen ein Windows-Anwendungsfenster. Für das Spiel-Overlay Fenster- oder randlosen Fenstermodus verwenden; exklusives Vollbild kann Desktop-Overlays verdecken.
 
-Unter **04 / Dashboard** legst du den Transparenz-Standard für Fenster ohne eigene Einstellungen fest. Mit **Dashboard-Fenster wieder bedienbar machen** holst du passive Fenster zur Bearbeitung zurück. Das Hauptfenster erreichst du auch über **Systemtray → Öffnen**.
+Unter **04 / Dashboard** legst du den Transparenz-Standard für Fenster ohne eigene Einstellungen fest. Mit **Overlay reaktivieren** holst du passive Fenster zur Bearbeitung zurück. Das Hauptfenster erreichst du auch über **Systemtray → Öffnen**.
 
 [Anleitung für Spiel-Overlay und zweiten Monitor](docs/dashboard-overlay.md)
 
@@ -76,7 +76,7 @@ Dashboard-Kacheln besitzen eigene Instrumentprofile und können ihren festen OBS
 
 ## Download und erster Start
 
-**[Windows-Release 0.8.4-beta herunterladen](https://github.com/Chlorex/SCDDB/releases/tag/v0.8.4-beta)**
+**[Windows-Release 0.8.5-beta herunterladen](https://github.com/Chlorex/SCDDB/releases/tag/v0.8.5-beta)**
 
 1. Eine vorhandene Version vollständig beenden, auch im Systemtray.
 2. Das gesamte ZIP entpacken und **SCDDB.exe** starten. Alle Dateien zusammenlassen.
@@ -133,3 +133,12 @@ Discord Test!
 - Mausdurchgriff bei ausgeschaltetem Durchklickmodus korrigiert: Ein interaktives Fenster behält selbst bei 100 % gewählter Hintergrundtransparenz eine praktisch unsichtbare Eingabefläche (Alpha 1/255). Ziehaktionen werden bei Fokus- oder Capture-Verlust sauber beendet; unveränderte native Fensterstile werden nicht laufend neu gesetzt.
 - Discord-Link sowie kleines Projekt1492-Logo mit Website-Link in SCDDB und den READMEs. Alte „by“-Zuordnung in gepflegten Dateien ersetzt; das Projektlogo wird lokal mitgeliefert.
 - mobiGlas erneut in aktuellem SDK-Schema, Ereignissen und Aktionsschnittstelle geprüft: kein übertragener Öffnungszustand vorhanden. Menü-Ausblendung und manuelles Tastenkürzel bleiben verfügbar.
+
+## 0.8.5-beta
+
+- „Overlay reaktivieren“ im Systemtray und unter 04 / Dashboard. Der Mouseover erklärt die Wiederherstellung des Vollbild-Menüs; der Fenster-Overlay-Dialog nennt beide Wege. Auch manuell oder durch Aktoren verborgene Fenster werden wieder sichtbar und bedienbar.
+- Erfolgreiche, über SCDDB ausgelöste mobiGlas-/Starmap-Aktionen schalten die Sichtbarkeit konfigurierter Dashboard-Overlays um. Abgelehnte Aktionen verändern sie nicht. Dies ist eine sitzungsbezogene Kopplung an externe Aktoren, kein ausgelesener Spielzustand. Ingame-Tasten bleiben unbeobachtet; OBS-Quellen und gewöhnliche interaktive Dashboards werden nicht automatisch verborgen.
+- Kachelauswahl mit Volltextsuche ab zwei Zeichen, auch mitten im Wort (z. B. „freq“ → Herzfrequenz), in Datenpfaden, Beschreibungen und Aktornamen.
+- Dreifach-Schieber Alles / Sensoren / Aktoren direkt unter Kategorien. Kategorie- und Elementlisten werden gemeinsam gefiltert; die bisherige Checkbox für reine Aktoren entfällt. Sensoren behalten passende optionale Aktoren, eigenständige Aktoren lassen sich direkt auswählen.
+- Design direkt unter Titel: Automatik / manuelle Auswahl. Herstellerliste und eigene Farben erscheinen nur bei manueller Auswahl. Beide Rahmen-Schalter stehen gemeinsam in einer Zeile.
+- DE/EN/FR aktualisiert. Die neue Ordnerstruktur und die angepasste SDK-Pfadkonfiguration bleiben erhalten; persönliche Einstellungen bleiben unter %LOCALAPPDATA%\SCDDB.

@@ -1,11 +1,7 @@
-# Vérifications 0.8.4-beta
+# Vérification 0.8.5-beta
 
-38 tests applicatifs automatisés couvrent fabricants, couleurs de secours, cadres indépendants tableau de bord/OBS, tailles de police dynamiques, persistance et validation stricte. Vérifications natives : surface de saisie à 100 % de transparence et autorisation limitée du lien Discord.
+41 tests automatisés couvrent paramètres, autorisations, traductions, couleurs des fabricants, cadres, recherche intégrale et filtres combinés catégorie/capteurs/actions. Le test gRPC vérifie les actions mobiGlas/carte stellaire réussies, les actions refusées sans changement de visibilité et la réactivation via l’API des paramètres. Les contrôles natifs compilent WinForms/WPF et vérifient les règles des fenêtres, entrées, liens et raccourcis.
 
-Essai Windows avec profil distinct et serveur gRPC simulé : clic dans l’espace vide, transparence 100 %, premier plan actif, passage des clics désactivé. Compteur de l’application sous-jacente resté à 0. Déplacement et agrandissement d’une tuile possibles ensuite, géométrie enregistrée et texte agrandi. Avec passage des clics, un clic traverse une tuile visible (compteur 1).
+Interface vérifiée avec un profil isolé et un serveur gRPC simulé : « freq » trouve la fréquence cardiaque, le filtre Actions contient uniquement des actions, le style automatique masque la sélection manuelle. Une tuile d’action mobiGlas a été enregistrée. DE/EN/FR ont été ouverts ; la recherche française trouve aussi la fréquence cardiaque. Aucune erreur de console du navigateur. Une action mobiGlas externe réussie a masqué la superposition native au premier plan ; Réactiver la superposition dans la fenêtre principale a restauré fenêtre et menu. Un tableau de bord ordinaire du navigateur est resté visible. L’infobulle allemande correspond au texte demandé.
 
-Navigateur : fabricant Drake signalé appliquant sa palette, tuile manuelle témoin restant cyan. Noms et valeurs adaptés en tenant compte des bordures. Sources OBS 480 × 180 et 960 × 360 : police passant d’environ 51 à 103 px. Cadres tableau de bord/OBS inversés puis enregistrés dans le menu, mise à jour immédiate sans nouveau lien. Logo local ; liens Discord et site présents.
-
-Pas de Star Citizen en cours ni de deux moniteurs physiques. Régression d’entrée vérifiée avec une application de test ; plein écran du jeu et raccourcis globaux lorsque Star Citizen est actif non vérifiés.
-
-mobiGlas : une action simulée mobiglas existe dans crates/sc-telemetry-client/tests/integration.rs. Elle ne prouve ni état ouvert/fermé reçu ni disponibilité dans le jeu. Aucun champ correspondant dans le schéma/les événements actuels. Aucune déduction à partir des touches ou des valeurs absentes.
+Aucun essai dans Star Citizen en cours de jeu. Les actions externes réussies basculent la visibilité pour la session ; il ne s’agit pas d’un état d’ouverture mobiGlas/carte stellaire transmis par le jeu. Les touches en jeu ne sont pas détectées. L’entrée de la zone de notification est implémentée et compilée ; son menu contextuel n’a pas été vérifié séparément à la main.

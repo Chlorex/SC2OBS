@@ -1,4 +1,4 @@
-# Entwicklung – 0.8.4-beta
+# Entwicklung – 0.8.5-beta
 
 Der aktuelle SCDDB-Quelltext steht unter [app](../app). Dieses Repository enthält keine SDK-Dateien, Protobuf-Schemas, CIG-Feldkataloge, erzeugten SDK-Kataloge oder echten Spieltelemetriedaten. Das SDK bleibt außerhalb des Repositorys.
 

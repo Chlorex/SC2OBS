@@ -1,4 +1,4 @@
-# Superposition et tuile d’éclairage du vaisseau – 0.8.4-beta
+# Superposition et tuile d’éclairage du vaisseau – 0.8.5-beta
 
 [Deutsch](dashboard-overlay.md) · [English](dashboard-overlay.en.md) · [Français](dashboard-overlay.fr.md)
 
@@ -68,3 +68,12 @@ Clic droit sur le nom de l’onglet → Activation automatique → choisir une s
 [GameFrame](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/gameframe/) · [GameEvent](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/gameevent/) · [VehicleState](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/vehiclestate/)
 
 SDK : `mobiglas` apparaît comme action simulée dans un test, pas comme notification d’état entrante. Seule la liste d’actions du jeu confirme la disponibilité de cette commande.
+
+## 0.8.5-beta
+
+- « Réactiver la superposition » dans la zone de notification et 04 / Tableau de bord. Infobulle expliquant le rétablissement du menu plein écran ; aide de la fenêtre indiquant les deux chemins. Les fenêtres masquées manuellement ou par une action redeviennent visibles et interactives.
+- Les actions mobiGlas/carte stellaire réussies depuis SCDDB basculent les superpositions configurées. Les actions refusées ne les modifient pas. Couplage de session avec les actions externes, pas un état du jeu lu par télémétrie. Touches dans le jeu non observées ; sources OBS et tableaux de bord ordinaires restent visibles.
+- Recherche dans le texte dès deux caractères, même au milieu d’un mot, dans les chemins de données, descriptions et noms d’actions.
+- Curseur Tout / Capteurs / Actions sous les catégories. Catégories et éléments filtrés ensemble ; ancienne case des actions seules supprimée. Capteurs avec actions compatibles facultatives ; actions seules sélectionnables directement.
+- Style juste sous le titre : automatique / manuel. Fabricants et couleurs personnalisées visibles uniquement en sélection manuelle. Les deux interrupteurs de cadre sur une ligne.
+- DE/EN/FR actualisés. Nouvelle arborescence et chemin SDK conservés ; réglages personnels sous %LOCALAPPDATA%\SCDDB.

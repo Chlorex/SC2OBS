@@ -34,3 +34,9 @@ body.dashboard.native-dashboard{background:transparent}
 .tile-plain .tile-offline{background:transparent;border:0}.tile-plain:not(.action-only) .tile-action{display:none}
 .tile-plain.action-only .tile-action{background:transparent!important;color:var(--text);border:0}
 .dashboard .action-only .tile-action{font-size:min(12cqh,8cqw);overflow-wrap:anywhere;white-space:normal}
+
+.compact-slider{margin:10px 0 12px}.slider-labels{display:flex;gap:4px;align-items:stretch}.dashboard .slider-labels button{flex:1;background:transparent!important;color:var(--ui-text);border-color:transparent;padding:5px 7px;font-size:12px;line-height:1.3}
+.dashboard .slider-labels button[aria-pressed=true]{color:var(--ui-panel);background:var(--ui-accent)!important}.compact-slider input[type=range]{width:100%;margin:1px 0;padding:0;min-height:16px}
+.tile-design{margin-top:13px;border-top:1px solid color-mix(in srgb,var(--ui-accent) 25%,transparent);padding-top:10px}.tile-design h3{margin:0 0 6px;font-size:15px}
+.tile-frame-row{display:flex;align-items:center;gap:12px;flex-wrap:nowrap;margin-top:12px;font-size:12px}.dashboard #tile-dialog .tile-frame-row label{display:flex;align-items:center;gap:6px;margin:0;font-size:12px;white-space:nowrap}.tile-frame-row>span{margin-right:auto}.tile-frame-row .switch input{flex-shrink:0}
+.dashboard.overlay-suppressed{visibility:hidden}.dashboard #tile-dialog .note{font-size:11px;margin:5px 0}

@@ -59,7 +59,7 @@ namespace SCDDB {
     web.CoreWebView2.Settings.AreDevToolsEnabled=false;web.CoreWebView2.Settings.AreDefaultContextMenusEnabled=false;
     web.CoreWebView2.NavigationStarting+=(sender,e)=>{if(e.Uri!="about:blank"&&!Policy.IsLocal(e.Uri,port))e.Cancel=true;};
     web.CoreWebView2.NewWindowRequested+=(sender,e)=>{e.Handled=true;if(e.IsUserInitiated&&Policy.IsExternal(e.Uri))try{Process.Start(new ProcessStartInfo(e.Uri){UseShellExecute=true});}catch{}};
-    web.CoreWebView2.WebMessageReceived+=(sender,e)=>{if(!Policy.IsLocal(e.Source,port)||new Uri(e.Source).AbsolutePath!="/dashboard")return;string value;try{value=e.TryGetWebMessageAsString();}catch{return;}if(value=="overlay-suppress-on")SuppressGame(true);else if(value=="overlay-suppress-off")SuppressGame(false);else if(value=="fullscreen")ToggleFullScreen();else if(value=="language:de"||value=="language:en"||value=="language:fr"){if(LanguageChanged!=null)LanguageChanged();RefreshLanguage();}};
+    web.CoreWebView2.WebMessageReceived+=(sender,e)=>{if(!Policy.IsLocal(e.Source,port)||new Uri(e.Source).AbsolutePath!="/dashboard")return;string value;try{value=e.TryGetWebMessageAsString();}catch{return;}if(value=="window-reactivate")PresentInteractive(false);else if(value=="overlay-suppress-on")SuppressGame(true);else if(value=="overlay-suppress-off")SuppressGame(false);else if(value=="fullscreen")ToggleFullScreen();else if(value=="language:de"||value=="language:en"||value=="language:fr"){if(LanguageChanged!=null)LanguageChanged();RefreshLanguage();}};
     web.CoreWebView2.Navigate(address);
    }catch{if(!IsDisposed){System.Windows.Forms.MessageBox.Show(NativeText.T("Das Dashboard konnte nicht geöffnet werden."),"SCDDB");Close();}}};
    window.Deactivated+=delegate{if(options.Topmost)ApplyNativeStyles();};
@@ -72,7 +72,8 @@ namespace SCDDB {
   internal void Show(System.Windows.Forms.Form owner){Show();}
   internal bool ConfirmAdditionalWindow(){return W.MessageBox.Show(window,NativeText.T("Neues Dashboard-Fenster öffnen? Nein öffnet das vorhandene Fenster."),"SCDDB",W.MessageBoxButton.YesNo,W.MessageBoxImage.Question)==W.MessageBoxResult.Yes;}
   internal void Show(){if(IsDisposed)return;window.ShowActivated=!options.ClickThrough;window.Show();ApplyVisibility();}
-  internal void PresentInteractive(){manuallyHidden=false;gameSuppressed=false;recoveryRequested=true;signature=null;RefreshAppearance();Show();if(window.WindowState==W.WindowState.Minimized)window.WindowState=W.WindowState.Normal;window.Activate();if(web.CoreWebView2!=null)web.CoreWebView2.PostWebMessageAsString("window-recover");}
+  internal void PresentInteractive(){PresentInteractive(true);}
+  private void PresentInteractive(bool notify){manuallyHidden=false;gameSuppressed=false;recoveryRequested=true;signature=null;RefreshAppearance();Show();if(window.WindowState==W.WindowState.Minimized)window.WindowState=W.WindowState.Normal;window.Activate();if(notify&&web.CoreWebView2!=null)web.CoreWebView2.PostWebMessageAsString("window-recover");}
   internal void ToggleOverlay(){manuallyHidden=!manuallyHidden;ApplyVisibility();}
   private void ApplyVisibility(){if(IsDisposed)return;bool hidden=manuallyHidden||gameSuppressed;window.Opacity=hidden?0:1;window.ShowInTaskbar=!hidden;ApplyNativeStyles();}
   private void SuppressGame(bool value){gameSuppressed=value&&(options.Topmost||options.ClickThrough||options.TransparencyEnabled);ApplyVisibility();}

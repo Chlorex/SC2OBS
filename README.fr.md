@@ -4,7 +4,7 @@
 
 <img src="assets/scddb-logo.png" alt="Logo SCDDB" width="240">
 
-**0.8.4-beta · Windows 10 version 1903 ou ultérieure / Windows 11 x64**
+**0.8.5-beta · Windows 10 version 1903 ou ultérieure / Windows 11 x64**
 
 <a href="https://www.Projekt1492.de"><img src="assets/projekt1492.jpeg" alt="Projekt1492 Logo" width="32" height="32"> www.Projekt1492.de</a>
 
@@ -76,7 +76,7 @@ Chaque tuile possède son propre profil d’instrument et peut fournir son lien 
 
 ## Téléchargement et premier démarrage
 
-**[Télécharger la version Windows 0.8.4-beta](https://github.com/Chlorex/SCDDB/releases/tag/v0.8.4-beta)**
+**[Télécharger la version Windows 0.8.5-beta](https://github.com/Chlorex/SCDDB/releases/tag/v0.8.5-beta)**
 
 1. Fermez complètement toute ancienne version, y compris dans la zone de notification.
 2. Extrayez tout le ZIP et lancez **SCDDB.exe**. Gardez tous les fichiers ensemble.
@@ -131,3 +131,12 @@ Star Citizen® est une marque de Cloud Imperium Rights LLC. Les noms et désigna
 - Passage involontaire des clics corrigé : les fenêtres interactives gardent une surface de saisie pratiquement invisible (alpha 1/255), même à 100 % de transparence. Déplacements terminés proprement lors d’une perte de focus/capture ; styles natifs inchangés non réécrits en boucle.
 - Lien Discord et petit logo Projekt1492 lié au site dans SCDDB et les README. Ancienne attribution « by » remplacée dans les fichiers maintenus ; logo inclus localement.
 - Schéma actuel du SDK, événements et API d’actions revérifiés : aucun état d’ouverture de mobiGlas transmis. Masquage par menu et raccourci manuel conservés.
+
+## 0.8.5-beta
+
+- « Réactiver la superposition » dans la zone de notification et 04 / Tableau de bord. Infobulle expliquant le rétablissement du menu plein écran ; aide de la fenêtre indiquant les deux chemins. Les fenêtres masquées manuellement ou par une action redeviennent visibles et interactives.
+- Les actions mobiGlas/carte stellaire réussies depuis SCDDB basculent les superpositions configurées. Les actions refusées ne les modifient pas. Couplage de session avec les actions externes, pas un état du jeu lu par télémétrie. Touches dans le jeu non observées ; sources OBS et tableaux de bord ordinaires restent visibles.
+- Recherche dans le texte dès deux caractères, même au milieu d’un mot, dans les chemins de données, descriptions et noms d’actions.
+- Curseur Tout / Capteurs / Actions sous les catégories. Catégories et éléments filtrés ensemble ; ancienne case des actions seules supprimée. Capteurs avec actions compatibles facultatives ; actions seules sélectionnables directement.
+- Style juste sous le titre : automatique / manuel. Fabricants et couleurs personnalisées visibles uniquement en sélection manuelle. Les deux interrupteurs de cadre sur une ligne.
+- DE/EN/FR actualisés. Nouvelle arborescence et chemin SDK conservés ; réglages personnels sous %LOCALAPPDATA%\SCDDB.
