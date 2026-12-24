@@ -76,7 +76,7 @@ Dashboard-Kacheln besitzen eigene Instrumentprofile und können ihren festen OBS
 
 ## Download und erster Start
 
-**[Windows-Release 0.8.3-beta herunterladen](https://github.com/Chlorex/SCDDB/releases/tag/v0.8.4-beta)**
+**[Windows-Release 0.8.4-beta herunterladen](https://github.com/Chlorex/SCDDB/releases/tag/v0.8.4-beta)**
 
 1. Eine vorhandene Version vollständig beenden, auch im Systemtray.
 2. Das gesamte ZIP entpacken und **SCDDB.exe** starten. Alle Dateien zusammenlassen.

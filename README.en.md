@@ -76,7 +76,7 @@ Dashboard tiles have their own instrument profiles and can provide their stable 
 
 ## Download and first start
 
-**[Download Windows release 0.8.3-beta](https://github.com/Chlorex/SCDDB/releases/tag/v0.8.4-beta)**
+**[Download Windows release 0.8.4-beta](https://github.com/Chlorex/SCDDB/releases/tag/v0.8.4-beta)**
 
 1. Fully quit any previous version, including its system-tray process.
 2. Extract the entire ZIP and run **SCDDB.exe**. Keep all files together.

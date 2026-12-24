@@ -76,7 +76,7 @@ Chaque tuile possède son propre profil d’instrument et peut fournir son lien 
 
 ## Téléchargement et premier démarrage
 
-**[Télécharger la version Windows 0.8.3-beta](https://github.com/Chlorex/SCDDB/releases/tag/v0.8.4-beta)**
+**[Télécharger la version Windows 0.8.4-beta](https://github.com/Chlorex/SCDDB/releases/tag/v0.8.4-beta)**
 
 1. Fermez complètement toute ancienne version, y compris dans la zone de notification.
 2. Extrayez tout le ZIP et lancez **SCDDB.exe**. Gardez tous les fichiers ensemble.
