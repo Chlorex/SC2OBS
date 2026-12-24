@@ -21,10 +21,11 @@ export function profile(input,existing){
  if(!integer(input.transparency,0,100)||typeof input.history!=='boolean')fail('options');
  if(input.title!=null&&(typeof input.title!=='string'||input.title.length>100))fail('title');
  if(input.action!=null&&(typeof input.action!=='string'||input.action.length>160||!/^[a-zA-Z0-9_.-]*$/.test(input.action)))fail('action');
+ for(const key of ['dashboardFrame','obsFrame','manufacturerDesign'])if(input[key]!==undefined&&typeof input[key]!=='boolean')fail('options');
  if(input.hideWithoutData!==undefined&&typeof input.hideWithoutData!=='boolean')fail('options');
  if(input.actionOnly&&!input.action)fail('action');
  if(input.action&&!input.actionOnly&&field.action!==input.action)fail('action');
- return {id:existing?.id||crypto.randomUUID(),field:field.id,title:input.title?.trim()||'',theme:input.theme,colors:input.colors.map(s=>s.toUpperCase()),transparency:input.transparency,history:canChart(field)&&input.history,action:input.action||'',actionOnly:input.actionOnly===true,...((input.hideWithoutData??existing?.hideWithoutData)!==undefined?{hideWithoutData:input.hideWithoutData??existing.hideWithoutData}:{})};
+ return {id:existing?.id||crypto.randomUUID(),field:field.id,title:input.title?.trim()||'',theme:input.theme,colors:input.colors.map(s=>s.toUpperCase()),transparency:input.transparency,history:canChart(field)&&input.history,action:input.action||'',actionOnly:input.actionOnly===true,...Object.fromEntries(['dashboardFrame','obsFrame','manufacturerDesign'].filter(key=>input[key]!==undefined||existing?.[key]!==undefined).map(key=>[key,input[key]??existing[key]])),...((input.hideWithoutData??existing?.hideWithoutData)!==undefined?{hideWithoutData:input.hideWithoutData??existing.hideWithoutData}:{})};
 }
 const defaultProfile=field=>({field,theme:'rsi',colors:[...themes[0].colors],transparency:50,history:defaultHistory(fieldById.get(field))});
 function normalizeGrid(dashboard){

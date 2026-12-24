@@ -4,9 +4,11 @@
 
 <img src="assets/scddb-logo.png" alt="SCDDB Logo" width="240">
 
-**0.8.3-beta · Windows 10 ab Version 1903 / Windows 11 x64**
+**0.8.4-beta · Windows 10 ab Version 1903 / Windows 11 x64**
 
-**[www.Projekt1492.de by Chlorex](https://www.Projekt1492.de)**
+<a href="https://www.Projekt1492.de"><img src="assets/projekt1492.jpeg" alt="Projekt1492 Logo" width="32" height="32"> www.Projekt1492.de</a>
+
+[Discord – Community & Support](http://discord.projekt1492.de/)
 
 SCDDB macht deine Star-Citizen-Telemetrie zu einem persönlichen Dashboard: Stelle dir die Instrumente zusammen, die du beim Spielen im Blick behalten möchtest – als bedienbare Anzeige auf dem zweiten Monitor, als transparentes Overlay über dem Spiel oder auf einem weiteren Gerät im privaten Netzwerk.
 
@@ -74,7 +76,7 @@ Dashboard-Kacheln besitzen eigene Instrumentprofile und können ihren festen OBS
 
 ## Download und erster Start
 
-**[Windows-Release 0.8.3-beta herunterladen](https://github.com/Chlorex/SCDDB/releases/tag/v0.8.3-beta)**
+**[Windows-Release 0.8.3-beta herunterladen](https://github.com/Chlorex/SCDDB/releases/tag/v0.8.4-beta)**
 
 1. Eine vorhandene Version vollständig beenden, auch im Systemtray.
 2. Das gesamte ZIP entpacken und **SCDDB.exe** starten. Alle Dateien zusammenlassen.
@@ -122,3 +124,12 @@ Star Citizen® ist eine Marke von Cloud Imperium Rights LLC. Spielinterne Namen 
 Discord Test!
 - Beim gemeldeten Pausenmenü wird das Overlay vorübergehend unsichtbar und lässt Eingaben durch. Der aktuelle SDK-Stand liefert keinen mobiGlas-Öffnungszustand; dafür die Tastenkombination verwenden.
 - Bestehende Tabs, Kacheln und Profile bleiben erhalten. Dokumentation und Windows-Paket enthalten README und Changelog in DE/EN/FR.
+
+## 0.8.4-beta
+
+- Kachelmenü: „Rahmen anzeigen“ getrennt für Dashboard/Overlay und OBS. Ausgeschaltet werden Hintergrund, Umrandung, Balken und Verlauf ausgeblendet; Name und Wert bleiben sichtbar. Bestehende Quellen behalten ihren Link.
+- „Hersteller-Design verwenden“ nutzt das inspirierte Farbprofil des aktuell gemeldeten Fahrzeugherstellers. Bei fehlendem oder unbekanntem Hersteller gilt die eigene Farbauswahl. Unterstützt: RSI, Drake, Aegis, Anvil, Origin, MISC, Crusader und ARGO.
+- Schrift und Kachelinhalt skalieren mit Größe und Textlänge, auch bei veränderten OBS-Quellabmessungen. Die frühere maximale Schriftgröße entfällt.
+- Mausdurchgriff bei ausgeschaltetem Durchklickmodus korrigiert: Ein interaktives Fenster behält selbst bei 100 % gewählter Hintergrundtransparenz eine praktisch unsichtbare Eingabefläche (Alpha 1/255). Ziehaktionen werden bei Fokus- oder Capture-Verlust sauber beendet; unveränderte native Fensterstile werden nicht laufend neu gesetzt.
+- Discord-Link sowie kleines Projekt1492-Logo mit Website-Link in SCDDB und den READMEs. Alte „by“-Zuordnung in gepflegten Dateien ersetzt; das Projektlogo wird lokal mitgeliefert.
+- mobiGlas erneut in aktuellem SDK-Schema, Ereignissen und Aktionsschnittstelle geprüft: kein übertragener Öffnungszustand vorhanden. Menü-Ausblendung und manuelles Tastenkürzel bleiben verfügbar.

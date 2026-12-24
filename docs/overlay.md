@@ -1,6 +1,6 @@
-# Live-OBS-Quellen – 0.8.3-beta
+# Live-OBS-Quellen – 0.8.4-beta
 
-**www.Projekt1492.de by Chlorex**
+<a href="https://www.Projekt1492.de"><img src="../assets/projekt1492.jpeg" alt="Projekt1492 Logo" width="32" height="32"> www.Projekt1492.de</a>
 
 Jedes Instrument ist eine eigenständige OBS-Browserquelle mit **480 × 180**. Titel und Messwerte sind zentriert; Projektzeile und SC/LIVE-Kennung sind entfernt. Demo- und Vorschauwerte bleiben gekennzeichnet.
 

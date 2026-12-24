@@ -35,3 +35,15 @@ body.setup,body.dashboard{background:var(--ui-panel);color:var(--ui-text)}
 .dashboard .tile-menu button{background:transparent!important;color:var(--ui-text)}
 .switch input{appearance:none;width:42px;height:24px;border-radius:20px;position:relative;padding:0;cursor:pointer}.switch input::after{content:'';position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--ui-text);transition:transform .15s}.switch input:checked{background:var(--ui-accent)}.switch input:checked::after{transform:translateX(18px);background:var(--ui-panel)}
 
+
+/* Fit every reading to its available box; OBS source dimensions are flexible. */
+body.overlay{height:100dvh;width:100vw}
+.overlay>.instrument{width:calc(100vw - 20px);height:calc(100dvh - 20px)}
+.instrument{overflow:hidden}.instrument .hud-top{min-height:0;flex-shrink:0;line-height:1.2}
+.instrument .instrument-label{max-width:100%;white-space:nowrap;overflow:visible;text-overflow:clip;line-height:1.2}
+.instrument .reading{min-height:0;flex-shrink:0;line-height:1.05}
+.instrument .instrument-value,.instrument .instrument-value.long,.instrument .instrument-value.medium{display:block;white-space:nowrap;overflow:visible;text-overflow:clip;-webkit-line-clamp:unset;line-height:1.05;font-weight:500}
+.instrument .instrument-unit{line-height:1.05}.instrument .history{max-height:none}
+.instrument.frameless,.tile-offline.frameless{background:transparent!important;border:0!important;clip-path:none;box-shadow:none;text-shadow:none}
+.instrument.frameless .meter,.instrument.frameless .history,.instrument.frameless .demo-label{display:none!important}
+.project-community,.project-link{display:flex;align-items:center;gap:12px}.project-community{flex-wrap:wrap;gap:18px}.project-link img{width:32px;height:32px;object-fit:contain;border-radius:4px}

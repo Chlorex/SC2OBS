@@ -1,4 +1,4 @@
-# Dashboard-Overlay und Beleuchtungs-Kachel – 0.8.3-beta
+# Dashboard-Overlay und Beleuchtungs-Kachel – 0.8.4-beta
 
 [Deutsch](dashboard-overlay.md) · [English](dashboard-overlay.en.md) · [Français](dashboard-overlay.fr.md)
 
@@ -57,3 +57,16 @@ Die neue native Darstellung verwendet eine zusammengesetzte WebView2-Oberfläche
 - Bestehende Tabs, Kacheln und Profile bleiben erhalten. Dokumentation und Windows-Paket enthalten README und Changelog in DE/EN/FR.
 
 Rechtsklick auf den Tab-Namen → Automatische Aktivierung → Situation auswählen. Unter Fenster-Overlay die Automatische Tab-Auswahl einschalten. Bei mehreren Tabs mit derselben Situation wird der erste Tab verwendet. Im Tastenkombinationsfeld die gewünschte Kombination drücken (Strg oder Alt erforderlich) und speichern. Leere Kacheln werden nur in als Overlay eingerichteten Fenstern versteckt; im bedienbaren Dashboard bleiben sie einstellbar. Reine Aktor-Kacheln besitzen keinen Sensor und werden nicht als fehlende Messwerte gewertet.
+
+## 0.8.4-beta
+
+- Kachelmenü: „Rahmen anzeigen“ getrennt für Dashboard/Overlay und OBS. Ausgeschaltet werden Hintergrund, Umrandung, Balken und Verlauf ausgeblendet; Name und Wert bleiben sichtbar. Bestehende Quellen behalten ihren Link.
+- „Hersteller-Design verwenden“ nutzt das inspirierte Farbprofil des aktuell gemeldeten Fahrzeugherstellers. Bei fehlendem oder unbekanntem Hersteller gilt die eigene Farbauswahl. Unterstützt: RSI, Drake, Aegis, Anvil, Origin, MISC, Crusader und ARGO.
+- Schrift und Kachelinhalt skalieren mit Größe und Textlänge, auch bei veränderten OBS-Quellabmessungen. Die frühere maximale Schriftgröße entfällt.
+- Mausdurchgriff bei ausgeschaltetem Durchklickmodus korrigiert: Ein interaktives Fenster behält selbst bei 100 % gewählter Hintergrundtransparenz eine praktisch unsichtbare Eingabefläche (Alpha 1/255). Ziehaktionen werden bei Fokus- oder Capture-Verlust sauber beendet; unveränderte native Fensterstile werden nicht laufend neu gesetzt.
+- Discord-Link sowie kleines Projekt1492-Logo mit Website-Link in SCDDB und den READMEs. Alte „by“-Zuordnung in gepflegten Dateien ersetzt; das Projektlogo wird lokal mitgeliefert.
+- mobiGlas erneut in aktuellem SDK-Schema, Ereignissen und Aktionsschnittstelle geprüft: kein übertragener Öffnungszustand vorhanden. Menü-Ausblendung und manuelles Tastenkürzel bleiben verfügbar.
+
+[GameFrame](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/gameframe/) · [GameEvent](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/gameevent/) · [VehicleState](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/vehiclestate/)
+
+SDK-Hinweis: `mobiglas` erscheint als Mock-Aktion in einem SDK-Test, nicht als eingehende Zustandsmeldung. Ob das echte Spiel diese Aktion anbietet, zeigt nur seine aktuelle Aktionsliste.

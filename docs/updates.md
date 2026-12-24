@@ -1,4 +1,4 @@
-# Update-Prüfung – 0.8.3-beta
+# Update-Prüfung – 0.8.4-beta
 
 SCDDB fragt einmal je Programmstart die öffentliche GitHub-Releases-API für Chlorex/SCDDB ab. Beta-Versionen erhalten auch neuere Vorabversionen; stabile Versionen berücksichtigen nur stabile Releases. Entwürfe und ungültige Versionsnummern werden ignoriert. Verglichen wird nach semantischer Versionsreihenfolge, nicht nach lexikografischer Sortierung oder Uploaddatum.
 

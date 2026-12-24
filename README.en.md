@@ -4,9 +4,11 @@
 
 <img src="assets/scddb-logo.png" alt="SCDDB logo" width="240">
 
-**0.8.3-beta · Windows 10 version 1903 or later / Windows 11 x64**
+**0.8.4-beta · Windows 10 version 1903 or later / Windows 11 x64**
 
-**[www.Projekt1492.de by Chlorex](https://www.Projekt1492.de)**
+<a href="https://www.Projekt1492.de"><img src="assets/projekt1492.jpeg" alt="Projekt1492 Logo" width="32" height="32"> www.Projekt1492.de</a>
+
+[Discord – community & support](http://discord.projekt1492.de/)
 
 SCDDB turns your Star Citizen telemetry into a personal dashboard. Choose the instruments you want to keep in view while playing: on a second monitor, as a transparent overlay above the game, or on another device on your private network.
 
@@ -74,7 +76,7 @@ Dashboard tiles have their own instrument profiles and can provide their stable 
 
 ## Download and first start
 
-**[Download Windows release 0.8.3-beta](https://github.com/Chlorex/SCDDB/releases/tag/v0.8.3-beta)**
+**[Download Windows release 0.8.3-beta](https://github.com/Chlorex/SCDDB/releases/tag/v0.8.4-beta)**
 
 1. Fully quit any previous version, including its system-tray process.
 2. Extract the entire ZIP and run **SCDDB.exe**. Keep all files together.
@@ -120,3 +122,12 @@ Star Citizen® is a trademark of Cloud Imperium Rights LLC. In-game names and de
 - Tab menu: automatic activation for FPS, pilot, turret, crew, passenger, mining, salvage, scanning and quantum navigation. Enable automatic tab selection per window. Specialised operator modes take priority; unmatched contexts keep the current tab.
 - The reported pause-menu state temporarily hides overlays and passes input through. The current SDK does not expose a mobiGlas-open state; use the shortcut for that.
 - Existing tabs, tiles and profiles are preserved. Documentation and Windows packages include DE/EN/FR READMEs and changelogs.
+
+## 0.8.4-beta
+
+- Tile settings: independent “Show frame” switches for dashboard/overlay and OBS. Turning a frame off removes the background, border, meter and history, leaving the name and value. Existing source URLs remain valid.
+- “Use manufacturer design” selects the inspired palette of the currently reported vehicle manufacturer. Missing or unknown manufacturers retain the chosen fallback colours. Supported: RSI, Drake, Aegis, Anvil, Origin, MISC, Crusader and ARGO.
+- Text and tile contents scale with dimensions and text length, including resized OBS sources; removed the former fixed font-size cap.
+- Fixed unwanted mouse passthrough with click-through disabled: interactive windows retain a practically invisible input surface (alpha 1/255) even at 100 % background transparency. Drag operations end cleanly on focus/capture loss; unchanged native window styles are no longer repeatedly written.
+- Discord link and small linked Projekt1492 logo in SCDDB and the READMEs. Replaced the previous “by” attribution in maintained files; the project logo is bundled locally.
+- Rechecked current SDK schema, events and action API: no transmitted mobiGlas-open state. Menu suppression and the manual shortcut remain available.

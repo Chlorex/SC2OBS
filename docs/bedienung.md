@@ -1,6 +1,6 @@
-# Bedienung – 0.8.3-beta
+# Bedienung – 0.8.4-beta
 
-**[www.Projekt1492.de by Chlorex](https://www.Projekt1492.de)**
+<a href="https://www.Projekt1492.de"><img src="../assets/projekt1492.jpeg" alt="Projekt1492 Logo" width="32" height="32"> www.Projekt1492.de</a>
 
 ## Daten auswählen
 

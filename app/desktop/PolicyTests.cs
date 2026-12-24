@@ -3,6 +3,8 @@ namespace SCDDB {
     internal static class DesktopTests {
         private static void Check(bool condition) { if(!condition)throw new Exception("Desktop policy regression"); }
         private static int Main() {
+            var transparent=new DashboardAppearance{TransparencyEnabled=true,Transparency=100,Topmost=true,ClickThrough=false};Check(DashboardAppearance.SurfaceAlpha(transparent)==1);transparent.ClickThrough=true;Check(DashboardAppearance.SurfaceAlpha(transparent)==0);transparent.Transparency=50;Check(DashboardAppearance.SurfaceAlpha(transparent)==128);
+            Check(Policy.IsExternal("http://discord.projekt1492.de/"));Check(Policy.IsExternal("https://discord.projekt1492.de/"));Check(!Policy.IsExternal("http://discord.projekt1492.de.evil.example/"));Check(!Policy.IsExternal("http://github.com/"));
             uint modifiers,key;
             Check(OverlayHotkeys.Parse("Ctrl+Shift+#",out modifiers,out key)&&modifiers==6&&key>0);
             Check(OverlayHotkeys.Parse("Ctrl+Alt+F9",out modifiers,out key)&&modifiers==3&&key==120);

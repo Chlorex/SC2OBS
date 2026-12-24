@@ -85,7 +85,9 @@ namespace SCDDB {
    var root=new JavaScriptSerializer().Deserialize<Dictionary<string,object>>(text);options=DashboardAppearance.ReadWindow(root,WindowKey);
    if(recoveryRequested){if(!options.ClickThrough)recoveryRequested=false;options.ClickThrough=false;}
    object raw;var panel=DashboardAppearance.Panel(root!=null&&root.TryGetValue("globalTheme",out raw)?raw as string:null);
-   byte alpha=(byte)Math.Round((100-(options.TransparencyEnabled?options.Transparency:0))*255.0/100);
+   // Alpha-zero pixels of layered windows pass input through even without
+   // WS_EX_TRANSPARENT. Keep a 1/255 input surface in interactive windows.
+   byte alpha=DashboardAppearance.SurfaceAlpha(options);
    window.Background=new M.SolidColorBrush(M.Color.FromArgb(alpha,panel.R,panel.G,panel.B));
    chromeRow.Height=new W.GridLength(fullScreen||options.ClickThrough?0:30);
    window.Topmost=options.Topmost;window.ShowActivated=!options.ClickThrough;web.IsHitTestVisible=!options.ClickThrough;
@@ -94,7 +96,7 @@ namespace SCDDB {
    if(wanted==null){manuallyHidden=false;gameSuppressed=false;}
    signature=text;ApplyVisibility();
   }catch(IOException){}catch(ArgumentException){}catch(InvalidOperationException){}}
-  private void ApplyNativeStyles(){var handle=new I.WindowInteropHelper(window).Handle;if(handle==IntPtr.Zero)return;long style=GetWindowLongPtr(handle,-20).ToInt64();style&=~(0x20L|0x08000000L);if(options.ClickThrough||manuallyHidden||gameSuppressed)style|=0x20L|0x08000000L;SetWindowLongPtr(handle,-20,new IntPtr(style));SetWindowPos(handle,new IntPtr(options.Topmost?-1:-2),0,0,0,0,0x0013);}
+  private void ApplyNativeStyles(){var handle=new I.WindowInteropHelper(window).Handle;if(handle==IntPtr.Zero)return;long previous=GetWindowLongPtr(handle,-20).ToInt64(),style=previous&~(0x20L|0x08000000L);if(options.ClickThrough||manuallyHidden||gameSuppressed)style|=0x20L|0x08000000L;if(style!=previous)SetWindowLongPtr(handle,-20,new IntPtr(style));if(((previous&8)!=0)!=options.Topmost)SetWindowPos(handle,new IntPtr(options.Topmost?-1:-2),0,0,0,0,0x0013);}
   private IntPtr Hook(IntPtr h,int message,IntPtr w,IntPtr l,ref bool handled){
    if(message==0x0084&&!options.ClickThrough&&!fullScreen&&window.WindowState==W.WindowState.Normal){long value=l.ToInt64();var point=window.PointFromScreen(new W.Point((short)(value&0xffff),(short)((value>>16)&0xffff)));bool left=point.X<6,right=point.X>window.ActualWidth-6,top=point.Y<6,bottom=point.Y>window.ActualHeight-6;int hit=top?(left?13:right?14:12):bottom?(left?16:right?17:15):left?10:right?11:0;if(hit!=0){handled=true;return new IntPtr(hit);}}
    return IntPtr.Zero;
@@ -102,6 +104,7 @@ namespace SCDDB {
   private void ToggleFullScreen(){if(!fullScreen){previousBounds=new W.Rect(window.Left,window.Top,window.Width,window.Height);previousState=window.WindowState;window.WindowState=W.WindowState.Normal;window.WindowState=W.WindowState.Maximized;fullScreen=true;}else{window.WindowState=W.WindowState.Normal;window.Left=previousBounds.Left;window.Top=previousBounds.Top;window.Width=previousBounds.Width;window.Height=previousBounds.Height;window.WindowState=previousState;fullScreen=false;}chromeRow.Height=new W.GridLength(fullScreen||options.ClickThrough?0:30);web.CoreWebView2.PostWebMessageAsString(fullScreen?"fullscreen-on":"fullscreen-off");}
  }
  internal sealed class DashboardAppearance {
+  internal static byte SurfaceAlpha(DashboardAppearance a){int alpha=(int)Math.Round((100-(a.TransparencyEnabled?a.Transparency:0))*255.0/100);return (byte)Math.Max(a.ClickThrough?0:1,Math.Min(255,alpha));}
   internal static string ReadText(string file){using(var input=new FileStream(file,FileMode.Open,FileAccess.Read,FileShare.ReadWrite|FileShare.Delete))using(var reader=new StreamReader(input))return reader.ReadToEnd();}
   internal int Transparency;internal bool TransparencyEnabled,Topmost,ClickThrough;internal string Hotkey="Ctrl+Shift+#";
   internal static DashboardAppearance From(Dictionary<string,object> values){var result=new DashboardAppearance();object raw;if(values==null)return result;if(values.TryGetValue("backgroundTransparency",out raw)&&raw is int)result.Transparency=Math.Max(0,Math.Min(100,(int)raw));result.TransparencyEnabled=values.TryGetValue("transparencyEnabled",out raw)&&raw is bool?(bool)raw:result.Transparency>0;if(values.TryGetValue("topmost",out raw)&&raw is bool)result.Topmost=(bool)raw;if(values.TryGetValue("clickThrough",out raw)&&raw is bool)result.ClickThrough=(bool)raw;if(values.TryGetValue("hotkey",out raw)&&raw is string)result.Hotkey=(string)raw;return result;}

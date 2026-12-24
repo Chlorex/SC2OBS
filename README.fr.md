@@ -4,9 +4,11 @@
 
 <img src="assets/scddb-logo.png" alt="Logo SCDDB" width="240">
 
-**0.8.3-beta · Windows 10 version 1903 ou ultérieure / Windows 11 x64**
+**0.8.4-beta · Windows 10 version 1903 ou ultérieure / Windows 11 x64**
 
-**[www.Projekt1492.de by Chlorex](https://www.Projekt1492.de)**
+<a href="https://www.Projekt1492.de"><img src="assets/projekt1492.jpeg" alt="Projekt1492 Logo" width="32" height="32"> www.Projekt1492.de</a>
+
+[Discord – communauté et assistance](http://discord.projekt1492.de/)
 
 SCDDB transforme votre télémétrie Star Citizen en tableau de bord personnel. Composez l’affichage des instruments que vous souhaitez garder à l’œil en jouant : sur un second écran, en superposition transparente au-dessus du jeu ou sur un autre appareil de votre réseau privé.
 
@@ -74,7 +76,7 @@ Chaque tuile possède son propre profil d’instrument et peut fournir son lien 
 
 ## Téléchargement et premier démarrage
 
-**[Télécharger la version Windows 0.8.3-beta](https://github.com/Chlorex/SCDDB/releases/tag/v0.8.3-beta)**
+**[Télécharger la version Windows 0.8.3-beta](https://github.com/Chlorex/SCDDB/releases/tag/v0.8.4-beta)**
 
 1. Fermez complètement toute ancienne version, y compris dans la zone de notification.
 2. Extrayez tout le ZIP et lancez **SCDDB.exe**. Gardez tous les fichiers ensemble.
@@ -120,3 +122,12 @@ Star Citizen® est une marque de Cloud Imperium Rights LLC. Les noms et désigna
 - Menu des onglets : activation automatique pour FPS, pilote, tourelle, équipage, passager, extraction minière, récupération, scan et navigation quantique. Sélection automatique activable par fenêtre. Les modes spécialisés sont prioritaires ; sans correspondance, l’onglet actuel est conservé.
 - Le menu pause signalé masque temporairement les superpositions et laisse passer les entrées. Le SDK actuel ne fournit pas l’état d’ouverture de mobiGlas ; utilisez le raccourci.
 - Onglets, tuiles et profils existants conservés. Documentation et paquet Windows comprennent README et historiques DE/EN/FR.
+
+## 0.8.4-beta
+
+- Réglages des tuiles : interrupteurs « Afficher le cadre » indépendants pour tableau de bord/superposition et OBS. Sans cadre, fond, bordure, jauge et courbe disparaissent ; nom et valeur restent visibles. Les liens des sources existantes restent valides.
+- « Utiliser le style du fabricant » applique la palette inspirée du fabricant actuellement signalé. Fabricant absent ou inconnu : couleurs choisies conservées. Pris en charge : RSI, Drake, Aegis, Anvil, Origin, MISC, Crusader et ARGO.
+- Texte et contenu s’adaptent aux dimensions et à la longueur du texte, y compris dans les sources OBS redimensionnées ; suppression de l’ancienne taille de police maximale.
+- Passage involontaire des clics corrigé : les fenêtres interactives gardent une surface de saisie pratiquement invisible (alpha 1/255), même à 100 % de transparence. Déplacements terminés proprement lors d’une perte de focus/capture ; styles natifs inchangés non réécrits en boucle.
+- Lien Discord et petit logo Projekt1492 lié au site dans SCDDB et les README. Ancienne attribution « by » remplacée dans les fichiers maintenus ; logo inclus localement.
+- Schéma actuel du SDK, événements et API d’actions revérifiés : aucun état d’ouverture de mobiGlas transmis. Masquage par menu et raccourci manuel conservés.

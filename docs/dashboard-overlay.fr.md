@@ -1,4 +1,4 @@
-# Superposition et tuile d’éclairage du vaisseau – 0.8.3-beta
+# Superposition et tuile d’éclairage du vaisseau – 0.8.4-beta
 
 [Deutsch](dashboard-overlay.md) · [English](dashboard-overlay.en.md) · [Français](dashboard-overlay.fr.md)
 
@@ -55,3 +55,16 @@ Le tableau de bord natif utilise désormais une surface WebView2 composée, sans
 - Onglets, tuiles et profils existants conservés. Documentation et paquet Windows comprennent README et historiques DE/EN/FR.
 
 Clic droit sur le nom de l’onglet → Activation automatique → choisir une situation. Activez la sélection automatique dans Superposition de la fenêtre. Si plusieurs onglets correspondent, le premier est utilisé. Dans le champ du raccourci, appuyez sur la combinaison (Ctrl ou Alt requis), puis enregistrez. Les valeurs absentes ne sont masquées que dans les fenêtres de superposition ; elles restent configurables dans un tableau de bord ordinaire. Les tuiles d’action seules n’ont pas de capteur et ne sont pas considérées comme des valeurs absentes.
+
+## 0.8.4-beta
+
+- Réglages des tuiles : interrupteurs « Afficher le cadre » indépendants pour tableau de bord/superposition et OBS. Sans cadre, fond, bordure, jauge et courbe disparaissent ; nom et valeur restent visibles. Les liens des sources existantes restent valides.
+- « Utiliser le style du fabricant » applique la palette inspirée du fabricant actuellement signalé. Fabricant absent ou inconnu : couleurs choisies conservées. Pris en charge : RSI, Drake, Aegis, Anvil, Origin, MISC, Crusader et ARGO.
+- Texte et contenu s’adaptent aux dimensions et à la longueur du texte, y compris dans les sources OBS redimensionnées ; suppression de l’ancienne taille de police maximale.
+- Passage involontaire des clics corrigé : les fenêtres interactives gardent une surface de saisie pratiquement invisible (alpha 1/255), même à 100 % de transparence. Déplacements terminés proprement lors d’une perte de focus/capture ; styles natifs inchangés non réécrits en boucle.
+- Lien Discord et petit logo Projekt1492 lié au site dans SCDDB et les README. Ancienne attribution « by » remplacée dans les fichiers maintenus ; logo inclus localement.
+- Schéma actuel du SDK, événements et API d’actions revérifiés : aucun état d’ouverture de mobiGlas transmis. Masquage par menu et raccourci manuel conservés.
+
+[GameFrame](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/gameframe/) · [GameEvent](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/gameevent/) · [VehicleState](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/vehiclestate/)
+
+SDK : `mobiglas` apparaît comme action simulée dans un test, pas comme notification d’état entrante. Seule la liste d’actions du jeu confirme la disponibilité de cette commande.

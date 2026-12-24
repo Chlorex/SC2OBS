@@ -1,6 +1,8 @@
 # SCDDB Logo und Anwendungsicon
 
-**www.Projekt1492.de by Chlorex**
+Das ergänzende Projekt1492-Logo stammt unverändert von [Projekt1492](https://projekt1492.de/Logo_qaudrat.jpeg). Es wird als kleine, verlinkte Projektzuordnung verwendet; das Anwendungslogo bleibt SCDDB.
+
+<a href="https://www.Projekt1492.de"><img src="../assets/projekt1492.jpeg" alt="Projekt1492 Logo" width="32" height="32"> www.Projekt1492.de</a>
 
 - [Logo PNG](scddb-logo.png), transparenter Außenbereich.
 - [Windows-Icon ICO](scddb.ico), Größen 16, 24, 32, 48, 64, 128 und 256 Pixel.

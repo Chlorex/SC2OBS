@@ -16,13 +16,13 @@ using Microsoft.Web.WebView2.WinForms;
 
 [assembly: AssemblyTitle("SCDDB")]
 [assembly: AssemblyProduct("SCDDB")]
-[assembly: AssemblyCompany("www.Projekt1492.de by Chlorex")]
-[assembly: AssemblyVersion("0.8.3.0")]
-[assembly: AssemblyFileVersion("0.8.3.0")]
+[assembly: AssemblyCompany("www.Projekt1492.de")]
+[assembly: AssemblyVersion("0.8.4.0")]
+[assembly: AssemblyFileVersion("0.8.4.0")]
 
 namespace SCDDB {
     internal static class Policy {
-        internal const string Version = "0.8.3-beta";
+        internal const string Version = "0.8.4-beta";
         internal const string Donation = "https://www.paypal.com/donate/?hosted_button_id=UEJWNQLDVGCX2";
         internal static bool IsLocal(string value, int port) {
             Uri u;
@@ -36,8 +36,8 @@ namespace SCDDB {
         }
         internal static bool IsExternal(string value) {
             Uri u;
-            if (!Uri.TryCreate(value, UriKind.Absolute, out u) || u.Scheme != "https" || u.UserInfo != "" || !u.IsDefaultPort) return false;
-            return u.Host == "www.paypal.com" || u.Host == "www.projekt1492.de" ||
+            if (!Uri.TryCreate(value, UriKind.Absolute, out u) || (u.Scheme != "https" && !(u.Scheme == "http" && u.Host == "discord.projekt1492.de")) || u.UserInfo != "" || !u.IsDefaultPort) return false;
+            return u.Host == "www.paypal.com" || u.Host == "www.projekt1492.de" || u.Host == "projekt1492.de" || u.Host == "discord.projekt1492.de" ||
                 u.Host == "robertsspaceindustries.com" || u.Host == "github.com";
         }
     }
@@ -95,7 +95,7 @@ namespace SCDDB {
             Directory.CreateDirectory(dataDir);
             NativeText.Refresh(dataDir);
             http=new HttpClient(new HttpClientHandler { UseProxy=false }); http.Timeout=TimeSpan.FromSeconds(1.5);
-            Text="SCDDB · Projekt1492"; Size=new Size(1140,940); MinimumSize=new Size(760,640);
+            Text="SCDDB"; Size=new Size(1140,940); MinimumSize=new Size(760,640);
             StartPosition=FormStartPosition.CenterScreen; BackColor=Color.FromArgb(8,18,24);
             using(var stream=Assembly.GetExecutingAssembly().GetManifestResourceStream("SCDDB.ico")) Icon=new Icon(stream);
             loading=new Label { Dock=DockStyle.Fill, ForeColor=Color.FromArgb(117,233,241), TextAlign=ContentAlignment.MiddleCenter, Font=new Font("Segoe UI",12), Text=NativeText.T("SCDDB wird gestartet …") }; Controls.Add(loading);

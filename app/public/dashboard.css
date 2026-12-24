@@ -26,3 +26,11 @@ body.dashboard.native-dashboard{background:transparent}
 .dashboard.native-dashboard.is-click-through .tile-action,.dashboard.native-dashboard.is-click-through .tile-dimensions{display:none!important}
 .dashboard.overlay-suppressed #dashboard-grid,.dashboard.overlay-suppressed #floating-add{visibility:hidden}
 #dashboard-tab-menu select{width:100%;margin-bottom:6px}#dashboard-tab-menu label{padding:4px 10px;font-size:12px}
+
+.dashboard .instrument .hud-top .instrument-label{max-width:100%;overflow:visible;text-overflow:clip}
+.dashboard .instrument .history{max-height:none}
+.dashboard .tile-offline strong{font-size:var(--offline-title,14px)}.dashboard .tile-offline span{font-size:var(--offline-value,12px)}
+.dashboard-grid .dash-tile.tile-plain{background:transparent!important;border-color:transparent!important;outline-color:transparent}
+.tile-plain .tile-offline{background:transparent;border:0}.tile-plain:not(.action-only) .tile-action{display:none}
+.tile-plain.action-only .tile-action{background:transparent!important;color:var(--text);border:0}
+.dashboard .action-only .tile-action{font-size:min(12cqh,8cqw);overflow-wrap:anywhere;white-space:normal}

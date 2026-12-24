@@ -165,7 +165,7 @@
     "Der Telemetriedienst wurde beendet. SCDDB wird geschlossen. Bitte neu starten, um die Verbindung wiederherzustellen.": "Der Telemetriedienst wurde beendet. SCDDB wird geschlossen. Bitte neu starten, um die Verbindung wiederherzustellen.",
     "Das Dashboard konnte nicht geöffnet werden.": "Das Dashboard konnte nicht geöffnet werden.",
     "SCDDB Dashboard": "SCDDB Dashboard",
-    "Projekt1492.de by Chlorex mit PayPal unterstützen": "Projekt1492.de by Chlorex mit PayPal unterstützen",
+    "www.Projekt1492.de mit PayPal unterstützen": "www.Projekt1492.de mit PayPal unterstützen",
     "Spenden mit PayPal": "Spenden mit PayPal",
     "Instrumentenvorschau": "Instrumentenvorschau",
     "Messwertverlauf der letzten 60 Sekunden": "Messwertverlauf der letzten 60 Sekunden",
@@ -525,7 +525,14 @@
     "activation.mining": "Mining",
     "activation.salvage": "Salvage",
     "activation.scanning": "Scannen",
-    "activation.quantum": "Quantum-Navigation"
+    "activation.quantum": "Quantum-Navigation",
+    "Rahmen anzeigen · Dashboard / Overlay": "Rahmen anzeigen · Dashboard / Overlay",
+    "Rahmen anzeigen · OBS": "Rahmen anzeigen · OBS",
+    "Hersteller-Design verwenden": "Hersteller-Design verwenden",
+    "Bei bekanntem Fahrzeughersteller wird dessen Farbprofil verwendet. Sonst gilt die folgende Auswahl. Ohne Rahmen werden nur Name und Wert angezeigt.": "Bei bekanntem Fahrzeughersteller wird dessen Farbprofil verwendet. Sonst gilt die folgende Auswahl. Ohne Rahmen werden nur Name und Wert angezeigt.",
+    "Discord · Community & Support": "Discord · Community & Support",
+    "Projekt1492 Logo": "Projekt1492 Logo",
+    "SCDDB · Projekt1492": "SCDDB"
   },
   "en": {
     "Ein Instrument. Deine Farben. Dein Stream.": "Your data. Your dashboard. Your stream.",
@@ -693,7 +700,7 @@
     "Der Telemetriedienst wurde beendet. SCDDB wird geschlossen. Bitte neu starten, um die Verbindung wiederherzustellen.": "The telemetry service has stopped. SCDDB will close. Restart it to reconnect.",
     "Das Dashboard konnte nicht geöffnet werden.": "The dashboard could not be opened.",
     "SCDDB Dashboard": "SCDDB Dashboard",
-    "Projekt1492.de by Chlorex mit PayPal unterstützen": "Support Projekt1492.de by Chlorex with PayPal",
+    "www.Projekt1492.de mit PayPal unterstützen": "Support www.Projekt1492.de with PayPal",
     "Spenden mit PayPal": "Donate with PayPal",
     "Instrumentenvorschau": "Instrument preview",
     "Messwertverlauf der letzten 60 Sekunden": "History of the last 60 seconds",
@@ -1053,7 +1060,14 @@
     "activation.mining": "Mining",
     "activation.salvage": "Salvage",
     "activation.scanning": "Scanning",
-    "activation.quantum": "Quantum navigation"
+    "activation.quantum": "Quantum navigation",
+    "Rahmen anzeigen · Dashboard / Overlay": "Show frame · Dashboard / overlay",
+    "Rahmen anzeigen · OBS": "Show frame · OBS",
+    "Hersteller-Design verwenden": "Use manufacturer design",
+    "Bei bekanntem Fahrzeughersteller wird dessen Farbprofil verwendet. Sonst gilt die folgende Auswahl. Ohne Rahmen werden nur Name und Wert angezeigt.": "Use the colour profile of a recognised vehicle manufacturer; otherwise use the selection below. Without a frame, only the name and value are shown.",
+    "Discord · Community & Support": "Discord · Community & support",
+    "Projekt1492 Logo": "Projekt1492 logo",
+    "SCDDB · Projekt1492": "SCDDB"
   },
   "fr": {
     "Ein Instrument. Deine Farben. Dein Stream.": "Vos données. Votre tableau de bord. Votre stream.",
@@ -1221,7 +1235,7 @@
     "Der Telemetriedienst wurde beendet. SCDDB wird geschlossen. Bitte neu starten, um die Verbindung wiederherzustellen.": "Le service de télémétrie s’est arrêté. SCDDB va se fermer. Relancez-le pour rétablir la connexion.",
     "Das Dashboard konnte nicht geöffnet werden.": "Impossible d’ouvrir le tableau de bord.",
     "SCDDB Dashboard": "Tableau de bord SCDDB",
-    "Projekt1492.de by Chlorex mit PayPal unterstützen": "Soutenir Projekt1492.de by Chlorex avec PayPal",
+    "www.Projekt1492.de mit PayPal unterstützen": "Soutenir www.Projekt1492.de avec PayPal",
     "Spenden mit PayPal": "Faire un don avec PayPal",
     "Instrumentenvorschau": "Aperçu de l’instrument",
     "Messwertverlauf der letzten 60 Sekunden": "Historique des 60 dernières secondes",
@@ -1581,6 +1595,13 @@
     "activation.mining": "Extraction minière",
     "activation.salvage": "Récupération",
     "activation.scanning": "Scan",
-    "activation.quantum": "Navigation quantique"
+    "activation.quantum": "Navigation quantique",
+    "Rahmen anzeigen · Dashboard / Overlay": "Afficher le cadre · Tableau de bord / superposition",
+    "Rahmen anzeigen · OBS": "Afficher le cadre · OBS",
+    "Hersteller-Design verwenden": "Utiliser le style du fabricant",
+    "Bei bekanntem Fahrzeughersteller wird dessen Farbprofil verwendet. Sonst gilt die folgende Auswahl. Ohne Rahmen werden nur Name und Wert angezeigt.": "Utilise le profil de couleurs du fabricant reconnu ; sinon la sélection ci-dessous. Sans cadre, seuls le nom et la valeur sont affichés.",
+    "Discord · Community & Support": "Discord · Communauté et assistance",
+    "Projekt1492 Logo": "Logo Projekt1492",
+    "SCDDB · Projekt1492": "SCDDB"
   }
 }

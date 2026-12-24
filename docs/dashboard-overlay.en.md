@@ -1,4 +1,4 @@
-# Dashboard overlay and ship-light tile – 0.8.3-beta
+# Dashboard overlay and ship-light tile – 0.8.4-beta
 
 [Deutsch](dashboard-overlay.md) · [English](dashboard-overlay.en.md) · [Français](dashboard-overlay.fr.md)
 
@@ -55,3 +55,16 @@ The native dashboard now uses a composed WebView2 surface rather than a colour k
 - Existing tabs, tiles and profiles are preserved. Documentation and Windows packages include DE/EN/FR READMEs and changelogs.
 
 Right-click the tab name → Automatic activation → choose a situation. Enable Automatic tab selection under Window overlay. If multiple tabs match, the first is used. Focus the shortcut field, press the combination (Ctrl or Alt required) and save. Missing readings are hidden only in windows configured as overlays; they remain editable in an ordinary dashboard. Action-only tiles have no sensor and are not treated as missing readings.
+
+## 0.8.4-beta
+
+- Tile settings: independent “Show frame” switches for dashboard/overlay and OBS. Turning a frame off removes the background, border, meter and history, leaving the name and value. Existing source URLs remain valid.
+- “Use manufacturer design” selects the inspired palette of the currently reported vehicle manufacturer. Missing or unknown manufacturers retain the chosen fallback colours. Supported: RSI, Drake, Aegis, Anvil, Origin, MISC, Crusader and ARGO.
+- Text and tile contents scale with dimensions and text length, including resized OBS sources; removed the former fixed font-size cap.
+- Fixed unwanted mouse passthrough with click-through disabled: interactive windows retain a practically invisible input surface (alpha 1/255) even at 100 % background transparency. Drag operations end cleanly on focus/capture loss; unchanged native window styles are no longer repeatedly written.
+- Discord link and small linked Projekt1492 logo in SCDDB and the READMEs. Replaced the previous “by” attribution in maintained files; the project logo is bundled locally.
+- Rechecked current SDK schema, events and action API: no transmitted mobiGlas-open state. Menu suppression and the manual shortcut remain available.
+
+[GameFrame](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/gameframe/) · [GameEvent](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/gameevent/) · [VehicleState](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/vehiclestate/)
+
+SDK note: `mobiglas` appears as a mock action in an SDK test, not as an incoming state notification. Only the live game action list establishes whether that command is available.

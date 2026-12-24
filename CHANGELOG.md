@@ -4,6 +4,15 @@
 
 ## Noch nicht veröffentlicht
 
+## 0.8.4-beta
+
+- Kachelmenü: „Rahmen anzeigen“ getrennt für Dashboard/Overlay und OBS. Ausgeschaltet werden Hintergrund, Umrandung, Balken und Verlauf ausgeblendet; Name und Wert bleiben sichtbar. Bestehende Quellen behalten ihren Link.
+- „Hersteller-Design verwenden“ nutzt das inspirierte Farbprofil des aktuell gemeldeten Fahrzeugherstellers. Bei fehlendem oder unbekanntem Hersteller gilt die eigene Farbauswahl. Unterstützt: RSI, Drake, Aegis, Anvil, Origin, MISC, Crusader und ARGO.
+- Schrift und Kachelinhalt skalieren mit Größe und Textlänge, auch bei veränderten OBS-Quellabmessungen. Die frühere maximale Schriftgröße entfällt.
+- Mausdurchgriff bei ausgeschaltetem Durchklickmodus korrigiert: Ein interaktives Fenster behält selbst bei 100 % gewählter Hintergrundtransparenz eine praktisch unsichtbare Eingabefläche (Alpha 1/255). Ziehaktionen werden bei Fokus- oder Capture-Verlust sauber beendet; unveränderte native Fensterstile werden nicht laufend neu gesetzt.
+- Discord-Link sowie kleines Projekt1492-Logo mit Website-Link in SCDDB und den READMEs. Alte „by“-Zuordnung in gepflegten Dateien ersetzt; das Projektlogo wird lokal mitgeliefert.
+- mobiGlas erneut in aktuellem SDK-Schema, Ereignissen und Aktionsschnittstelle geprüft: kein übertragener Öffnungszustand vorhanden. Menü-Ausblendung und manuelles Tastenkürzel bleiben verfügbar.
+
 ## 0.8.3-beta
 
 - Neue Tabs starten mit einem leeren, dezenten Punktraster ohne 4 × 4 Platzhalter. Kacheln werden über + oder Rechtsklick hinzugefügt; entsperrte Tabs zeigen die Kachelgröße in Rastereinheiten.
@@ -149,7 +158,7 @@
 - Zehn inspirierte Hersteller-/Fraktionsfarbprofile.
 - Vier manuell einstellbare Farbrollen mit rechteckigen Farbfeldern, Farbrad, Helligkeit sowie RGB-/Hex-Eingabe.
 - Vertragsdetails revisionsabhängig gehalten; Ereignisse kurzzeitig sichtbar; gezielte Schadensimpulse pro Instrument.
-- Projektzuordnung **www.Projekt1492.de by Chlorex** in Oberfläche, Overlays, Paket und Dokumentation.
+- Projektzuordnung <a href="https://www.Projekt1492.de"><img src="assets/projekt1492.jpeg" alt="Projekt1492 Logo" width="32" height="32"> www.Projekt1492.de</a> in Oberfläche, Overlays, Paket und Dokumentation.
 - Quellcode weiterhin nicht im aktuellen Repository-Stand enthalten.
 
 ## 0.1.0-alpha

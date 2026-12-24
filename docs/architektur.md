@@ -1,6 +1,6 @@
-# Architektur – 0.8.3-beta
+# Architektur – 0.8.4-beta
 
-**www.Projekt1492.de by Chlorex**
+<a href="https://www.Projekt1492.de"><img src="../assets/projekt1492.jpeg" alt="Projekt1492 Logo" width="32" height="32"> www.Projekt1492.de</a>
 
 SCDDB.exe verwaltet Windows-Fenster und Tray; SCDDB.Telemetry.exe stellt den lokalen gRPC-Empfänger und HTTP-Dienst bereit. Die Telemetrieverbindung bleibt auf 127.0.0.1:2942, die Ansichten auf 127.0.0.1:29420. Der Dienst enthält die offizielle Node.js-Laufzeit 24.24.0, gRPC/Protobuf, Weboberflächen, SDK-5.0.4-Deskriptor und Instrumentenkatalog. Windows-Fenster verwenden WinForms (.NET Framework 4.8) und WebView2 1.0.4402.50.
 
